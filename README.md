@@ -1,4 +1,4 @@
-# Smart Parking
+# GMS
 
 This repository contains the Smart Parking Django project.
 
