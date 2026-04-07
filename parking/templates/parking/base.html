@@ -1,0 +1,613 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}ParkEase{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <script>
+      (function () {
+        document.documentElement.setAttribute("data-theme", "estate");
+        document.documentElement.classList.add("js-motion");
+        localStorage.removeItem("parkease-theme");
+      })();
+    </script>
+
+    <link rel="stylesheet" href="{% static 'app.css' %}" />
+    <link rel="stylesheet" href="{% static 'custom.css' %}" />
+    <link rel="stylesheet" href="{% static 'site-motion.css' %}" />
+    {% block theme_styles %}
+      <link rel="stylesheet" href="{% static 'landing-home-v2.css' %}" />
+      <link rel="stylesheet" href="{% static 'reference-theme.css' %}" />
+      <link rel="stylesheet" href="{% static 'clarity-reference.css' %}" />
+    {% endblock %}
+    
+    <style>
+
+/* ROOT */
+:root {
+    --accent: #3b82f6;
+    --nav-glass: rgba(255, 255, 255, 0.92);
+}
+
+/* SHARED NAV */
+.site-nav-shell {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1280px, calc(100% - 32px));
+    z-index: 1000;
+}
+
+.site-nav-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 28px;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.16), transparent 26%),
+        radial-gradient(circle at 100% 10%, rgba(34, 197, 94, 0.12), transparent 24%),
+        linear-gradient(135deg, rgba(7, 16, 32, 0.96), rgba(11, 29, 43, 0.94) 55%, rgba(8, 43, 39, 0.94) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 28px 70px -42px rgba(2, 6, 23, 0.54);
+    backdrop-filter: blur(24px);
+    overflow: hidden;
+}
+
+.site-nav-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0), rgba(125, 211, 252, 0.66), rgba(34, 197, 94, 0));
+}
+
+.site-nav-brand {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: #f8fafc;
+    flex-shrink: 0;
+}
+
+.site-nav-brand__mark {
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #04111f;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 18px 30px rgba(249, 115, 22, 0.24);
+}
+
+.site-nav-brand__copy {
+    display: grid;
+    gap: 2px;
+}
+
+.site-nav-brand__name {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #f8fafc;
+}
+
+.site-nav-brand__tag {
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.site-nav-cluster {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    flex: 1 1 720px;
+    min-width: 0;
+}
+
+.site-nav-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(241, 245, 249, 0.06);
+    border: 1px solid rgba(125, 211, 252, 0.20);
+    color: #d1fae5;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.site-nav-status__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.16);
+}
+
+.site-nav-links {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.site-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-nav-link:hover,
+.site-nav-link.is-active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.site-nav-link.is-active {
+    background: linear-gradient(135deg, #0ea5e9, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 18px 34px -20px rgba(14, 165, 233, 0.7);
+}
+
+.site-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.site-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.site-nav-button--secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #f8fafc;
+    box-shadow: 0 16px 30px -28px rgba(2, 6, 23, 0.34);
+}
+
+.site-nav-button--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.site-nav-button--primary {
+    background: linear-gradient(135deg, #0ea5e9, #22c55e);
+    color: #ffffff;
+    box-shadow: 0 16px 30px rgba(34, 197, 94, 0.24);
+}
+
+.site-nav-button--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 34px rgba(34, 197, 94, 0.32);
+}
+
+/* MAIN SPACE FIX */
+main {
+    padding-top: 132px !important;
+}
+
+.site-footer-card {
+    position: relative;
+    width: min(1280px, calc(100% - 32px));
+    margin: auto auto 28px;
+    margin-top: 72px;
+    padding: 34px 0 36px;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 0% 8%, rgba(76, 116, 233, 0.14), transparent 24%),
+        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 255, 0.98) 100%);
+    border: 1px solid rgba(68, 105, 221, 0.14);
+    box-shadow: 0 34px 80px -56px rgba(44, 62, 117, 0.28);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.site-footer-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(68, 105, 221, 0), rgba(76, 116, 233, 0.72), rgba(56, 189, 248, 0));
+}
+
+.site-footer-card__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 0.8fr));
+    gap: 28px;
+    width: 100%;
+    padding: 0 38px;
+}
+
+.site-footer-card__column {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+}
+
+.site-footer-card__column--brand {
+    max-width: 440px;
+}
+
+.site-footer-card__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    text-decoration: none;
+}
+
+.site-footer-card__mark {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3657c8 0%, #4c74e9 58%, #38bdf8 100%);
+    border: 1px solid rgba(68, 105, 221, 0.14);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow:
+        0 22px 36px -24px rgba(44, 62, 117, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.site-footer-card__name {
+    display: inline-block;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #5c74aa;
+}
+
+.site-footer-card__title {
+    display: inline-block;
+    margin: 2px 0 2px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background-image: linear-gradient(135deg, #2f4fa7 0%, #4469dd 62%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.site-footer-card__copy,
+.site-footer-card__link,
+.site-footer-card__text {
+    color: #607399;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.site-footer-card__link {
+    display: inline-block;
+    width: fit-content;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.site-footer-card__link:hover {
+    color: #2c3e75;
+    transform: translateX(2px);
+}
+
+.site-footer-card__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.site-footer-card__social-chip {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(68, 105, 221, 0.14);
+    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+    color: #2c3e75;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 16px 28px -24px rgba(44, 62, 117, 0.24);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.site-footer-card__social-chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(68, 105, 221, 0.24);
+    background: linear-gradient(135deg, #edf3ff, #f7fbff);
+}
+
+@media (max-width: 920px) {
+    .site-nav-card {
+        padding: 16px 20px;
+        border-radius: 28px;
+    }
+
+    .site-nav-cluster {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .site-footer-card__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .site-nav-shell {
+        width: min(100%, calc(100% - 20px));
+        top: 12px;
+    }
+
+    .site-nav-card {
+        padding: 14px 16px;
+        border-radius: 24px;
+    }
+
+    .site-nav-brand {
+        gap: 12px;
+    }
+
+    .site-nav-brand__mark {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        font-size: 22px;
+    }
+
+    .site-nav-brand__name {
+        font-size: 21px;
+    }
+
+    .site-nav-brand__tag {
+        font-size: 12px;
+    }
+
+    .site-nav-status,
+    .site-nav-link,
+    .site-nav-button {
+        min-height: 48px;
+    }
+
+    .site-nav-button {
+        padding-inline: 20px;
+    }
+
+    .site-footer-card {
+        width: min(100%, calc(100% - 20px));
+        margin-top: 56px;
+        padding: 24px 0 26px;
+        border-radius: 24px;
+    }
+
+    .site-footer-card__grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .site-nav-cluster {
+        gap: 12px;
+    }
+
+    .site-nav-status {
+        width: 100%;
+    }
+
+    .site-nav-links,
+    .site-nav-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .site-nav-link,
+    .site-nav-button {
+        flex: 1 1 140px;
+    }
+
+    .site-footer-card__name {
+        font-size: 28px;
+    }
+}
+
+</style>
+    {% block extra_head %}{% endblock %}
+  </head>
+
+  <body class="{% block body_class %}landing-shell parking-reference-shell min-h-screen{% endblock %}">
+    <div class="site-motion-shell min-h-screen">
+      
+      <div class="site-motion-backdrop" aria-hidden="true">
+        <span class="site-motion-backdrop__orb site-motion-backdrop__orb--one"></span>
+        <span class="site-motion-backdrop__orb site-motion-backdrop__orb--two"></span>
+        <span class="site-motion-backdrop__beam site-motion-backdrop__beam--one"></span>
+        <span class="site-motion-backdrop__beam site-motion-backdrop__beam--two"></span>
+        <span class="site-motion-backdrop__grid"></span>
+      </div>
+
+      {% block navigation %}
+        <header class="site-nav-shell" data-site-nav>
+          <nav class="site-nav-card" aria-label="Site navigation">
+            <a href="{% url 'landing' %}" class="site-nav-brand" aria-label="ParkEase home">
+              <span class="site-nav-brand__mark">P</span>
+              <span class="site-nav-brand__copy">
+                <span class="site-nav-brand__name">ParkEase</span>
+                <span class="site-nav-brand__tag">Search smarter, park faster</span>
+              </span>
+            </a>
+
+            <div class="site-nav-cluster">
+              <div class="site-nav-status">
+                <span class="site-nav-status__dot" aria-hidden="true"></span>
+                <span>Live lots</span>
+              </div>
+
+              <div class="site-nav-links">
+                <a href="{% url 'landing' %}" class="site-nav-link {% if request.path == '/' %}is-active{% endif %}">Home</a>
+                <a href="{% url 'search' %}" class="site-nav-link {% if request.path == '/search/' or '/parking/' in request.path %}is-active{% endif %}">Find Parking</a>
+                {% if request.session.admin_id %}
+                  <a href="{% url 'admin_dashboard' %}" class="site-nav-link {% if request.path == '/admin-dashboard/' %}is-active{% endif %}">Admin Dashboard</a>
+                {% elif request.session.user_id %}
+                  <a href="{% url 'dashboard' %}" class="site-nav-link {% if request.path == '/dashboard/' %}is-active{% endif %}">Dashboard</a>
+                  <a href="{% url 'my_bookings' %}" class="site-nav-link {% if request.path == '/my-bookings/' %}is-active{% endif %}">My Bookings</a>
+                  <a href="{% url 'profile' %}" class="site-nav-link {% if request.path == '/profile/' %}is-active{% endif %}">Profile</a>
+                {% endif %}
+              </div>
+
+              <div class="site-nav-actions">
+                {% if request.session.user_id %}
+                  <a href="{% url 'logout' %}" class="site-nav-button site-nav-button--primary">Logout</a>
+                {% elif request.session.admin_id %}
+                  <a href="{% url 'logout' %}" class="site-nav-button site-nav-button--primary">Logout</a>
+                {% else %}
+                  <a href="{% url 'login' %}" class="site-nav-button site-nav-button--secondary">Login</a>
+                  <a href="{% url 'signup' %}" class="site-nav-button site-nav-button--primary">Get Access</a>
+                {% endif %}
+              </div>
+            </div>
+          </nav>
+        </header>
+      {% endblock %}
+
+      {% block message_overlay %}{% comment %}
+        {% if messages %}
+          <div id="message-popup-overlay" class="message-popup-overlay">
+            <div class="message-popup-card">
+              <button type="button" id="message-popup-close" class="message-popup-close">×</button>
+              <div class="message-popup-header">
+                <div class="message-popup-badge">ParkEase Alert</div>
+                <h3 class="message-popup-title">Action Update</h3>
+              </div>
+              <div class="message-popup-stack">
+                {% for message in messages %}
+                  <div class="message-popup-item {% if 'error' in message.tags %}is-error{% else %}is-success{% endif %}">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endif %}{% endcomment %}
+      {% endblock %}
+
+      <main class="{% block main_class %}pt-24 md:pt-28{% endblock %}">
+        {% block content %}{% endblock %}
+      </main>
+
+      {% block footer %}
+        <footer class="site-footer-card">
+          <div class="site-footer-card__grid">
+            <div class="site-footer-card__column site-footer-card__column--brand">
+              <a href="{% url 'landing' %}" class="site-footer-card__logo" aria-label="ParkEase home">
+                <span class="site-footer-card__mark">P</span>
+                <span class="site-footer-card__name">ParkEase</span>
+              </a>
+              <p class="site-footer-card__copy">
+                Smart parking for drivers who want cleaner search, dependable booking, and a modern interface that feels calm from the first click.
+              </p>
+            </div>
+
+            <div class="site-footer-card__column">
+              <h3 class="site-footer-card__title">Quick Links</h3>
+              <a href="{% url 'landing' %}" class="site-footer-card__link">Home</a>
+              <a href="{% url 'search' %}" class="site-footer-card__link">Find Parking</a>
+              {% if request.session.admin_id %}
+                <a href="{% url 'admin_dashboard' %}" class="site-footer-card__link">Admin Dashboard</a>
+              {% elif request.session.user_id %}
+                <a href="{% url 'dashboard' %}" class="site-footer-card__link">Dashboard</a>
+                <a href="{% url 'my_bookings' %}" class="site-footer-card__link">My Bookings</a>
+                <a href="{% url 'profile' %}" class="site-footer-card__link">Profile</a>
+              {% else %}
+                <a href="{% url 'login' %}" class="site-footer-card__link">Login</a>
+                <a href="{% url 'signup' %}" class="site-footer-card__link">Get Access</a>
+              {% endif %}
+            </div>
+
+            <div class="site-footer-card__column">
+              <h3 class="site-footer-card__title">Contact</h3>
+              <a href="mailto:support@parkease.local" class="site-footer-card__link">support@parkease.local</a>
+              <a href="{% url 'search' %}" class="site-footer-card__link">Browse parking lots</a>
+              <span class="site-footer-card__text">Available in smart city parking zones</span>
+            </div>
+
+            <div class="site-footer-card__column">
+              <h3 class="site-footer-card__title">Follow Us</h3>
+              <div class="site-footer-card__social" aria-label="Social links">
+                <span class="site-footer-card__social-chip">Fb</span>
+                <span class="site-footer-card__social-chip">Ig</span>
+                <span class="site-footer-card__social-chip">Li</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      {% endblock %}
+    </div>
+
+    <script src="{% static 'site-motion.js' %}" defer></script>
+    <script>
+      // Scripts for mobile menu and popups...
+    </script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+</html>

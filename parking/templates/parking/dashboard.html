@@ -1,0 +1,310 @@
+{% extends "parking/dashboard_workspace.html" %}{% comment %}
+{% block title %}Dashboard - ParkEase{% endblock %}
+{% block content %}
+  <div class="dashboard-page min-h-screen px-4 pb-12 pt-32">
+    <div class="container mx-auto max-w-[92rem]">
+      <section class="dashboard-shell-grid mb-8 grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_360px]">
+        <div class="dashboard-panel dashboard-hero-card p-6 lg:p-10">
+          <div class="dashboard-hero-layout grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_300px]">
+            <div class="dashboard-hero-copy">
+              <div class="dashboard-kicker">Account Overview</div>
+              <div class="dashboard-hero-intro mt-7 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+                <div class="dashboard-hero-copy__content max-w-[34rem]">
+                  <h1 class="dashboard-page-title text-4xl font-bold lg:text-5xl">My Dashboard</h1>
+                  <p class="dashboard-hero-subtitle text-base text-gray-400">
+                    Welcome back, {{ user.name }}. Track your reservations, review recent activity, and start a new booking from one cleaner parking workspace.
+                  </p>
+                </div>
+                <div class="dashboard-hero-actions dashboard-hero-actions--stack flex flex-wrap gap-3">
+                  <a href="/search/" class="dashboard-primary-action inline-flex items-center justify-center rounded-2xl px-5 py-3 text-sm font-semibold text-white">
+                    New Booking
+                  </a>
+                  <a href="/profile/" class="dashboard-secondary-action inline-flex items-center justify-center rounded-2xl px-5 py-3 text-sm font-semibold text-white">
+                    Manage Profile
+                  </a>
+                </div>
+              </div>
+
+              <div class="dashboard-hero-mini-grid mt-10 grid gap-4 md:grid-cols-3">
+                <div class="dashboard-hero-mini">
+                  <div class="dashboard-hero-mini__label">Total Bookings</div>
+                  <div class="dashboard-hero-mini__value">{{ bookings|length }}</div>
+                </div>
+                <div class="dashboard-hero-mini">
+                  <div class="dashboard-hero-mini__label">Saved Vehicles</div>
+                  <div class="dashboard-hero-mini__value">{{ vehicle_count }}</div>
+                </div>
+                <div class="dashboard-hero-mini">
+                  <div class="dashboard-hero-mini__label">Unread Alerts</div>
+                  <div class="dashboard-hero-mini__value">{{ notifications|length }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-featured-booking">
+              {% if active %}
+                {% with featured=active.0 %}
+                  <div class="dashboard-featured-booking__badge">Live Booking</div>
+                  <h2 class="dashboard-featured-booking__title">{{ featured.parking_lot_name }}</h2>
+                  <div class="dashboard-featured-booking__meta">{{ featured.date }} | {{ featured.start_time }} to {{ featured.end_time }}</div>
+                  <div class="dashboard-featured-booking__meta">Slot {{ featured.slot_number|default:"-" }} | {{ featured.vehicle_number }}</div>
+                  <div class="dashboard-featured-booking__facts">
+                    <div class="dashboard-featured-booking__fact">
+                      <div class="dashboard-featured-booking__fact-label">Status</div>
+                      <div class="dashboard-featured-booking__fact-value">{{ featured.status|title }}</div>
+                    </div>
+                    <div class="dashboard-featured-booking__fact">
+                      <div class="dashboard-featured-booking__fact-label">Duration</div>
+                      <div class="dashboard-featured-booking__fact-value">{{ featured.duration }}h</div>
+                    </div>
+                    <div class="dashboard-featured-booking__fact">
+                      <div class="dashboard-featured-booking__fact-label">Slot</div>
+                      <div class="dashboard-featured-booking__fact-value">{{ featured.slot_number|default:"-" }}</div>
+                    </div>
+                  </div>
+                  <div class="dashboard-featured-booking__price">Rs {{ featured.total_price }}</div>
+                  <a href="/parking/{{ featured.parking_lot_id }}/" class="dashboard-inline-link mt-5 inline-flex items-center text-sm font-semibold">
+                    Open Active Booking
+                  </a>
+                {% endwith %}
+              {% elif upcoming %}
+                {% with featured=upcoming.0 %}
+                  <div class="dashboard-featured-booking__badge">Next Arrival</div>
+                  <h2 class="dashboard-featured-booking__title">{{ featured.parking_lot_name }}</h2>
+                  <div class="dashboard-featured-booking__meta">{{ featured.date }} | {{ featured.start_time }} to {{ featured.end_time }}</div>
+                  <div class="dashboard-featured-booking__meta">Slot {{ featured.slot_number|default:"-" }} | {{ featured.vehicle_number }}</div>
+                  <div class="dashboard-featured-booking__facts">
+                    <div class="dashboard-featured-booking__fact">
+                      <div class="dashboard-featured-booking__fact-label">Status</div>
+                      <div class="dashboard-featured-booking__fact-value">{{ featured.status|title }}</div>
+                    </div>
+                    <div class="dashboard-featured-booking__fact">
+                      <div class="dashboard-featured-booking__fact-label">Duration</div>
+                      <div class="dashboard-featured-booking__fact-value">{{ featured.duration }}h</div>
+                    </div>
+                    <div class="dashboard-featured-booking__fact">
+                      <div class="dashboard-featured-booking__fact-label">Slot</div>
+                      <div class="dashboard-featured-booking__fact-value">{{ featured.slot_number|default:"-" }}</div>
+                    </div>
+                  </div>
+                  <div class="dashboard-featured-booking__price">Rs {{ featured.total_price }}</div>
+                  <a href="/parking/{{ featured.parking_lot_id }}/" class="dashboard-inline-link mt-5 inline-flex items-center text-sm font-semibold">
+                    Open Next Booking
+                  </a>
+                {% endwith %}
+              {% else %}
+                <div class="dashboard-featured-booking__badge">Parking Passport</div>
+                <h2 class="dashboard-featured-booking__title">Ready for your next trip</h2>
+                <div class="dashboard-featured-booking__meta">Your dashboard is set up for quick booking, slot tracking, and profile updates.</div>
+                <div class="dashboard-featured-booking__stats mt-5 grid grid-cols-2 gap-3">
+                  <div class="dashboard-featured-booking__stat">
+                    <div class="dashboard-featured-booking__stat-label">Alerts</div>
+                    <div class="dashboard-featured-booking__stat-value">{{ notifications|length }}</div>
+                  </div>
+                  <div class="dashboard-featured-booking__stat">
+                    <div class="dashboard-featured-booking__stat-label">Vehicles</div>
+                    <div class="dashboard-featured-booking__stat-value">{{ vehicle_count }}</div>
+                  </div>
+                </div>
+                <a href="/search/" class="dashboard-inline-link mt-5 inline-flex items-center text-sm font-semibold">
+                  Explore Parking Lots
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <aside class="dashboard-panel dashboard-profile-hero p-6">
+          <div class="dashboard-profile-hero__badge">Member Profile</div>
+          <div class="dashboard-profile-hero__header mt-5 flex items-center gap-4">
+            <div class="dashboard-avatar dashboard-avatar--large">
+              <span class="dashboard-avatar__initial">{{ user.name|slice:":1"|upper }}</span>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-2xl font-bold text-white">{{ user.name }}</h2>
+              <p class="mt-1 truncate text-sm text-gray-400">{{ user.email }}</p>
+              <p class="mt-1 text-sm text-gray-400">{{ user.mobile_no|default:"Phone not added" }}</p>
+            </div>
+          </div>
+
+          <div class="dashboard-profile-hero__stats mt-6 grid grid-cols-2 gap-3">
+            <div class="dashboard-mini-card rounded-2xl px-4 py-4">
+              <div class="dashboard-profile-hero__label">Upcoming</div>
+              <div class="dashboard-profile-hero__value">{{ upcoming|length }}</div>
+            </div>
+            <div class="dashboard-mini-card rounded-2xl px-4 py-4">
+              <div class="dashboard-profile-hero__label">Completed</div>
+              <div class="dashboard-profile-hero__value">{{ past|length }}</div>
+            </div>
+          </div>
+
+          <a href="/profile/" class="dashboard-secondary-action mt-6 inline-flex w-full items-center justify-center rounded-2xl px-4 py-3 text-sm font-semibold text-white">
+            Edit Profile
+          </a>
+        </aside>
+      </section>
+
+      <div class="dashboard-stats-grid mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="dashboard-stat-card dashboard-stat-card--upcoming p-6 rounded-[1.8rem]">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="dashboard-stat-card__eyebrow">Upcoming</div>
+              <div class="mt-2 text-sm text-gray-400">Reservations lined up</div>
+            </div>
+            <div class="icon-square">Up</div>
+          </div>
+          <div class="mt-10 flex items-end justify-between gap-4">
+            <div class="text-4xl font-bold text-white">{{ upcoming|length }}</div>
+            <div class="dashboard-stat-card__helper">next trips</div>
+          </div>
+        </div>
+
+        <div class="dashboard-stat-card dashboard-stat-card--active p-6 rounded-[1.8rem]">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="dashboard-stat-card__eyebrow">Active</div>
+              <div class="mt-2 text-sm text-gray-400">Currently running stays</div>
+            </div>
+            <div class="icon-square">Act</div>
+          </div>
+          <div class="mt-10 flex items-end justify-between gap-4">
+            <div class="text-4xl font-bold text-white">{{ active|length }}</div>
+            <div class="dashboard-stat-card__helper">live now</div>
+          </div>
+        </div>
+
+        <div class="dashboard-stat-card dashboard-stat-card--past p-6 rounded-[1.8rem]">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="dashboard-stat-card__eyebrow">Completed</div>
+              <div class="mt-2 text-sm text-gray-400">Past parking history</div>
+            </div>
+            <div class="icon-square">Past</div>
+          </div>
+          <div class="mt-10 flex items-end justify-between gap-4">
+            <div class="text-4xl font-bold text-white">{{ past|length }}</div>
+            <div class="dashboard-stat-card__helper">records saved</div>
+          </div>
+        </div>
+
+        <div class="dashboard-stat-card dashboard-stat-card--vehicles p-6 rounded-[1.8rem]">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="dashboard-stat-card__eyebrow">Vehicles</div>
+              <div class="mt-2 text-sm text-gray-400">Numbers used in bookings</div>
+            </div>
+            <div class="icon-square">Car</div>
+          </div>
+          <div class="mt-10 flex items-end justify-between gap-4">
+            <div class="text-4xl font-bold text-white">{{ vehicle_count }}</div>
+            <div class="dashboard-stat-card__helper">saved cars</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-content-grid grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1.34fr)_360px]">
+        <div class="dashboard-panel dashboard-bookings-panel p-6 lg:p-7">
+          <div class="dashboard-panel-header flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-2xl font-bold text-white">All Bookings</h2>
+              <p class="mt-1 text-sm text-gray-400">Every upcoming, active, and completed reservation appears here in one view.</p>
+            </div>
+            <span class="dashboard-count-pill inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em]">
+              {{ bookings|length }} Records
+            </span>
+          </div>
+
+          <div class="dashboard-booking-stack mt-6 space-y-4">
+            {% for booking in bookings %}
+              <article class="dashboard-booking-card p-5 lg:p-6 rounded-[1.7rem]">
+                <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div class="flex-1">
+                    <div class="mb-4 flex flex-wrap items-center gap-2">
+                      <span class="dashboard-status-pill rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em]">
+                        {{ booking.status }}
+                      </span>
+                      {% if booking.slot_number %}
+                        <span class="dashboard-slot-pill rounded-full px-3 py-1 text-xs font-medium">
+                          Slot {{ booking.slot_number }}
+                        </span>
+                      {% endif %}
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">{{ booking.parking_lot_name }}</h3>
+                    <div class="dashboard-booking-card__meta mt-4 grid gap-2 text-sm text-gray-400">
+                      <div>{{ booking.address }}</div>
+                      <div>{{ booking.date }} • {{ booking.start_time }} to {{ booking.end_time }}</div>
+                      <div>Vehicle {{ booking.vehicle_number }} • {{ booking.vehicle_model }}</div>
+                    </div>
+                  </div>
+
+                  <div class="dashboard-booking-card__side rounded-2xl border border-white/10 px-5 py-4 lg:min-w-[190px] lg:text-right">
+                    <div class="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Total</div>
+                    <div class="dashboard-booking-card__price mt-2 text-4xl font-bold text-white">Rs {{ booking.total_price }}</div>
+                    <div class="mt-1 text-sm text-gray-400">{{ booking.duration }} hours</div>
+                    <a href="/parking/{{ booking.parking_lot_id }}/" class="dashboard-inline-link mt-4 inline-flex items-center text-sm font-semibold">
+                      View Details
+                    </a>
+                  </div>
+                </div>
+              </article>
+            {% empty %}
+              <div class="dashboard-empty-state rounded-[1.8rem] p-8 text-center">
+                <h3 class="mb-2 text-2xl font-semibold text-white">No bookings yet</h3>
+                <p class="mb-5 text-sm text-gray-400">Your dashboard will fill up here once you book your first parking lot.</p>
+                <a href="/search/" class="dashboard-primary-action inline-flex items-center justify-center rounded-2xl px-5 py-3 text-sm font-semibold text-white">
+                  Find Parking
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="dashboard-sidebar-stack space-y-6">
+          <div class="dashboard-panel p-6">
+            <div class="dashboard-panel-header mb-4 flex items-center justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Vehicles</h3>
+                <p class="mt-1 text-sm text-gray-400">Recently used vehicle numbers.</p>
+              </div>
+              <span class="dashboard-count-pill inline-flex items-center rounded-full px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em]">{{ vehicle_count }}</span>
+            </div>
+            {% if recent_vehicles %}
+              <div class="space-y-3">
+                {% for vehicle in recent_vehicles %}
+                  <div class="dashboard-mini-card rounded-2xl px-4 py-4 text-sm text-gray-300">
+                    <div class="font-semibold text-white">{{ vehicle.number }}</div>
+                    <div class="mt-1">{{ vehicle.model }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-sm text-gray-400">Booked vehicles will appear here after your next reservation.</div>
+            {% endif %}
+          </div>
+
+          <div class="dashboard-panel p-6">
+            <div class="dashboard-panel-header mb-4 flex items-center justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Alerts</h3>
+                <p class="mt-1 text-sm text-gray-400">Latest booking and account notifications.</p>
+              </div>
+              <span class="theme-highlight-text text-sm font-semibold">{{ notifications|length }}</span>
+            </div>
+            {% if notifications %}
+              <div class="space-y-3">
+                {% for notification in notifications %}
+                  <div class="dashboard-mini-card rounded-2xl px-4 py-4">
+                    <div class="text-sm text-white">{{ notification.message }}</div>
+                    <div class="mt-2 text-xs text-gray-400">{{ notification.sent_date|date:"d M Y, h:i A" }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-sm text-gray-400">Your booking alerts will appear here.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}{% endcomment %}

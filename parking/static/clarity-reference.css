@@ -1,0 +1,1230 @@
+:root {
+  --clarity-bg: #f5f3ef;
+  --clarity-surface: #ffffff;
+  --clarity-surface-soft: #faf8f4;
+  --clarity-ink: #2d3138;
+  --clarity-muted: #6b7078;
+  --clarity-dark: #211d1a;
+  --clarity-dark-soft: #2b2622;
+  --clarity-gold: #c7a05c;
+  --clarity-gold-deep: #a8803f;
+  --clarity-gold-soft: #f4ead8;
+  --clarity-border: #e8dfd2;
+  --clarity-shadow: 0 24px 56px -34px rgba(27, 22, 19, 0.18);
+  --clarity-shadow-strong: 0 30px 70px -36px rgba(27, 22, 19, 0.24);
+}
+
+body.landing-shell,
+body.auth-portal-body {
+  background: linear-gradient(180deg, #f7f5f1 0%, #f2efea 100%) !important;
+  color: var(--clarity-ink) !important;
+}
+
+body.landing-shell,
+body.landing-shell button,
+body.landing-shell input,
+body.landing-shell select,
+body.landing-shell textarea,
+body.landing-shell a,
+body.landing-shell p,
+body.landing-shell span,
+body.landing-shell label,
+body.landing-shell li,
+body.auth-portal-body,
+body.auth-portal-body button,
+body.auth-portal-body input,
+body.auth-portal-body select,
+body.auth-portal-body textarea,
+body.auth-portal-body a,
+body.auth-portal-body p,
+body.auth-portal-body span,
+body.auth-portal-body label,
+body.auth-portal-body li {
+  font-family: "Poppins", "Manrope", "Segoe UI", sans-serif !important;
+}
+
+body.landing-shell h1,
+body.landing-shell h2,
+body.landing-shell h3,
+body.landing-shell h4,
+body.auth-portal-body h1,
+body.auth-portal-body h2,
+body.auth-portal-body h3,
+body.auth-portal-body h4,
+.landing-brand__text,
+.landing-footer-logo__text {
+  color: var(--clarity-ink);
+  letter-spacing: -0.04em;
+}
+
+body.landing-shell .site-motion-backdrop,
+body.auth-portal-body .site-motion-backdrop {
+  display: none !important;
+}
+
+body.landing-mobile-open {
+  overflow: hidden;
+}
+
+.landing-site-shell {
+  width: min(1360px, calc(100% - 28px)) !important;
+}
+
+.landing-nav-wrap {
+  padding-top: 0 !important;
+}
+
+.landing-nav {
+  border: 0 !important;
+  border-bottom: 4px solid var(--clarity-gold) !important;
+  border-radius: 0 0 1rem 1rem !important;
+  background: var(--clarity-dark) !important;
+  box-shadow: 0 18px 38px -28px rgba(18, 15, 12, 0.66) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.landing-nav__row {
+  min-height: 5.25rem !important;
+  padding: 0.95rem 2rem !important;
+  gap: 1.2rem !important;
+}
+
+.landing-brand {
+  color: var(--clarity-gold) !important;
+}
+
+.landing-brand__mark {
+  background: rgba(199, 160, 92, 0.14) !important;
+  border: 1px solid rgba(199, 160, 92, 0.36) !important;
+  box-shadow: none !important;
+  color: var(--clarity-gold) !important;
+}
+
+.landing-brand__text {
+  color: var(--clarity-gold) !important;
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+}
+
+.landing-nav-links {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2.05rem !important;
+}
+
+.landing-nav-links a,
+.landing-mobile-links a,
+.landing-action-link {
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 0.97rem !important;
+  font-weight: 600 !important;
+}
+
+.landing-nav-links a::after,
+.landing-mobile-links a::after {
+  background: var(--clarity-gold) !important;
+  bottom: -0.4rem !important;
+}
+
+.landing-nav-links a:hover,
+.landing-nav-links a.is-active,
+.landing-mobile-links a:hover,
+.landing-mobile-links a.is-active,
+.landing-action-link:hover {
+  color: #ffffff !important;
+}
+
+.landing-button,
+.booking-cta-button,
+.search-action-button,
+.auth-submit,
+.search-result-card__secondary-link,
+.search-status-card__secondary,
+.parking-detail-secondary-button {
+  border-radius: 0.9rem !important;
+  font-weight: 700 !important;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.landing-button:hover,
+.booking-cta-button:hover,
+.search-action-button:hover,
+.auth-submit:hover,
+.search-result-card__secondary-link:hover,
+.search-status-card__secondary:hover,
+.parking-detail-secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.landing-button--primary,
+.booking-cta-button,
+.search-action-button,
+.auth-submit {
+  background: linear-gradient(135deg, var(--clarity-gold), var(--clarity-gold-deep)) !important;
+  border: 1px solid rgba(199, 160, 92, 0.32) !important;
+  color: #ffffff !important;
+  box-shadow: 0 18px 34px -24px rgba(167, 128, 63, 0.58) !important;
+}
+
+.landing-button--ghost,
+.search-result-card__secondary-link,
+.search-status-card__secondary,
+.parking-detail-secondary-button {
+  background: transparent !important;
+  border: 1px solid rgba(199, 160, 92, 0.36) !important;
+  color: var(--clarity-gold) !important;
+}
+
+.landing-button--outline {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.landing-mobile-toggle {
+  display: none;
+  width: 2.85rem;
+  height: 2.85rem;
+  margin-left: auto;
+  border: 1px solid rgba(199, 160, 92, 0.28);
+  border-radius: 0.9rem;
+  background: transparent;
+  color: #ffffff;
+}
+
+.landing-mobile-toggle span {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  margin: 0.12rem auto;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.landing-mobile-toggle.is-open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.landing-mobile-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.landing-mobile-toggle.is-open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.landing-mobile-panel {
+  border-top: 1px solid rgba(199, 160, 92, 0.12) !important;
+  background: var(--clarity-dark) !important;
+  padding: 0 1.4rem 1.35rem !important;
+}
+
+.landing-mobile-links,
+.landing-mobile-actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.landing-mobile-links {
+  padding-top: 1rem;
+}
+
+.landing-mobile-links a {
+  width: max-content;
+}
+
+.landing-mobile-actions {
+  padding-top: 1rem;
+}
+
+.message-popup-card {
+  border: 1px solid var(--clarity-border) !important;
+  background: var(--clarity-surface) !important;
+  box-shadow: var(--clarity-shadow) !important;
+}
+
+.message-popup-title,
+.message-popup-item,
+.message-popup-close {
+  color: var(--clarity-ink) !important;
+}
+
+.message-popup-subtitle {
+  color: var(--clarity-muted) !important;
+}
+
+.message-popup-badge {
+  background: var(--clarity-gold-soft) !important;
+  color: var(--clarity-gold-deep) !important;
+}
+
+.public-footer,
+.landing-footer {
+  margin-top: 2.5rem;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.public-footer__shell,
+.landing-footer-grid {
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.8rem 2rem !important;
+  border: 0 !important;
+  border-radius: 1.2rem 1.2rem 0 0 !important;
+  background: var(--clarity-dark) !important;
+  box-shadow: 0 -10px 34px -28px rgba(18, 15, 12, 0.54) !important;
+}
+
+.public-footer__brand p,
+.public-footer__group span,
+.public-footer__group a,
+.landing-footer p,
+.landing-footer a,
+.landing-footer span {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.public-footer__group h3,
+.landing-footer h3,
+.landing-footer-logo__text {
+  color: var(--clarity-gold) !important;
+}
+
+.public-footer .landing-brand__mark,
+.landing-footer .landing-brand__mark {
+  background: rgba(199, 160, 92, 0.14) !important;
+  color: var(--clarity-gold) !important;
+}
+
+.landing-page {
+  padding-bottom: 3rem !important;
+}
+
+.landing-collection-section,
+.landing-benefits-section,
+.landing-feature-section,
+.landing-testimonial-section,
+.search-reference-grid {
+  display: none !important;
+}
+
+.landing-hero {
+  padding-top: 1rem !important;
+}
+
+.landing-hero-frame {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.landing-hero-surface {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr) !important;
+  gap: 1.7rem !important;
+  min-height: auto !important;
+  padding: 2rem !important;
+  border: 0 !important;
+  border-top: 5px solid var(--clarity-gold) !important;
+  border-radius: 1.3rem !important;
+  background: linear-gradient(135deg, #27211d 0%, #332b25 52%, #4b3d31 100%) !important;
+  box-shadow: var(--clarity-shadow-strong) !important;
+  overflow: hidden !important;
+}
+
+.landing-hero-surface::before {
+  display: none !important;
+}
+
+.landing-hero-surface::after {
+  content: "";
+  position: absolute;
+  right: -8rem;
+  bottom: -8rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 160, 92, 0.48), rgba(199, 160, 92, 0) 70%);
+}
+
+.landing-hero-haze,
+.landing-hero-grain,
+.landing-hero-note--floating,
+.landing-hero-pagination {
+  display: none !important;
+}
+
+.landing-hero-copy,
+.landing-hero-reserve,
+.landing-hero-metrics {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-hero-copy {
+  max-width: 36rem;
+}
+
+.landing-eyebrow,
+.landing-section-kicker,
+.landing-section-kicker--light,
+.landing-hero-reserve__eyebrow,
+.search-page-kicker,
+.parking-detail-chart-summary-pill,
+.parking-detail-page .parking-time-preview__pill,
+.parking-detail-page .parking-detail-floating-chip__label,
+.auth-panel__eyebrow,
+.auth-panel__route-label,
+.auth-panel__promo span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: var(--clarity-gold-soft) !important;
+  color: var(--clarity-gold-deep) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+}
+
+.landing-display-title,
+.landing-hero-surface .landing-display-title {
+  max-width: 10.5ch;
+  margin-top: 1rem !important;
+  color: #ffffff !important;
+  font-size: clamp(2.9rem, 6vw, 4.85rem) !important;
+  line-height: 0.96 !important;
+}
+
+.landing-display-title span {
+  color: var(--clarity-gold) !important;
+}
+
+.landing-copy,
+.landing-hero-surface .landing-copy {
+  max-width: 34rem;
+  margin-top: 0.9rem !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+}
+
+.landing-hero-actions {
+  margin-top: 1.8rem !important;
+}
+
+.landing-hero-facts,
+.landing-hero-metrics {
+  display: grid !important;
+  gap: 0.9rem !important;
+}
+
+.landing-hero-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  margin-top: 1.8rem !important;
+}
+
+.landing-hero-metrics {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.landing-hero-fact,
+.landing-hero-metric {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 1rem !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.landing-hero-fact span,
+.landing-hero-metric span {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.landing-hero-fact strong,
+.landing-hero-metric strong {
+  color: #ffffff !important;
+}
+
+.landing-hero-media__image {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  height: 15rem !important;
+  align-self: start;
+  border-radius: 1.2rem !important;
+  object-fit: cover;
+  box-shadow: var(--clarity-shadow) !important;
+}
+
+.landing-hero-media__overlay {
+  display: none !important;
+}
+
+.landing-hero-reserve {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 1.35rem !important;
+  border: 0 !important;
+  border-top: 4px solid var(--clarity-gold) !important;
+  border-radius: 1rem !important;
+  background: var(--clarity-surface) !important;
+  box-shadow: var(--clarity-shadow) !important;
+  align-self: end;
+}
+
+.landing-hero-reserve__head,
+.landing-hero-reserve__fields,
+.landing-hero-reserve__summary {
+  gap: 0.9rem !important;
+}
+
+.landing-hero-reserve__name,
+.landing-section-title,
+.landing-media-card__title,
+.landing-process-card h3,
+.landing-map-legend__item strong,
+.landing-cta-card strong,
+.auth-panel h1,
+.auth-panel strong,
+.parking-detail-page h1,
+.parking-detail-page h2,
+.parking-detail-page h3,
+.parking-detail-page h4,
+.search-page h1,
+.search-page h2,
+.search-page h3 {
+  color: var(--clarity-ink) !important;
+}
+
+.landing-hero-reserve__rate,
+.landing-media-card__price,
+.landing-collection-card__count,
+.search-result-card__price,
+.parking-detail-page .text-2xl.font-bold,
+.parking-detail-page .text-3xl.font-bold {
+  color: var(--clarity-gold-deep) !important;
+}
+
+.landing-hero-reserve__field span,
+.landing-hero-reserve__field strong,
+.landing-hero-reserve__summary-item span,
+.landing-hero-reserve__summary-item strong,
+.landing-section-copy,
+.landing-media-card__copy,
+.landing-process-card p,
+.landing-map-legend__item span,
+.search-page p,
+.search-page label,
+.search-page .text-gray-200,
+.search-page .text-gray-300,
+.search-page .text-gray-400,
+.search-page .text-gray-500,
+.parking-detail-page p,
+.parking-detail-page label,
+.parking-detail-page .text-gray-300,
+.parking-detail-page .text-gray-400,
+.parking-detail-page .text-gray-500,
+.auth-panel p,
+.auth-form__hint,
+.auth-panel__foot p {
+  color: var(--clarity-muted) !important;
+}
+
+.landing-stat-band,
+.landing-featured-section,
+.landing-process-section,
+.landing-finder-section,
+.landing-cta-section {
+  margin-top: 2rem !important;
+}
+
+.landing-stat-band,
+.landing-card-rack,
+.landing-process-grid,
+.landing-map-legend {
+  gap: 1.1rem !important;
+}
+
+.landing-stat-band__card,
+.landing-process-card,
+.landing-media-card,
+.landing-filter-bar,
+.landing-map-panel,
+.landing-cta-section {
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 1rem !important;
+  background: var(--clarity-surface) !important;
+  box-shadow: var(--clarity-shadow) !important;
+}
+
+.landing-stat-band__card,
+.landing-process-card,
+.landing-media-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-stat-band__card::before,
+.landing-process-card::before,
+.landing-media-card::before,
+.landing-filter-bar::before,
+.landing-map-panel::before,
+.landing-cta-section::before,
+.search-filter-card::before,
+.search-result-card::before,
+.parking-detail-booking-shell::before,
+.parking-detail-light-card::before,
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--clarity-gold), var(--clarity-gold-deep));
+}
+
+.landing-map-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f4 100%) !important;
+}
+
+.landing-map-point {
+  background: linear-gradient(135deg, var(--clarity-gold), var(--clarity-gold-deep)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 26px -16px rgba(167, 128, 63, 0.5) !important;
+}
+
+.landing-cta-section {
+  background: linear-gradient(135deg, #2a241f 0%, #372f28 100%) !important;
+  color: #ffffff !important;
+}
+
+.landing-cta-section .landing-section-title,
+.landing-cta-section .landing-section-copy,
+.landing-cta-section .landing-cta-card strong,
+.landing-cta-section .landing-cta-card p,
+.landing-cta-section .landing-cta-card span {
+  color: #ffffff !important;
+}
+
+.landing-cta-card {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.landing-cta-form input,
+.landing-filter-field select,
+.landing-hero-reserve__field select,
+.search-page .booking-input,
+.search-page .booking-select,
+.parking-detail-page .booking-input,
+.parking-detail-page .booking-select,
+.parking-detail-page .booking-date-input,
+.auth-input {
+  min-height: 3.2rem;
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 0.85rem !important;
+  background: #ffffff !important;
+  color: var(--clarity-ink) !important;
+  box-shadow: none !important;
+}
+
+.landing-cta-form input::placeholder,
+.search-page .booking-input::placeholder,
+.parking-detail-page .booking-input::placeholder,
+.auth-input::placeholder {
+  color: #9a9ea4 !important;
+}
+
+.search-page {
+  padding-top: 0 !important;
+}
+
+.search-hero-panel,
+.search-filter-card,
+.search-result-card,
+.search-empty-state,
+.search-type-summary-card,
+.parking-detail-booking-shell,
+.parking-detail-light-card,
+.booking-step-card,
+.parking-detail-helper-card,
+.parking-detail-accent-card,
+.parking-time-preview,
+.parking-detail-type-item,
+.parking-detail-summary-total,
+.auth-panel,
+.auth-panel__route,
+.auth-panel__promo,
+.auth-alert,
+.auth-benefit,
+.auth-support-card {
+  position: relative;
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 1rem !important;
+  background: var(--clarity-surface) !important;
+  box-shadow: var(--clarity-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.search-hero-panel,
+.booking-hero-card {
+  border: 0 !important;
+  border-top: 5px solid var(--clarity-gold) !important;
+  border-radius: 1rem !important;
+  background: linear-gradient(135deg, #26201c 0%, #342c26 54%, #473b31 100%) !important;
+}
+
+.search-hero-panel h1,
+.search-hero-panel p,
+.search-hero-panel label,
+.search-hero-panel .text-white,
+.search-hero-panel .text-gray-300,
+.search-hero-panel .text-gray-400,
+.search-hero-panel .text-cyan-100,
+.booking-hero-card h2,
+.booking-hero-card p,
+.booking-hero-card .text-white,
+.booking-hero-card .text-gray-300,
+.booking-hero-card .text-cyan-100,
+.booking-hero-card .text-cyan-200 {
+  color: #ffffff !important;
+}
+
+.search-shell,
+.search-summary-card {
+  border-radius: 0.9rem !important;
+  background: rgba(18, 15, 12, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.search-shell .text-white,
+.search-summary-card .text-white,
+.search-summary-card .text-gray-400,
+.search-summary-card .text-gray-500 {
+  color: #ffffff !important;
+}
+
+.search-summary-card {
+  background: rgba(18, 15, 12, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.search-filter-card {
+  padding-top: 1.6rem !important;
+}
+
+.search-filter-box,
+.search-query-shell,
+.search-query-field,
+.search-result-stat,
+.search-result-card__side,
+.parking-detail-page .rounded-xl.border,
+.parking-detail-page .rounded-\[1\.25rem\].border,
+.parking-detail-page .rounded-\[1\.35rem\].border {
+  border: 1px solid var(--clarity-border) !important;
+  background: var(--clarity-surface-soft) !important;
+}
+
+.search-query-field,
+.search-query-shell {
+  border-radius: 0.95rem !important;
+}
+
+.search-results-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.search-result-card--split {
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr) !important;
+  gap: 0 !important;
+  overflow: hidden;
+}
+
+.search-result-card__media {
+  min-height: 100%;
+}
+
+.search-result-card__body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr) !important;
+  gap: 1.2rem !important;
+  padding: 1.25rem !important;
+}
+
+.search-result-card__facts {
+  gap: 0.9rem !important;
+}
+
+.search-result-card__availability {
+  padding: 0.95rem 1rem !important;
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--clarity-surface-soft) !important;
+}
+
+.search-result-card__side {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.2rem !important;
+}
+
+.search-rating-pill,
+.parking-detail-floating-chip,
+.search-page .parking-type-pill,
+.parking-detail-page .parking-type-pill {
+  border: 1px solid rgba(199, 160, 92, 0.16) !important;
+  background: var(--clarity-gold-soft) !important;
+  color: var(--clarity-gold-deep) !important;
+  box-shadow: none !important;
+}
+
+.search-page .type-open,
+.parking-detail-page .type-open {
+  background: rgba(55, 157, 88, 0.12) !important;
+  border-color: rgba(55, 157, 88, 0.18) !important;
+  color: #2f7c49 !important;
+}
+
+.search-page .type-covered,
+.parking-detail-page .type-covered {
+  background: var(--clarity-gold-soft) !important;
+  border-color: rgba(199, 160, 92, 0.18) !important;
+  color: var(--clarity-gold-deep) !important;
+}
+
+.search-page .type-multi-level,
+.parking-detail-page .type-multi-level {
+  background: rgba(62, 88, 131, 0.12) !important;
+  border-color: rgba(62, 88, 131, 0.16) !important;
+  color: #495f8c !important;
+}
+
+.search-progress-fill,
+#availability-bar {
+  background: linear-gradient(90deg, var(--clarity-gold), var(--clarity-gold-deep)) !important;
+}
+
+.parking-detail-page {
+  padding-top: 0 !important;
+}
+
+.parking-detail-page .container {
+  max-width: 1360px !important;
+}
+
+.parking-detail-booking-layout {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.6rem !important;
+}
+
+.parking-detail-booking-panel,
+.parking-detail-booking-layout > .space-y-6 {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.parking-detail-booking-shell {
+  overflow: hidden !important;
+}
+
+.parking-detail-booking-shell > .border-b {
+  border-bottom: 0 !important;
+  background: linear-gradient(135deg, var(--clarity-gold), var(--clarity-gold-deep)) !important;
+}
+
+.parking-detail-booking-shell > .border-b h3,
+.parking-detail-booking-shell > .border-b p,
+.parking-detail-booking-shell > .border-b span,
+.parking-detail-booking-shell > .border-b strong,
+.parking-detail-booking-shell > .border-b .text-white,
+.parking-detail-booking-shell > .border-b .text-gray-400,
+.parking-detail-booking-shell > .border-b .text-cyan-200 {
+  color: #ffffff !important;
+}
+
+.booking-hero-card .rounded-\\[1\\.35rem\\] {
+  border: 1px solid rgba(199, 160, 92, 0.22) !important;
+  background: #ffffff !important;
+}
+
+.booking-hero-card .rounded-\\[1\\.35rem\\] .text-white {
+  color: var(--clarity-ink) !important;
+}
+
+.booking-hero-card .rounded-\\[1\\.35rem\\] .text-gray-300 {
+  color: var(--clarity-muted) !important;
+}
+
+.booking-hero-card .rounded-\\[1\\.35rem\\] .text-cyan-300 {
+  color: var(--clarity-gold-deep) !important;
+}
+
+.booking-form-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.booking-form-hero-stat {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.booking-form-hero-stat span {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.booking-form-hero-stat strong {
+  color: #ffffff !important;
+}
+
+.booking-step-card {
+  padding: 1.15rem !important;
+  box-shadow: none !important;
+}
+
+.booking-step-card__head,
+.booking-field-grid,
+.booking-summary-grid,
+.parking-time-preview__grid,
+.parking-time-board-stats,
+.parking-detail-metric-grid {
+  gap: 0.95rem !important;
+}
+
+.booking-step-card__index {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--clarity-gold-soft);
+  color: var(--clarity-gold-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.booking-step-card__meta,
+.booking-step-card__meta--pill {
+  color: var(--clarity-gold-deep) !important;
+}
+
+.parking-time-preview,
+.parking-detail-summary-total,
+.parking-detail-helper-card,
+.parking-detail-accent-card {
+  padding: 1rem !important;
+}
+
+.parking-detail-booking-layout > .space-y-6 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.parking-detail-showcase-card,
+.parking-detail-chart-card,
+.parking-detail-type-card,
+.parking-detail-booking-layout > .space-y-6 > :last-child {
+  grid-column: 1 / -1;
+}
+
+.parking-detail-showcase-card {
+  height: 22rem !important;
+  border: 1px solid var(--clarity-border);
+  box-shadow: var(--clarity-shadow);
+}
+
+.parking-detail-showcase-card .absolute.inset-0 {
+  background: linear-gradient(180deg, rgba(31, 24, 19, 0.06), rgba(31, 24, 19, 0.68)) !important;
+}
+
+.parking-detail-metric-card,
+.parking-time-preview__item,
+.parking-time-board-stat,
+.parking-detail-type-item {
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--clarity-surface-soft) !important;
+}
+
+.parking-detail-page .icon-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  min-height: 3rem;
+  border-radius: 0.85rem;
+  background: var(--clarity-gold-soft);
+  color: var(--clarity-gold-deep);
+  font-weight: 700;
+}
+
+.parking-detail-chart-card {
+  padding-top: 1.35rem !important;
+}
+
+.parking-chart-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.parking-chart-summary-pill,
+.parking-detail-chart-legend span {
+  border: 1px solid var(--clarity-border) !important;
+  background: var(--clarity-surface-soft) !important;
+}
+
+.slot-map-button {
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 0.95rem !important;
+  background: #ffffff !important;
+  color: var(--clarity-ink) !important;
+  box-shadow: none !important;
+}
+
+.slot-map-button.is-available {
+  background: rgba(55, 157, 88, 0.07) !important;
+  border-color: rgba(55, 157, 88, 0.18) !important;
+}
+
+.slot-map-button.is-scheduled {
+  background: rgba(199, 160, 92, 0.1) !important;
+  border-color: rgba(199, 160, 92, 0.18) !important;
+}
+
+.slot-map-button.is-occupied {
+  background: rgba(202, 83, 83, 0.06) !important;
+  border-color: rgba(202, 83, 83, 0.16) !important;
+}
+
+.slot-map-button.is-selected {
+  border-color: rgba(199, 160, 92, 0.44) !important;
+  box-shadow: 0 0 0 3px rgba(199, 160, 92, 0.14) !important;
+}
+
+.parking-detail-page .slot-map-dot--available {
+  background: #379d58 !important;
+}
+
+.parking-detail-page .slot-map-dot--scheduled {
+  background: var(--clarity-gold) !important;
+}
+
+.parking-detail-page .slot-map-dot--occupied {
+  background: #ca5353 !important;
+}
+
+.parking-detail-back-link,
+.parking-detail-page .text-cyan-100,
+.parking-detail-page .text-cyan-200,
+.parking-detail-page .text-amber-100,
+.parking-detail-page .text-emerald-100 {
+  color: var(--clarity-muted) !important;
+}
+
+.auth-portal {
+  padding: 2.25rem 0.9rem !important;
+}
+
+.auth-portal__shell {
+  width: min(1180px, 100%) !important;
+  grid-template-columns: minmax(0, 0.98fr) minmax(350px, 0.82fr) !important;
+  border: 1px solid var(--clarity-border) !important;
+  border-radius: 1.2rem !important;
+  background: var(--clarity-surface) !important;
+  box-shadow: var(--clarity-shadow-strong) !important;
+  overflow: hidden !important;
+}
+
+.auth-showcase {
+  gap: 1rem !important;
+  padding: 1.25rem !important;
+  background: linear-gradient(135deg, #26201c 0%, #342c26 58%, #4b3d31 100%) !important;
+}
+
+.auth-showcase::before {
+  inset: auto 0 0 0 !important;
+  width: 100%;
+  height: 4px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, var(--clarity-gold), var(--clarity-gold-deep));
+}
+
+.auth-showcase__brand,
+.auth-showcase__brand-copy strong,
+.auth-showcase__brand-copy span,
+.auth-showcase__copy h1,
+.auth-showcase__copy p,
+.auth-showcase__chip,
+.auth-showcase__back,
+.auth-support-card,
+.auth-benefit,
+.auth-showcase__eyebrow {
+  color: #ffffff !important;
+}
+
+.auth-showcase__brand-mark,
+.auth-showcase__back,
+.auth-showcase__chip,
+.auth-showcase__eyebrow,
+.auth-showcase .auth-support-card,
+.auth-showcase .auth-benefit {
+  border: 1px solid rgba(199, 160, 92, 0.18) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.auth-scene {
+  border: 1px solid rgba(199, 160, 92, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.auth-panel {
+  padding-top: 1.35rem !important;
+}
+
+.auth-panel__route,
+.auth-panel__promo,
+.auth-alert,
+.auth-benefit,
+.auth-support-card {
+  box-shadow: none !important;
+}
+
+.auth-panel__foot a,
+.auth-link {
+  color: var(--clarity-gold-deep) !important;
+  font-weight: 700 !important;
+}
+
+.auth-submit {
+  min-height: 3.15rem;
+}
+
+@media (max-width: 1180px) {
+  .landing-hero-surface {
+    grid-template-columns: 1fr !important;
+  }
+
+  .landing-hero-media__image,
+  .landing-hero-media__overlay {
+    display: none !important;
+  }
+
+  .landing-hero-reserve {
+    width: 100% !important;
+  }
+
+  .parking-detail-booking-layout > .space-y-6 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .landing-nav-links,
+  .landing-nav-actions {
+    display: none !important;
+  }
+
+  .landing-mobile-toggle {
+    display: inline-block !important;
+  }
+
+  .landing-nav__row {
+    padding: 0.95rem 1.2rem !important;
+  }
+
+  .public-footer__shell,
+  .landing-footer-grid,
+  .auth-portal__shell,
+  .landing-stat-band,
+  .landing-process-grid,
+  .landing-card-rack,
+  .landing-hero-facts,
+  .landing-hero-metrics,
+  .search-result-card__body,
+  .parking-detail-metric-grid,
+  .booking-form-hero-stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  .search-result-card--split,
+  .parking-detail-booking-layout,
+  .parking-detail-booking-layout > .space-y-6 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .search-result-card__body,
+  .search-result-card__facts,
+  .parking-time-preview__grid,
+  .booking-summary-grid,
+  .booking-field-grid,
+  .parking-time-board-stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  .auth-showcase,
+  .auth-panel {
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-site-shell {
+    width: min(1360px, calc(100% - 18px)) !important;
+  }
+
+  .landing-nav {
+    border-radius: 0 0 0.85rem 0.85rem !important;
+  }
+
+  .landing-hero-surface,
+  .search-hero-panel,
+  .search-filter-card,
+  .search-result-card,
+  .parking-detail-booking-shell,
+  .parking-detail-light-card,
+  .booking-step-card,
+  .booking-hero-card,
+  .auth-panel {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .landing-display-title {
+    font-size: 2.45rem !important;
+  }
+
+  .landing-copy {
+    font-size: 0.95rem !important;
+  }
+
+  .search-result-card--split {
+    overflow: hidden;
+  }
+
+  .search-result-card__media {
+    min-height: 16rem;
+  }
+
+  .parking-detail-showcase-card {
+    height: 17rem !important;
+  }
+}

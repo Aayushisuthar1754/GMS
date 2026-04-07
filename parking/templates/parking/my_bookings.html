@@ -1,0 +1,203 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}My Bookings - ParkEase{% endblock %}
+{% block theme_styles %}
+  <link rel="stylesheet" href="{% static 'reference-theme.css' %}?v=20260330-bookings-1" />
+{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'my-bookings.css' %}?v=20260330-bookings-1" />
+{% endblock %}
+{% block body_class %}landing-shell my-bookings-shell min-h-screen{% endblock %}
+{% block main_class %}my-bookings-main pt-20 md:pt-24{% endblock %}
+{% block navigation %}{{ block.super }}{% endblock %}
+
+{% block content %}
+  <div class="my-bookings-page">
+    <div class="my-bookings-site-shell">
+      <section class="my-bookings-hero">
+        <div class="my-bookings-hero__copy">
+          <span class="my-bookings-hero__eyebrow">My bookings</span>
+          <h1>Keep every parking plan in one calm, trackable workspace.</h1>
+          <p>
+            Review your live parking sessions, scheduled arrivals, and past visits from the same polished ParkEase booking hub.
+          </p>
+
+          <div class="my-bookings-highlights">
+            {% for item in bookings_page_highlights %}
+              <article class="my-bookings-highlight-card">
+                <span>{{ item.label }}</span>
+                <strong>{{ item.value }}</strong>
+                <small>{{ item.helper }}</small>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+
+        <aside class="my-bookings-feature-card">
+          {% if featured_booking %}
+            <div class="my-bookings-feature-card__media">
+              <img src="{{ featured_booking.image }}" alt="{{ featured_booking.parking_lot_name }}" />
+              <span class="my-bookings-feature-card__badge">
+                {% if featured_booking.status == "active" %}
+                  Live now
+                {% elif featured_booking.status == "confirmed" %}
+                  Next arrival
+                {% else %}
+                  Latest booking
+                {% endif %}
+              </span>
+            </div>
+
+            <div class="my-bookings-feature-card__body">
+              <div class="my-bookings-feature-card__meta">
+                <span>{{ featured_booking.type_label }}</span>
+                <span>{{ featured_booking.booking_reference }}</span>
+              </div>
+              <h2>{{ featured_booking.parking_lot_name }}</h2>
+              <p>{{ featured_booking.address }}</p>
+
+              <div class="my-bookings-feature-card__facts">
+                <div>
+                  <span>Date</span>
+                  <strong>{{ featured_booking.date }}</strong>
+                </div>
+                <div>
+                  <span>Time</span>
+                  <strong>{{ featured_booking.start_time }} to {{ featured_booking.end_time }}</strong>
+                </div>
+                <div>
+                  <span>Slot</span>
+                  <strong>{{ featured_booking.slot_number|default:"-" }}</strong>
+                </div>
+                <div>
+                  <span>Spend</span>
+                  <strong>Rs {{ featured_booking.total_price|floatformat:0 }}</strong>
+                </div>
+              </div>
+
+              <div class="my-bookings-feature-card__actions">
+                <a href="{% url 'parking_detail' featured_booking.parking_lot_id %}" class="my-bookings-primary-link">Open Parking</a>
+                <a href="#upcoming-bookings" class="my-bookings-secondary-link">Browse Timeline</a>
+              </div>
+            </div>
+          {% else %}
+            <div class="my-bookings-feature-card__empty">
+              <span class="my-bookings-feature-card__empty-kicker">No booking yet</span>
+              <h2>Your booking history will appear here.</h2>
+              <p>Book a parking lot once and ParkEase will build a clean booking timeline for you automatically.</p>
+              <a href="{% url 'search' %}" class="my-bookings-primary-link">Find Parking</a>
+            </div>
+          {% endif %}
+        </aside>
+      </section>
+
+      <section class="my-bookings-summary-strip">
+        <article class="my-bookings-summary-card">
+          <span>Upcoming arrivals</span>
+          <strong>{{ upcoming|length }}</strong>
+          <p>Confirmed reservations waiting for check-in.</p>
+        </article>
+        <article class="my-bookings-summary-card">
+          <span>Active sessions</span>
+          <strong>{{ active|length }}</strong>
+          <p>Trips that are currently running right now.</p>
+        </article>
+        <article class="my-bookings-summary-card">
+          <span>Past records</span>
+          <strong>{{ past|length }}</strong>
+          <p>Completed and cancelled bookings stored for reference.</p>
+        </article>
+      </section>
+
+      {% for section in booking_sections %}
+        <section id="{{ section.id }}" class="my-bookings-section">
+          <div class="my-bookings-section__head">
+            <div>
+              <span class="my-bookings-section__eyebrow">{{ section.eyebrow }}</span>
+              <h2>{{ section.title }}</h2>
+              <p>{{ section.description }}</p>
+            </div>
+            <span class="my-bookings-section__count">{{ section.bookings|length }}</span>
+          </div>
+
+          <div class="my-bookings-card-stack">
+            {% for booking in section.bookings %}
+              <article class="my-booking-card">
+                <div class="my-booking-card__media">
+                  <img src="{{ booking.image }}" alt="{{ booking.parking_lot_name }}" />
+                </div>
+
+                <div class="my-booking-card__body">
+                  <div class="my-booking-card__topline">
+                    <span class="my-booking-card__status {% if booking.status == 'active' %}is-active{% elif booking.status == 'confirmed' %}is-confirmed{% elif booking.status == 'completed' %}is-completed{% else %}is-cancelled{% endif %}">
+                      {{ booking.status|title }}
+                    </span>
+                    <span class="my-booking-card__reference">{{ booking.booking_reference }}</span>
+                  </div>
+
+                  <div class="my-booking-card__heading">
+                    <div>
+                      <span class="my-booking-card__type">{{ booking.type_label }}</span>
+                      <h3>{{ booking.parking_lot_name }}</h3>
+                    </div>
+                    <div class="my-booking-card__price">
+                      <span>Total</span>
+                      <strong>Rs {{ booking.total_price|floatformat:0 }}</strong>
+                    </div>
+                  </div>
+
+                  <p class="my-booking-card__address">{{ booking.address }}</p>
+
+                  <div class="my-booking-card__details">
+                    <div>
+                      <span>Date</span>
+                      <strong>{{ booking.date }}</strong>
+                    </div>
+                    <div>
+                      <span>Schedule</span>
+                      <strong>{{ booking.start_time }} to {{ booking.end_time }}</strong>
+                    </div>
+                    <div>
+                      <span>Slot</span>
+                      <strong>{{ booking.slot_number|default:"-" }}</strong>
+                    </div>
+                    <div>
+                      <span>Vehicle</span>
+                      <strong>{{ booking.vehicle_number }}</strong>
+                    </div>
+                  </div>
+
+                  <div class="my-booking-card__footer">
+                    <div class="my-booking-card__chips">
+                      <span>{{ booking.duration }} hour{{ booking.duration|pluralize }}</span>
+                      <span>
+                        {% if booking.payment_method != "-" %}
+                          {% if booking.payment_status == "pending" %}
+                            {{ booking.payment_method_label }} pending
+                          {% else %}
+                            {{ booking.payment_method_label }}
+                          {% endif %}
+                        {% else %}
+                          Payment pending
+                        {% endif %}
+                      </span>
+                      <span>{{ booking.vehicle_model }}</span>
+                    </div>
+                    <a href="{% url 'parking_detail' booking.parking_lot_id %}" class="my-booking-card__link">View Parking</a>
+                  </div>
+                </div>
+              </article>
+            {% empty %}
+              <div class="my-bookings-empty-state">
+                <h3>Nothing to show here yet</h3>
+                <p>{{ section.empty_message }}</p>
+                <a href="{% url 'search' %}" class="my-bookings-primary-link">Explore Parking</a>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

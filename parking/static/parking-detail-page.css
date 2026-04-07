@@ -1,0 +1,3191 @@
+body.parking-detail-shell .parking-detail-main {
+  padding-top: 132px !important;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap {
+  position: relative;
+  z-index: 40;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .navbar-custom {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(1280px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 22px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(7, 16, 32, 0.88), rgba(18, 36, 61, 0.78));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 26px 70px rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(24px);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .logo-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #f8fafc;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .logo-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #04111f;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 16px 30px rgba(249, 115, 22, 0.28);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .logo-box > span:last-child {
+  display: grid;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #f8fafc;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .logo-sub {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex: 1 1 720px;
+  flex-wrap: wrap;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  color: #d1fae5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.14);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-item {
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-item:hover,
+body.parking-detail-shell .parking-search-nav-wrap .nav-item.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-item.active {
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.3);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .btn-login,
+body.parking-detail-shell .parking-search-nav-wrap .btn-access {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .btn-login {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #f8fafc;
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .btn-login:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .btn-access {
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  color: #ffffff;
+  box-shadow: 0 16px 30px rgba(34, 197, 94, 0.24);
+}
+
+body.parking-detail-shell .parking-search-nav-wrap .btn-access:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 34px rgba(34, 197, 94, 0.32);
+}
+
+body.parking-detail-shell .landing-nav-wrap {
+  padding-top: 1rem;
+}
+
+body.parking-detail-shell .landing-nav__row,
+body.parking-detail-shell .landing-brand,
+body.parking-detail-shell .landing-nav-links,
+body.parking-detail-shell .landing-nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+body.parking-detail-shell .landing-nav__row {
+  gap: 1.4rem;
+}
+
+body.parking-detail-shell .landing-brand {
+  flex: 0 0 auto;
+  gap: 0.78rem;
+  white-space: nowrap;
+}
+
+body.parking-detail-shell .landing-nav-links {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 1.3rem;
+  justify-content: center;
+}
+
+body.parking-detail-shell .landing-nav-actions {
+  flex: 0 0 auto;
+  gap: 0.9rem;
+}
+
+body.parking-detail-shell :is(.landing-nav-links a, .landing-action-link, .landing-button) {
+  white-space: nowrap;
+}
+
+body.parking-detail-shell .landing-nav {
+  border: 1px solid rgba(68, 105, 221, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 22px 55px -38px rgba(44, 62, 117, 0.34);
+}
+
+html[data-theme="estate"] body.parking-detail-shell .landing-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  background-image: none !important;
+  border: 1px solid rgba(68, 105, 221, 0.12) !important;
+  box-shadow: 0 22px 55px -38px rgba(44, 62, 117, 0.34) !important;
+}
+
+html[data-theme="estate"] body.parking-detail-shell :is(.landing-brand, .landing-brand__text, .landing-nav-links a, .landing-action-link, .landing-mobile-links a) {
+  color: #2c3e75 !important;
+}
+
+html[data-theme="estate"] body.parking-detail-shell .landing-brand__mark {
+  background: linear-gradient(135deg, #2c3e75, #4469dd) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="estate"] body.parking-detail-shell .landing-button--primary {
+  background: linear-gradient(135deg, #f6a31c, #ee8c08) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 18px 30px -20px rgba(238, 140, 8, 0.45) !important;
+}
+
+html[data-theme="estate"] body.parking-detail-shell .landing-button--ghost {
+  background: #edf3ff !important;
+  border-color: rgba(68, 105, 221, 0.12) !important;
+  color: #2c3e75 !important;
+}
+
+body.parking-detail-shell .landing-nav-links {
+  justify-content: center;
+}
+
+.parking-detail-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(245, 219, 178, 0.14), transparent 22%),
+    radial-gradient(circle at 85% 16%, rgba(72, 104, 206, 0.09), transparent 18%),
+    linear-gradient(180deg, #fffdf9 0%, #f8f7f4 100%);
+}
+
+.parking-detail-page,
+.parking-detail-page button,
+.parking-detail-page input,
+.parking-detail-page select,
+.parking-detail-page textarea,
+.parking-detail-page a,
+.parking-detail-page p,
+.parking-detail-page span,
+.parking-detail-page label,
+.parking-detail-page strong {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+}
+
+.parking-detail-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) auto;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 1.65rem;
+}
+
+.parking-detail-intro__copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 54rem;
+}
+
+.parking-detail-intro__kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(68, 105, 221, 0.14);
+  background: #eff5ff;
+  color: #5770a8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.parking-detail-intro__title {
+  color: #2e4785 !important;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.parking-detail-intro__meta {
+  max-width: 48rem;
+  color: #7084b5 !important;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.parking-detail-intro__chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.parking-detail-intro__chip {
+  padding: 1rem 1.1rem;
+  border-radius: 1.45rem;
+  border: 1px solid rgba(93, 122, 187, 0.14);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 42px -36px rgba(44, 62, 117, 0.22);
+}
+
+.parking-detail-intro__chip span {
+  display: block;
+  color: #7990be !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.parking-detail-intro__chip strong {
+  display: block;
+  margin-top: 0.55rem;
+  color: #314983 !important;
+  font-size: 1.06rem;
+  font-weight: 800;
+}
+
+.parking-detail-intro__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.parking-detail-page .container {
+  max-width: 95rem !important;
+}
+
+.parking-detail-page .booking-hero-card {
+  display: none !important;
+}
+
+.parking-detail-page .text-white,
+.parking-detail-page h1,
+.parking-detail-page h2,
+.parking-detail-page h3,
+.parking-detail-page h4,
+.parking-detail-page h5,
+.parking-detail-page h6 {
+  color: #2e4785 !important;
+}
+
+.parking-detail-page p,
+.parking-detail-page label,
+.parking-detail-page .text-gray-300,
+.parking-detail-page .text-gray-400,
+.parking-detail-page .text-gray-500,
+.parking-detail-page .text-cyan-100,
+.parking-detail-page .text-cyan-200,
+.parking-detail-page .text-amber-100,
+.parking-detail-page .text-emerald-100 {
+  color: #7084b5 !important;
+}
+
+.parking-detail-back-link {
+  color: #7990be !important;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.parking-detail-back-link:hover {
+  color: #2f487f !important;
+}
+
+.parking-detail-top-cta,
+.parking-detail-secondary-button,
+.parking-detail-page .booking-cta-button {
+  border: 1px solid transparent !important;
+  border-radius: 1.25rem !important;
+  background: linear-gradient(135deg, #214a5f 0%, #2d647d 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 24px 42px -30px rgba(25, 55, 72, 0.42);
+}
+
+.parking-detail-secondary-button {
+  background: linear-gradient(135deg, #eef4ff 0%, #e5eefc 100%) !important;
+  border-color: rgba(79, 109, 179, 0.14) !important;
+  color: #30467d !important;
+  box-shadow: none;
+}
+
+.parking-detail-secondary-button:hover {
+  background: linear-gradient(135deg, #e6efff 0%, #dde8fb 100%) !important;
+}
+
+.parking-detail-page .booking-cta-button:hover,
+.parking-detail-top-cta:hover {
+  filter: saturate(1.04);
+  transform: translateY(-1px);
+}
+
+.parking-detail-booking-layout {
+  align-items: start !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.5rem !important;
+}
+
+@media (min-width: 1181px) {
+  .parking-detail-booking-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr) !important;
+  }
+}
+
+.parking-detail-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.parking-detail-booking-panel,
+.parking-detail-booking-shell {
+  width: 100%;
+}
+
+.parking-detail-booking-shell {
+  position: relative !important;
+  top: auto !important;
+}
+
+.parking-detail-showcase-card {
+  grid-column: 1 / -1;
+}
+
+.parking-detail-booking-companion {
+  grid-column: 1;
+}
+
+.parking-detail-metric-grid,
+.parking-detail-availability-card {
+  grid-column: 2;
+  align-self: start;
+}
+
+.parking-detail-booking-shell,
+.parking-detail-light-card,
+.booking-step-card,
+.parking-detail-helper-card,
+.parking-detail-accent-card,
+.parking-time-preview,
+.parking-detail-summary-total,
+.parking-detail-chart-card,
+.parking-detail-type-item,
+.parking-detail-type-card {
+  border: 1px solid rgba(93, 122, 187, 0.14) !important;
+  border-radius: 2rem !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 30px 68px -52px rgba(44, 62, 117, 0.22) !important;
+}
+
+.parking-detail-booking-shell {
+  max-width: none !important;
+  overflow: hidden !important;
+}
+
+.parking-detail-booking-shell > .border-b {
+  border-bottom: 0 !important;
+  background: linear-gradient(135deg, #c99d53 0%, #c29a55 100%) !important;
+  padding: 2rem 2rem 1.9rem !important;
+}
+
+.parking-detail-booking-shell > .border-b h3,
+.parking-detail-booking-shell > .border-b p,
+.parking-detail-booking-shell > .border-b span,
+.parking-detail-booking-shell > .border-b strong,
+.parking-detail-booking-shell > .border-b .text-white,
+.parking-detail-booking-shell > .border-b .text-gray-400,
+.parking-detail-booking-shell > .border-b .text-cyan-200 {
+  color: #ffffff !important;
+}
+
+.parking-detail-booking-shell .inline-flex.rounded-full {
+  border-radius: 999px !important;
+  border-color: rgba(255, 247, 230, 0.24) !important;
+  background: rgba(255, 248, 232, 0.92) !important;
+  color: #8aa7d2 !important;
+}
+
+.booking-form-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.booking-form-hero-stat {
+  border-radius: 1.3rem;
+  border: 1px solid rgba(255, 245, 227, 0.18);
+  background: rgba(255, 240, 213, 0.18);
+  padding: 1rem 1.15rem;
+}
+
+.booking-form-hero-stat span {
+  display: block;
+  color: rgba(233, 241, 255, 0.84) !important;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.booking-form-hero-stat strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: #ffffff !important;
+  font-size: 1rem;
+}
+
+.booking-journey-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.parking-detail-helper-card {
+  padding: 1.2rem 1.35rem !important;
+  background: linear-gradient(180deg, #f4f7ff 0%, #eef3ff 100%) !important;
+  border-color: rgba(125, 146, 204, 0.2) !important;
+}
+
+.booking-step-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1.45rem !important;
+}
+
+.booking-step-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 7rem;
+  background: linear-gradient(180deg, rgba(245, 248, 255, 0.96), rgba(245, 248, 255, 0));
+  pointer-events: none;
+}
+
+.booking-step-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-step-card__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.15rem;
+  height: 4.15rem;
+  border-radius: 999px;
+  background: #f2e6d1 !important;
+  color: #b68533 !important;
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.booking-step-card__body {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.booking-step-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.booking-step-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 177, 76, 0.24) !important;
+  background: #fff4df !important;
+  color: #f29a14 !important;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.booking-step-card__title {
+  margin-top: 1rem;
+  color: #314a84 !important;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.booking-step-card__meta,
+.booking-step-card__meta--pill {
+  color: #bd8a35 !important;
+  font-weight: 700;
+}
+
+.booking-step-card__meta--pill {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: #f7eddb;
+}
+
+.booking-field-grid,
+.booking-summary-grid,
+.parking-time-preview__grid,
+.parking-time-board-stats,
+.parking-detail-metric-grid {
+  gap: 1rem !important;
+}
+
+.booking-input,
+.booking-select,
+.booking-date-input {
+  width: 100%;
+  min-height: 4.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(102, 128, 188, 0.18) !important;
+  border-radius: 1.25rem !important;
+  background: #ffffff !important;
+  color: #2d4479 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.booking-input::placeholder {
+  color: #a1aecb !important;
+}
+
+.booking-input:focus,
+.booking-select:focus,
+.booking-date-input:focus {
+  border-color: rgba(89, 118, 187, 0.38) !important;
+  box-shadow: 0 0 0 4px rgba(89, 118, 187, 0.1) !important;
+}
+
+.booking-step-spotlight,
+.parking-time-preview,
+.parking-detail-summary-total,
+.parking-detail-page .rounded-xl.border,
+.parking-detail-page .rounded-\[1\.25rem\].border,
+.parking-detail-page .rounded-\[1\.35rem\].border {
+  background: linear-gradient(180deg, #f7faff 0%, #eff4ff 100%) !important;
+  border-color: rgba(112, 138, 195, 0.14) !important;
+}
+
+.parking-time-preview__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.parking-time-preview__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px !important;
+  background: #fff1dd !important;
+  color: #c38a2c !important;
+  font-weight: 700;
+}
+
+.parking-time-preview__item,
+.parking-time-board-stat,
+.parking-detail-metric-card,
+.parking-detail-type-item {
+  border: 1px solid rgba(100, 129, 188, 0.14) !important;
+  border-radius: 1.4rem !important;
+  background: #f8fbff !important;
+  box-shadow: none !important;
+}
+
+.parking-time-preview__item,
+.parking-time-board-stat,
+.parking-detail-metric-card {
+  padding: 1rem 1.15rem;
+}
+
+.parking-time-preview__label,
+.parking-time-board-stat__label {
+  display: block;
+  color: #7890c1 !important;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.parking-time-preview__value,
+.parking-time-board-stat__value {
+  display: block;
+  margin-top: 0.45rem;
+  color: #314983 !important;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.parking-detail-page .booking-summary-grid > div {
+  border-color: rgba(100, 129, 188, 0.14) !important;
+  background: #f8fbff !important;
+}
+
+.parking-detail-summary-total {
+  padding: 1rem 1.25rem !important;
+}
+
+#booking-readiness {
+  border-radius: 1.35rem !important;
+  font-weight: 600;
+}
+
+#submit-booking-button {
+  min-height: 5.4rem;
+  border-radius: 1.6rem !important;
+  font-size: 1.15rem;
+}
+
+.parking-detail-showcase-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  height: 30rem !important;
+  border-radius: 2.3rem !important;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 244, 220, 0.3), transparent 22%),
+    radial-gradient(circle at 82% 16%, rgba(247, 208, 139, 0.22), transparent 18%),
+    linear-gradient(145deg, #23384b 0%, #304f69 42%, #536d87 100%);
+  box-shadow: 0 34px 80px -54px rgba(40, 48, 74, 0.32);
+}
+
+.parking-detail-showcase-backdrop,
+.parking-detail-showcase-image,
+.parking-detail-showcase-card .absolute.inset-0,
+.parking-detail-showcase-content,
+.parking-detail-floating-chip {
+  position: absolute;
+}
+
+.parking-detail-showcase-backdrop,
+.parking-detail-showcase-image,
+.parking-detail-showcase-card .absolute.inset-0 {
+  inset: 0;
+}
+
+.parking-detail-showcase-backdrop {
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(255, 252, 244, 0.28), transparent 18%),
+    linear-gradient(160deg, rgba(28, 48, 64, 0.96), rgba(71, 95, 121, 0.92));
+}
+
+.parking-detail-showcase-image {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.parking-detail-showcase-card.has-image-error .parking-detail-showcase-image {
+  opacity: 0;
+}
+
+.parking-detail-showcase-card .absolute.inset-0 {
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(22, 20, 16, 0.04), rgba(22, 20, 16, 0.56)) !important;
+}
+
+.parking-detail-floating-chip {
+  max-width: 23rem;
+  padding: 1.25rem 1.4rem !important;
+  border: 1px solid rgba(198, 151, 82, 0.14) !important;
+  border-radius: 2rem !important;
+  background: rgba(255, 247, 231, 0.95) !important;
+  color: #3f557c !important;
+  z-index: 3;
+  box-shadow: 0 22px 44px -32px rgba(81, 62, 25, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.parking-detail-floating-chip--top {
+  top: 1.6rem !important;
+  left: 1.6rem !important;
+}
+
+.parking-detail-floating-chip--right {
+  top: 1.6rem !important;
+  right: 1.6rem !important;
+}
+
+.parking-detail-floating-chip__label {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #b98937 !important;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.parking-detail-floating-chip__value {
+  color: #5b6f95 !important;
+}
+
+.parking-detail-showcase-card .parking-detail-floating-chip__value {
+  color: #5b6f95 !important;
+}
+
+.parking-detail-showcase-card .parking-detail-floating-chip {
+  color: #3f557c !important;
+}
+
+.parking-detail-showcase-card .parking-detail-floating-chip *:not(.parking-detail-floating-chip__label) {
+  color: #5b6f95 !important;
+}
+
+.parking-detail-showcase-card .parking-type-pill {
+  border-radius: 999px !important;
+  padding: 0.55rem 0.95rem;
+}
+
+.parking-detail-showcase-content {
+  right: 1.6rem;
+  bottom: 1.6rem;
+  left: 1.6rem;
+  z-index: 3;
+}
+
+.parking-detail-showcase-content h1,
+.parking-detail-showcase-content h2 {
+  color: #ffffff !important;
+  text-shadow: 0 18px 38px rgba(0, 0, 0, 0.26);
+}
+
+.parking-detail-showcase-location {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.parking-detail-showcase-location * {
+  color: inherit !important;
+}
+
+.parking-detail-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.parking-detail-metric-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.parking-detail-metric-card:hover,
+.parking-detail-type-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px -38px rgba(44, 62, 117, 0.22) !important;
+}
+
+.parking-detail-page .icon-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2rem;
+  min-height: 3.2rem;
+  border-radius: 1rem;
+  background: #eef4ff !important;
+  color: #385ab0 !important;
+  font-weight: 800;
+}
+
+.parking-detail-type-card {
+  padding: 1.6rem !important;
+}
+
+.parking-detail-type-item {
+  padding: 1.2rem;
+}
+
+.parking-detail-type-item.is-active {
+  background: linear-gradient(135deg, rgba(68, 105, 221, 0.09), rgba(246, 163, 28, 0.12)) !important;
+  border-color: rgba(82, 113, 186, 0.22) !important;
+}
+
+.parking-detail-type-item__eyebrow {
+  color: #7c92c1 !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.parking-detail-type-item__title {
+  margin-top: 0.7rem;
+  color: #314983 !important;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.parking-detail-type-item__copy,
+.parking-detail-type-item__helper {
+  margin-top: 0.8rem;
+  color: #7084b5 !important;
+  line-height: 1.65;
+}
+
+.parking-detail-chart-card {
+  padding: 1.55rem !important;
+}
+
+.parking-detail-chart-card.is-slot-layout-hidden > :not(.parking-detail-slot-layout-placeholder) {
+  display: none !important;
+}
+
+.parking-detail-chart-card.is-slot-layout-hidden {
+  padding: 1.15rem !important;
+}
+
+.parking-detail-slot-layout-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 0.85rem;
+  min-height: clamp(148px, 18vw, 190px);
+  padding: 1.35rem 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(circle at top, rgba(74, 150, 204, 0.16), transparent 48%),
+    linear-gradient(180deg, rgba(19, 44, 56, 0.96) 0%, rgba(28, 63, 80, 0.92) 100%);
+  text-align: center;
+}
+
+.parking-detail-slot-layout-placeholder__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #fff7e8;
+  color: #b9832d;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.parking-detail-chart-card .parking-detail-slot-layout-placeholder h3 {
+  margin: 0;
+  color: #f7fbff !important;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.parking-detail-chart-card .parking-detail-slot-layout-placeholder p {
+  max-width: 34rem;
+  margin: 0;
+  color: rgba(224, 236, 246, 0.9) !important;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.parking-detail-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.parking-detail-chart-legend span {
+  border-radius: 999px !important;
+  border: 1px solid rgba(198, 151, 82, 0.18) !important;
+  background: #fff9ef !important;
+  color: #6f84b8 !important;
+}
+
+.parking-chart-shell {
+  padding: 1.55rem;
+  border-radius: 2rem;
+  background: linear-gradient(180deg, #1a3747 0%, #1f4457 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.parking-chart-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.parking-chart-summary-pill {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #fff7e8 !important;
+  color: #b9832d !important;
+  padding: 0.95rem 1.45rem !important;
+}
+
+.parking-chart-stage,
+.parking-chart-aisle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.45rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d6e3ee !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.parking-chart-stage {
+  min-height: 4.2rem;
+  margin-top: 1.3rem;
+}
+
+.parking-chart-row-label {
+  color: #d8e4ef !important;
+  font-weight: 700;
+}
+
+.slot-map-button {
+  min-height: 11.5rem;
+  padding: 1rem 0.95rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 1.3rem !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #dce6ef !important;
+  box-shadow: none !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.slot-map-button:hover {
+  transform: translateY(-2px);
+}
+
+.slot-map-button.is-available {
+  background: linear-gradient(180deg, rgba(32, 91, 73, 0.74), rgba(25, 70, 58, 0.9)) !important;
+  border-color: rgba(98, 214, 156, 0.28) !important;
+}
+
+.slot-map-button.is-scheduled {
+  background: linear-gradient(180deg, rgba(131, 94, 40, 0.56), rgba(109, 79, 34, 0.86)) !important;
+  border-color: rgba(255, 205, 110, 0.24) !important;
+}
+
+.slot-map-button.is-occupied {
+  background: linear-gradient(180deg, rgba(78, 56, 68, 0.6), rgba(70, 48, 60, 0.88)) !important;
+  border-color: rgba(243, 101, 101, 0.2) !important;
+}
+
+.slot-map-button.is-selected {
+  border-color: rgba(113, 185, 255, 0.64) !important;
+  box-shadow: 0 0 0 4px rgba(113, 185, 255, 0.16) !important;
+}
+
+.slot-map-topline,
+.slot-map-meta,
+.slot-map-time,
+.slot-map-caption {
+  color: #dbe7f3 !important;
+}
+
+.slot-map-number {
+  color: #dbe7f3 !important;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.slot-map-meta {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.slot-map-time {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.slot-map-caption {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.parking-detail-page .slot-map-dot--available {
+  background: #4dd083 !important;
+}
+
+.parking-detail-page .slot-map-dot--scheduled {
+  background: #ffcf73 !important;
+}
+
+.parking-detail-page .slot-map-dot--occupied {
+  background: #f26b6b !important;
+}
+
+.parking-detail-page .parking-chart-shell .text-cyan-100,
+.parking-detail-page .parking-chart-shell .text-cyan-200 {
+  color: #d3e1ec !important;
+}
+
+.parking-detail-page .parking-type-pill {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+.parking-detail-page .type-covered {
+  background: rgba(68, 105, 221, 0.12);
+  color: #2d4478;
+}
+
+.parking-detail-page .type-open {
+  background: rgba(73, 196, 124, 0.14);
+  color: #207545;
+}
+
+.parking-detail-page .type-multi-level {
+  background: rgba(246, 163, 28, 0.14);
+  color: #b57613;
+}
+
+.parking-detail-light-card .flex.items-center.gap-3.rounded-xl {
+  border-color: rgba(100, 129, 188, 0.14) !important;
+  background: #f8fbff !important;
+}
+
+.parking-detail-light-card iframe {
+  background: #eef3ff;
+}
+
+@media (max-width: 1380px) {
+  body.parking-detail-shell .landing-nav-links {
+    gap: 1rem;
+  }
+
+  body.parking-detail-shell .landing-nav-actions {
+    gap: 0.7rem;
+  }
+
+  .parking-detail-intro__chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1180px) {
+  .parking-detail-booking-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-detail-aside {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-detail-booking-companion,
+  .parking-detail-metric-grid,
+  .parking-detail-availability-card {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .parking-detail-showcase-card {
+    height: 24rem !important;
+  }
+
+  .parking-detail-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .parking-detail-intro__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 980px) {
+  body.parking-detail-shell .landing-nav-links,
+  body.parking-detail-shell .landing-nav-actions {
+    display: none;
+  }
+
+  .parking-detail-aside {
+    grid-template-columns: 1fr !important;
+  }
+
+  .booking-form-hero-stats,
+  .parking-time-board-stats,
+  .parking-detail-metric-grid,
+  .parking-time-preview__grid,
+  .booking-summary-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .booking-step-card {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-detail-showcase-card {
+    height: 22rem !important;
+  }
+
+  .parking-detail-floating-chip {
+    max-width: 18rem;
+  }
+
+  body.parking-detail-shell .parking-search-nav-wrap .nav-cluster {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .parking-detail-page .container {
+    max-width: 100% !important;
+  }
+
+  .booking-form-hero-stats,
+  .parking-time-board-stats,
+  .parking-detail-metric-grid,
+  .parking-time-preview__grid,
+  .booking-summary-grid,
+  .parking-detail-light-card .grid,
+  .parking-detail-type-card .grid,
+  .parking-chart-summary-bar {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-detail-chart-head,
+  .parking-time-preview__header,
+  .booking-step-card__head {
+    flex-direction: column;
+  }
+
+  body.parking-detail-shell .parking-search-nav-wrap .navbar-custom {
+    width: min(100%, calc(100% - 20px));
+    padding: 14px 16px;
+    border-radius: 22px;
+  }
+
+  .parking-detail-intro__chips {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-detail-showcase-card {
+    height: 20rem !important;
+    border-radius: 1.6rem !important;
+  }
+
+  .parking-detail-floating-chip {
+    position: absolute;
+    max-width: 14rem;
+    padding: 1rem 1.05rem !important;
+  }
+
+  .parking-detail-floating-chip--top {
+    top: 1rem !important;
+    left: 1rem !important;
+  }
+
+  .parking-detail-floating-chip--right {
+    top: auto !important;
+    right: 1rem !important;
+    bottom: 1rem !important;
+  }
+
+  .parking-chart-shell {
+    padding: 1rem;
+    border-radius: 1.5rem;
+  }
+
+  .slot-map-button {
+    min-height: 9.5rem;
+  }
+
+  .parking-detail-booking-shell > .border-b,
+  .parking-detail-light-card,
+  .parking-detail-chart-card,
+  .booking-step-card {
+    border-radius: 1.5rem !important;
+  }
+
+  #submit-booking-button {
+    min-height: 4.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body.parking-detail-shell .parking-search-nav-wrap .nav-live-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body.parking-detail-shell .parking-search-nav-wrap .nav-links,
+  body.parking-detail-shell .parking-search-nav-wrap .nav-buttons {
+    width: 100%;
+  }
+
+  body.parking-detail-shell .parking-search-nav-wrap .nav-buttons a {
+    flex: 1 1 140px;
+  }
+}
+
+.parking-detail-booking-shell > .border-b {
+  background: linear-gradient(135deg, #09162a 0%, #10304c 56%, #156f6d 100%) !important;
+}
+
+.parking-detail-booking-shell .inline-flex.rounded-full {
+  border-color: rgba(125, 211, 252, 0.24) !important;
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #d7f4ff !important;
+}
+
+.booking-form-hero-stat {
+  border-color: rgba(125, 211, 252, 0.2) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.booking-step-card__index {
+  background: linear-gradient(135deg, #0ea5e9, #22c55e) !important;
+  color: #ffffff !important;
+  box-shadow: 0 16px 26px rgba(14, 165, 233, 0.2) !important;
+}
+
+.booking-step-card__eyebrow {
+  border-color: rgba(34, 211, 238, 0.18) !important;
+  background: rgba(14, 165, 233, 0.08) !important;
+  color: #16728d !important;
+}
+
+.booking-step-card__meta,
+.booking-step-card__meta--pill {
+  color: #1684a0 !important;
+}
+
+.booking-step-card__meta--pill,
+.parking-time-preview__pill {
+  background: rgba(14, 165, 233, 0.1) !important;
+  color: #116783 !important;
+}
+
+.parking-detail-helper-card,
+.parking-step-spotlight,
+.parking-detail-level-note,
+.parking-time-preview,
+.parking-detail-summary-total,
+.parking-detail-page .rounded-xl.border,
+.parking-detail-page .rounded-\[1\.25rem\].border,
+.parking-detail-page .rounded-\[1\.35rem\].border {
+  background: linear-gradient(180deg, #f3faff 0%, #eefaf6 100%) !important;
+  border-color: rgba(108, 169, 192, 0.18) !important;
+}
+
+.parking-detail-command-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.parking-detail-command-card {
+  padding: 1.05rem 1.15rem;
+  border-radius: 1.45rem;
+  border: 1px solid rgba(108, 169, 192, 0.16);
+  background: linear-gradient(180deg, #f9fcff 0%, #f0f8ff 100%);
+  box-shadow: 0 18px 40px -34px rgba(44, 62, 117, 0.18);
+}
+
+.parking-detail-command-card__label,
+.parking-detail-booking-companion__eyebrow,
+.parking-detail-booking-companion__card span,
+.parking-detail-booking-companion__step span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.parking-detail-command-card__label,
+.parking-detail-booking-companion__eyebrow {
+  color: #5a7ca4 !important;
+}
+
+.parking-detail-command-card__value {
+  display: block;
+  margin-top: 0.55rem;
+  color: #223f64 !important;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.parking-detail-command-card__hint {
+  display: block;
+  margin-top: 0.4rem;
+  color: #6f86a8 !important;
+  line-height: 1.55;
+}
+
+.parking-detail-guest-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.parking-detail-guest-copy {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef7ff 100%) !important;
+  border-color: rgba(108, 169, 192, 0.18) !important;
+}
+
+.parking-detail-booking-companion {
+  padding: 1.55rem !important;
+}
+
+.parking-detail-booking-companion__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.parking-detail-booking-companion__card {
+  padding: 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(108, 169, 192, 0.16);
+  background: linear-gradient(180deg, #f9fcff 0%, #f0f8ff 100%);
+}
+
+.parking-detail-booking-companion__card strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: #21405f !important;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.parking-detail-booking-companion__timeline {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.parking-detail-booking-companion__step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.parking-detail-booking-companion__step span {
+  width: 2.6rem;
+  height: 2.6rem;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0ea5e9, #22c55e);
+  color: #ffffff !important;
+  letter-spacing: 0.04em;
+}
+
+.parking-detail-booking-companion__step strong {
+  color: #213e62 !important;
+}
+
+.parking-detail-booking-companion__step p {
+  margin-top: 0.32rem;
+  color: #6f86a8 !important;
+  line-height: 1.6;
+}
+
+.parking-detail-lower-grid__primary,
+.parking-detail-lower-grid__secondary {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.parking-detail-feature-chip {
+  border-color: rgba(108, 169, 192, 0.18) !important;
+  background: linear-gradient(180deg, #f7fbff 0%, #eef8ff 100%) !important;
+}
+
+.parking-detail-feature-chip span:last-child {
+  color: #2b4673 !important;
+}
+
+.parking-detail-map-card iframe {
+  border: 0;
+}
+
+.slot-map-button.is-level-muted {
+  opacity: 0.4;
+  transform: scale(0.985);
+}
+
+@media (max-width: 1080px) {
+  .parking-detail-command-strip,
+  .parking-detail-booking-companion__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .parking-detail-booking-companion__step {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-detail-command-card,
+  .parking-detail-booking-companion,
+  .parking-detail-lower-grid__primary > *,
+  .parking-detail-lower-grid__secondary > * {
+    border-radius: 1.45rem !important;
+  }
+}
+
+/* Dark detail redesign */
+body.parking-detail-shell {
+  background: #090611;
+}
+
+body.parking-detail-shell .parking-detail-main {
+  padding-top: 108px !important;
+  background:
+    radial-gradient(circle at top left, rgba(168, 85, 247, 0.12), transparent 24%),
+    radial-gradient(circle at top right, rgba(236, 72, 153, 0.12), transparent 22%),
+    linear-gradient(180deg, #090611 0%, #0d0716 100%);
+}
+
+body.parking-detail-shell .site-motion-backdrop {
+  opacity: 0.18;
+}
+
+body.parking-detail-shell .public-footer.landing-footer {
+  display: none;
+}
+
+.parking-detail-nav-wrap {
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  padding: 0;
+  background: rgba(7, 4, 14, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.parking-detail-nav {
+  width: min(1280px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.parking-detail-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #f5b4ff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.parking-detail-nav__logo {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #6d5dfc, #ff4fb1);
+  color: #ffffff;
+  box-shadow: 0 18px 32px rgba(255, 79, 177, 0.28);
+}
+
+.parking-detail-nav__brand-text {
+  color: #f48ff6;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.parking-detail-nav__links,
+.parking-detail-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.parking-detail-nav__links {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.parking-detail-nav__links a,
+.parking-detail-nav__action {
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.parking-detail-nav__links a:hover,
+.parking-detail-nav__action:hover {
+  color: #ffffff;
+}
+
+.parking-detail-nav__action {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parking-detail-nav__action--ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.parking-detail-nav__action--primary {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #ffffff;
+  box-shadow: 0 18px 30px rgba(168, 85, 247, 0.3);
+}
+
+.parking-detail-page {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(168, 85, 247, 0.14), transparent 24%),
+    radial-gradient(circle at 90% 18%, rgba(236, 72, 153, 0.12), transparent 22%),
+    linear-gradient(180deg, #0c0815 0%, #0b0712 100%) !important;
+  color: #f8f4ff;
+  padding-top: 1.5rem !important;
+  padding-bottom: 4rem !important;
+}
+
+.parking-detail-page .container {
+  max-width: 118rem !important;
+}
+
+.parking-detail-intro {
+  display: none !important;
+}
+
+.parking-detail-booking-layout {
+  grid-template-columns: minmax(0, 2.08fr) minmax(360px, 0.92fr) !important;
+  gap: 2.25rem !important;
+  align-items: start !important;
+}
+
+.parking-detail-booking-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.parking-detail-aside {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex !important;
+  flex-direction: column;
+  gap: 1.9rem !important;
+  min-width: 0;
+}
+
+.parking-detail-aside > * {
+  width: 100%;
+  margin-top: 0 !important;
+}
+
+.parking-detail-lower-grid__primary,
+.parking-detail-lower-grid__secondary {
+  grid-column: 1 / -1;
+}
+
+.parking-detail-booking-companion {
+  display: none !important;
+}
+
+.parking-detail-showcase-card,
+.parking-detail-booking-shell,
+.parking-detail-availability-card,
+.parking-detail-chart-card,
+.parking-detail-type-card,
+.parking-detail-amenities-card,
+.parking-detail-map-card,
+.parking-detail-metric-card {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #171122 !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28) !important;
+}
+
+.parking-detail-showcase-card {
+  width: 100% !important;
+  height: 33rem !important;
+  border-radius: 2rem !important;
+}
+
+.parking-detail-showcase-card.has-image-error {
+  background: linear-gradient(135deg, #221535, #13101f) !important;
+}
+
+.parking-detail-showcase-image {
+  filter: brightness(0.55) saturate(0.9) !important;
+}
+
+.parking-detail-showcase-card .absolute.inset-0 {
+  background: linear-gradient(180deg, rgba(8, 5, 15, 0.08), rgba(8, 5, 15, 0.72)) !important;
+}
+
+.parking-detail-floating-chip {
+  background: rgba(18, 11, 31, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.24);
+}
+
+.parking-detail-floating-chip__label {
+  color: #ffb7e3 !important;
+  letter-spacing: 0.08em;
+}
+
+.parking-detail-floating-chip__value {
+  color: #ffffff !important;
+}
+
+.parking-detail-showcase-content {
+  left: 2rem !important;
+  right: 2rem !important;
+  bottom: 2rem !important;
+}
+
+.parking-detail-page .parking-type-pill {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.parking-detail-showcase-content h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem) !important;
+  color: #ffffff !important;
+  line-height: 1.02;
+  text-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.parking-detail-showcase-location {
+  color: #f5d0fe !important;
+  font-size: 1.02rem;
+}
+
+.parking-detail-showcase-location .icon-dot,
+.parking-detail-page .icon-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff4fb1, #9b5cff) !important;
+  box-shadow: 0 0 0 6px rgba(236, 72, 153, 0.14);
+}
+
+.parking-detail-metric-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+}
+
+.parking-detail-metric-grid > :nth-child(4) {
+  display: none !important;
+}
+
+.parking-detail-metric-card {
+  min-height: 13rem;
+  padding: 1.8rem !important;
+  border-radius: 1.7rem !important;
+}
+
+.parking-detail-page .icon-square {
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(135deg, #a855f7, #ec4899) !important;
+  color: #ffffff !important;
+  box-shadow: 0 18px 28px rgba(168, 85, 247, 0.25);
+}
+
+.parking-detail-metric-card .text-white,
+.parking-detail-metric-card .font-bold {
+  color: #ffffff !important;
+}
+
+.parking-detail-metric-card .text-gray-400 {
+  color: #b1a8c7 !important;
+}
+
+.parking-detail-availability-card {
+  border-radius: 1.8rem !important;
+  padding: 1.7rem !important;
+}
+
+.parking-detail-availability-card h3 {
+  color: #ffffff !important;
+  font-size: 1.8rem;
+}
+
+.parking-detail-availability-card .text-gray-400 {
+  color: #c3b7dd !important;
+}
+
+.parking-detail-page #availability-bar,
+.parking-detail-availability-card #availability-bar {
+  background: linear-gradient(90deg, #a855f7, #ec4899) !important;
+}
+
+.parking-detail-booking-shell {
+  position: sticky !important;
+  top: 118px !important;
+  max-width: none !important;
+  max-height: calc(100vh - 138px);
+  overflow: auto !important;
+  border-radius: 2rem !important;
+}
+
+.parking-detail-booking-shell > .border-b {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 2rem 2rem 1.2rem !important;
+}
+
+.parking-detail-booking-shell > .border-b .inline-flex.rounded-full,
+.booking-form-hero-stats {
+  display: none !important;
+}
+
+.parking-detail-booking-shell h3,
+.parking-detail-booking-shell .text-white,
+.booking-step-card__title,
+.parking-time-preview__value,
+.parking-detail-summary-total span:last-child,
+.parking-detail-page .booking-select option {
+  color: #ffffff !important;
+}
+
+.parking-detail-booking-shell p,
+.parking-detail-booking-shell label,
+.parking-detail-booking-shell .text-gray-300,
+.parking-detail-booking-shell .text-gray-400,
+.parking-detail-booking-shell .text-gray-500,
+.parking-time-preview__label,
+.parking-time-board-stat__label {
+  color: #b7adc9 !important;
+}
+
+.parking-detail-helper-card,
+.parking-detail-guest-copy,
+.parking-detail-level-note,
+.booking-step-spotlight,
+.parking-time-preview,
+.parking-detail-summary-total,
+.parking-detail-page .rounded-xl.border,
+.parking-detail-page .rounded-\[1\.25rem\].border,
+.parking-detail-page .rounded-\[1\.35rem\].border {
+  background: #211930 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.parking-detail-helper-card {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.26) !important;
+}
+
+.parking-detail-helper-card .text-white {
+  color: #ffffff !important;
+}
+
+.parking-detail-helper-card .text-cyan-100\/80 {
+  color: #d1fae5 !important;
+}
+
+.parking-detail-command-strip {
+  display: none !important;
+}
+
+.booking-journey-form {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.booking-step-card,
+.booking-summary-card {
+  background: #1b1429 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: none !important;
+}
+
+.booking-step-card {
+  padding: 1.4rem !important;
+}
+
+.booking-step-card__index {
+  background: linear-gradient(135deg, #a855f7, #ec4899) !important;
+  box-shadow: 0 14px 22px rgba(168, 85, 247, 0.28) !important;
+}
+
+.booking-step-card__eyebrow,
+.booking-step-card__meta,
+.booking-step-card__meta--pill {
+  color: #f0abfc !important;
+}
+
+.booking-step-card__meta--pill,
+.parking-time-preview__pill {
+  background: rgba(168, 85, 247, 0.14) !important;
+  color: #f5d0fe !important;
+}
+
+.booking-input,
+.booking-select,
+.booking-date-input {
+  min-height: 3.75rem;
+  background: #2a2139 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 1rem !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.booking-input::placeholder {
+  color: #8f86a3 !important;
+}
+
+.booking-input:focus,
+.booking-select:focus,
+.booking-date-input:focus {
+  border-color: rgba(236, 72, 153, 0.35) !important;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.12) !important;
+}
+
+.booking-cta-button {
+  background: linear-gradient(135deg, #a855f7, #ec4899) !important;
+  border: 0 !important;
+  box-shadow: 0 22px 36px rgba(168, 85, 247, 0.28) !important;
+}
+
+.booking-cta-button:hover,
+.parking-detail-nav__action--primary:hover {
+  transform: translateY(-1px);
+}
+
+.parking-detail-secondary-button {
+  background: #261d36 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #f3e8ff !important;
+  box-shadow: none !important;
+}
+
+.parking-detail-secondary-button:hover {
+  background: #2f2441 !important;
+}
+
+.booking-summary-grid,
+.parking-time-preview__grid,
+.parking-time-board-stats {
+  gap: 0.9rem !important;
+}
+
+.parking-detail-chart-card,
+.parking-detail-type-card,
+.parking-detail-amenities-card,
+.parking-detail-map-card {
+  padding: 1.7rem !important;
+  border-radius: 1.8rem !important;
+}
+
+.parking-detail-chart-head h3,
+.parking-detail-type-card h3,
+.parking-detail-amenities-card h3,
+.parking-detail-map-card h3 {
+  color: #ffffff !important;
+}
+
+.parking-detail-chart-head p,
+.parking-detail-type-card p,
+.parking-detail-amenities-card p,
+.parking-detail-map-card p,
+.parking-detail-type-item__copy,
+.parking-detail-type-item__helper,
+.parking-chart-row-label,
+.slot-map-meta,
+.slot-map-caption {
+  color: #b8afcb !important;
+}
+
+.parking-chart-shell {
+  background: #110c1b !important;
+  border-radius: 1.6rem;
+}
+
+.parking-chart-summary-pill {
+  background: rgba(168, 85, 247, 0.12) !important;
+  color: #f5d0fe !important;
+}
+
+.parking-chart-stage,
+.parking-chart-aisle {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f3e8ff !important;
+}
+
+.slot-map-button {
+  background: #1b1429 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.slot-map-button.is-available {
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+.slot-map-button.is-scheduled {
+  background: rgba(245, 158, 11, 0.14) !important;
+}
+
+.slot-map-button.is-occupied {
+  background: rgba(239, 68, 68, 0.14) !important;
+}
+
+.slot-map-button.is-selected {
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.55) !important;
+}
+
+.parking-detail-type-item {
+  background: #211930 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.parking-detail-type-item__eyebrow {
+  color: #f0abfc !important;
+}
+
+.parking-detail-type-item__title {
+  color: #ffffff !important;
+}
+
+.parking-detail-feature-chip {
+  background: #241a35 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.parking-detail-feature-chip span:last-child {
+  color: #f5efff !important;
+}
+
+.parking-detail-map-card iframe {
+  border-radius: 1.5rem;
+}
+
+@media (min-width: 1100px) {
+  .parking-detail-lower-grid__primary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.8fr);
+    gap: 1.9rem;
+  }
+
+  .parking-detail-lower-grid__secondary {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.9rem;
+  }
+}
+
+@media (max-width: 1180px) {
+  .parking-detail-booking-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-detail-booking-panel,
+  .parking-detail-aside,
+  .parking-detail-lower-grid__primary,
+  .parking-detail-lower-grid__secondary {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .parking-detail-booking-panel {
+    order: 2;
+  }
+
+  .parking-detail-aside {
+    order: 1;
+  }
+
+  .parking-detail-booking-shell {
+    position: relative !important;
+    top: auto !important;
+    max-height: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .parking-detail-nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 16px 0;
+  }
+
+  .parking-detail-nav__links,
+  .parking-detail-nav__actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .parking-detail-metric-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-detail-showcase-card {
+    height: 27rem !important;
+  }
+}
+
+@media (max-width: 720px) {
+  body.parking-detail-shell .parking-detail-main {
+    padding-top: 128px !important;
+  }
+
+  .parking-detail-nav {
+    width: min(100%, calc(100% - 20px));
+  }
+
+  .parking-detail-nav__action {
+    width: 100%;
+  }
+
+  .parking-detail-showcase-card {
+    height: 22rem !important;
+  }
+
+  .parking-detail-showcase-content {
+    left: 1.25rem !important;
+    right: 1.25rem !important;
+    bottom: 1.25rem !important;
+  }
+
+  .parking-detail-showcase-content h2 {
+    font-size: 2rem !important;
+  }
+
+  .parking-detail-floating-chip {
+    max-width: 12rem;
+  }
+
+  .parking-detail-booking-shell > .border-b,
+  .parking-detail-booking-shell .px-6.py-6,
+  .parking-detail-booking-shell .lg\:px-7.lg\:py-7 {
+    padding-left: 1.2rem !important;
+    padding-right: 1.2rem !important;
+  }
+}
+
+/* Home page theme adaptation for copied layout */
+body.parking-detail-shell {
+  background:
+    radial-gradient(circle at top left, rgba(22, 55, 72, 0.12), transparent 24%),
+    radial-gradient(circle at 86% 10%, rgba(61, 111, 130, 0.12), transparent 22%),
+    linear-gradient(180deg, #ece1d3 0%, #f4ede3 44%, #faf7f1 100%) !important;
+}
+
+body.parking-detail-shell .parking-detail-main {
+  padding-top: 132px !important;
+  background: transparent !important;
+}
+
+body.parking-detail-shell .site-motion-backdrop {
+  opacity: 0.72;
+}
+
+body.parking-detail-shell .public-footer.landing-footer {
+  display: block !important;
+}
+
+.parking-detail-page {
+  background: transparent !important;
+  color: #163748 !important;
+}
+
+.parking-detail-booking-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(360px, 0.96fr) !important;
+}
+
+.parking-detail-showcase-card,
+.parking-detail-booking-shell,
+.parking-detail-availability-card,
+.parking-detail-chart-card,
+.parking-detail-type-card,
+.parking-detail-amenities-card,
+.parking-detail-map-card,
+.parking-detail-metric-card,
+.booking-step-card,
+.booking-summary-card {
+  border: 1px solid rgba(22, 55, 72, 0.10) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
+  box-shadow: 0 28px 72px -54px rgba(7, 15, 20, 0.24) !important;
+}
+
+.parking-detail-showcase-card {
+  background: linear-gradient(135deg, #163748, #254d62) !important;
+}
+
+.parking-detail-showcase-card.has-image-error {
+  background: linear-gradient(135deg, #23495b, #173748) !important;
+}
+
+.parking-detail-showcase-image {
+  filter: brightness(0.62) saturate(0.95) !important;
+}
+
+.parking-detail-showcase-card .absolute.inset-0 {
+  background: linear-gradient(180deg, rgba(7, 15, 20, 0.08), rgba(7, 15, 20, 0.74)) !important;
+}
+
+.parking-detail-floating-chip {
+  background: rgba(255, 250, 244, 0.92) !important;
+  border-color: rgba(22, 55, 72, 0.12) !important;
+  box-shadow: 0 18px 38px -28px rgba(7, 15, 20, 0.28) !important;
+}
+
+.parking-detail-floating-chip__label {
+  color: #8d6c4d !important;
+}
+
+.parking-detail-floating-chip__value {
+  color: #163748 !important;
+}
+
+.parking-detail-showcase-card .parking-type-pill {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.parking-detail-showcase-content h2,
+.parking-detail-showcase-location,
+.parking-detail-showcase-location * {
+  color: #ffffff !important;
+}
+
+.parking-detail-metric-card .font-bold,
+.parking-detail-metric-card .text-white,
+.parking-detail-availability-card h3,
+.parking-detail-chart-card h3,
+.parking-detail-type-card h3,
+.parking-detail-amenities-card h3,
+.parking-detail-map-card h3,
+.parking-detail-type-item__title,
+.parking-time-board-stat__value,
+.parking-time-preview__value,
+.booking-step-card__title,
+.parking-detail-page #total-price,
+.parking-detail-page #price-per-hour,
+.parking-detail-page #payment-method-summary,
+.parking-detail-page #slot-summary,
+.parking-detail-page #duration-summary {
+  color: #163748 !important;
+}
+
+.parking-detail-metric-card .text-gray-400,
+.parking-detail-availability-card .text-gray-400,
+.parking-detail-chart-card p,
+.parking-detail-type-card p,
+.parking-detail-map-card p,
+.parking-detail-type-item__copy,
+.parking-detail-type-item__helper,
+.parking-time-board-stat__label,
+.parking-time-preview__label,
+.booking-step-card__meta,
+.booking-step-card__meta--pill,
+.parking-detail-page .text-gray-300,
+.parking-detail-page .text-gray-400,
+.parking-detail-page .text-gray-500 {
+  color: #62727a !important;
+}
+
+body.parking-detail-shell .parking-detail-chart-card.is-slot-layout-hidden .parking-detail-slot-layout-placeholder h3 {
+  color: #fff6dc !important;
+  text-shadow: 0 10px 26px rgba(7, 15, 20, 0.18);
+}
+
+body.parking-detail-shell .parking-detail-chart-card.is-slot-layout-hidden .parking-detail-slot-layout-placeholder p {
+  color: rgba(238, 246, 255, 0.92) !important;
+}
+
+.parking-detail-page .icon-square {
+  background: linear-gradient(135deg, #1f85ff, #1b48cb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 16px 28px rgba(27, 72, 203, 0.24) !important;
+}
+
+.parking-detail-chart-card.slot-chart-focus {
+  border-color: rgba(31, 133, 255, 0.28) !important;
+  box-shadow:
+    0 0 0 4px rgba(31, 133, 255, 0.12),
+    0 28px 72px -54px rgba(7, 15, 20, 0.24) !important;
+}
+
+.parking-detail-booking-shell {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
+}
+
+.parking-detail-booking-shell > .border-b {
+  background: linear-gradient(135deg, #163748 0%, #3d6f82 100%) !important;
+  border-bottom: 0 !important;
+}
+
+.parking-detail-booking-shell > .border-b h3,
+.parking-detail-booking-shell > .border-b p,
+.parking-detail-booking-shell > .border-b span,
+.parking-detail-booking-shell > .border-b strong,
+.parking-detail-booking-shell > .border-b .text-white,
+.parking-detail-booking-shell > .border-b .text-gray-400,
+.parking-detail-booking-shell > .border-b .text-cyan-200 {
+  color: #ffffff !important;
+}
+
+.parking-detail-helper-card,
+.parking-detail-level-note,
+.booking-step-spotlight,
+.parking-time-preview,
+.parking-detail-summary-total,
+.parking-detail-page .rounded-xl.border,
+.parking-detail-page .rounded-\[1\.25rem\].border,
+.parking-detail-page .rounded-\[1\.35rem\].border,
+.parking-detail-guest-copy {
+  background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%) !important;
+  border-color: rgba(22, 55, 72, 0.10) !important;
+}
+
+.parking-detail-helper-card {
+  background: linear-gradient(180deg, #eef8ff 0%, #e9f6ff 100%) !important;
+}
+
+.parking-detail-helper-card .text-white,
+.parking-detail-level-note .text-white,
+.booking-step-spotlight .text-white {
+  color: #163748 !important;
+}
+
+.parking-detail-helper-card .text-cyan-100\/80,
+.parking-detail-level-note .text-cyan-200,
+.booking-step-spotlight .text-cyan-200,
+.booking-step-spotlight .text-white\/90 {
+  color: #3d6f82 !important;
+}
+
+.booking-step-card__index {
+  background: linear-gradient(135deg, #1f85ff, #1b48cb) !important;
+  box-shadow: 0 14px 24px rgba(27, 72, 203, 0.24) !important;
+}
+
+.booking-step-card__eyebrow {
+  color: #3d6f82 !important;
+}
+
+.booking-step-card__meta--pill,
+.parking-time-preview__pill {
+  background: rgba(31, 133, 255, 0.10) !important;
+  color: #1b48cb !important;
+}
+
+.booking-input,
+.booking-select,
+.booking-date-input {
+  background: #f4f8ff !important;
+  border-color: rgba(22, 55, 72, 0.10) !important;
+  color: #163748 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.booking-input::placeholder {
+  color: #7e8d95 !important;
+}
+
+.booking-input:focus,
+.booking-select:focus,
+.booking-date-input:focus {
+  border-color: rgba(31, 133, 255, 0.38) !important;
+  box-shadow: 0 0 0 4px rgba(31, 133, 255, 0.12) !important;
+}
+
+.booking-cta-button {
+  background: linear-gradient(145deg, #1f85ff, #1b48cb) !important;
+  box-shadow: 0 22px 34px rgba(27, 72, 203, 0.24) !important;
+}
+
+.parking-detail-secondary-button {
+  background: rgba(196, 217, 255, 0.24) !important;
+  border-color: rgba(32, 106, 229, 0.20) !important;
+  color: #0a4f9e !important;
+}
+
+.parking-detail-secondary-button:hover {
+  background: rgba(196, 217, 255, 0.34) !important;
+}
+
+.parking-chart-shell {
+  background: linear-gradient(180deg, #1a3747 0%, #1f4457 100%) !important;
+}
+
+.parking-chart-summary-pill {
+  background: #fff7e8 !important;
+  color: #b9832d !important;
+}
+
+.parking-chart-stage,
+.parking-chart-aisle {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ecf4f8 !important;
+}
+
+.slot-map-button {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.parking-detail-type-item {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%) !important;
+  border-color: rgba(22, 55, 72, 0.10) !important;
+}
+
+.parking-detail-type-item__eyebrow {
+  color: #6b8cc7 !important;
+}
+
+.parking-detail-feature-chip {
+  background: linear-gradient(180deg, #f7fbff 0%, #eef8ff 100%) !important;
+  border-color: rgba(22, 55, 72, 0.10) !important;
+}
+
+.parking-detail-feature-chip span:last-child {
+  color: #163748 !important;
+}
+
+@media (max-width: 1180px) {
+  .parking-detail-booking-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Disable motion/reveal effects on parking detail pages so content never stays hidden */
+html.js-motion body.parking-detail-shell [data-motion] {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html.js-motion body.parking-detail-shell .is-visible {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+body.parking-detail-shell .site-motion-backdrop,
+body.parking-detail-shell .motion-sheen::after,
+body.parking-detail-shell .motion-spotlight::before {
+  display: none !important;
+}
+
+body.parking-detail-shell .motion-hover-card,
+body.parking-detail-shell .motion-sheen,
+body.parking-detail-shell .parking-detail-showcase-card,
+body.parking-detail-shell .parking-detail-light-card,
+body.parking-detail-shell .booking-section-card,
+body.parking-detail-shell .booking-summary-card {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Desktop spacing rebalance */
+@media (min-width: 1181px) {
+  .parking-detail-page .container {
+    width: calc(100vw - 40px) !important;
+    max-width: calc(100vw - 40px) !important;
+  }
+
+  .parking-detail-booking-layout {
+    grid-template-columns: minmax(0, 2.15fr) minmax(360px, 0.85fr) !important;
+    gap: 1.75rem !important;
+    align-items: start !important;
+  }
+
+  .parking-detail-main-column,
+  .parking-detail-side-column,
+  .parking-detail-aside,
+  .parking-detail-lower-grid__primary,
+  .parking-detail-lower-grid__secondary {
+    display: grid;
+    gap: 1.5rem !important;
+    min-width: 0;
+    align-content: start;
+  }
+
+  .parking-detail-side-column {
+    grid-column: 1 / 2 !important;
+    grid-row: 1 !important;
+    order: 1;
+  }
+
+  .parking-detail-main-column {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 !important;
+    order: 2;
+  }
+
+  .parking-detail-main-column > *,
+  .parking-detail-side-column > *,
+  .parking-detail-booking-panel,
+  .parking-detail-aside,
+  .parking-detail-lower-grid__primary,
+  .parking-detail-lower-grid__secondary {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .parking-detail-lower-grid__primary,
+  .parking-detail-lower-grid__secondary {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-chart-seat-group {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .slot-map-button {
+    min-height: 9.4rem;
+    padding: 0.9rem 0.85rem !important;
+  }
+
+  .slot-map-meta {
+    margin-top: 0.65rem;
+  }
+
+  .slot-map-time {
+    margin-top: 0.55rem;
+  }
+
+  .slot-map-caption {
+    margin-top: 0.45rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 1180px) {
+  .parking-detail-main-column {
+    order: 1;
+  }
+
+  .parking-detail-side-column {
+    order: 2;
+  }
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #163748 0%, #2d5e74 58%, #4d8996 100%) !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero::before,
+body.parking-detail-shell .parking-detail-booking-shell__hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero::before {
+  top: -7.5rem;
+  right: -5rem;
+  width: 18rem;
+  height: 18rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 68%);
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero::after {
+  bottom: -6rem;
+  left: -3rem;
+  width: 14rem;
+  height: 14rem;
+  background: radial-gradient(circle, rgba(255, 225, 168, 0.18), transparent 72%);
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-copy {
+  max-width: 42rem;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero h3 {
+  color: #ffffff !important;
+  text-shadow: 0 14px 30px rgba(7, 15, 20, 0.18);
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero p,
+body.parking-detail-shell .parking-detail-booking-shell__hero .text-gray-400 {
+  color: rgba(239, 248, 252, 0.92) !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-kicker {
+  background: rgba(255, 247, 231, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #b77915 !important;
+  box-shadow: 0 18px 36px -32px rgba(7, 15, 20, 0.28);
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-badge {
+  min-width: 3.5rem;
+  height: 3.5rem;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stat {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(12px);
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stat span {
+  color: rgba(233, 244, 249, 0.76) !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stat strong {
+  color: #ffffff !important;
+}
+
+body.parking-detail-shell #submit-booking-button,
+body.parking-detail-shell #submit-booking-button.text-white,
+body.parking-detail-shell #submit-booking-button span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 10px 24px rgba(7, 15, 20, 0.18);
+}
+
+body.parking-detail-shell #submit-booking-button:disabled,
+body.parking-detail-shell #submit-booking-button:disabled.text-white {
+  color: rgba(255, 255, 255, 0.96) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+body.parking-detail-shell .parking-detail-helper-card__action {
+  min-height: 3rem;
+  padding: 0.85rem 1.35rem !important;
+  border-color: rgba(32, 106, 229, 0.16) !important;
+  background: #ffffff !important;
+  color: #163748 !important;
+  box-shadow: 0 18px 34px -26px rgba(31, 133, 255, 0.32);
+}
+
+body.parking-detail-shell .parking-detail-helper-card__action:hover {
+  background: #f3f8ff !important;
+}
+
+body.parking-detail-shell .parking-detail-section-head h3 {
+  margin: 0;
+}
+
+body.parking-detail-shell .parking-detail-section-head p {
+  max-width: 27rem;
+  color: #6e8094 !important;
+  line-height: 1.65;
+}
+
+body.parking-detail-shell .parking-detail-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+body.parking-detail-shell .parking-detail-feature-chip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  min-height: 5.75rem;
+  padding: 1rem 1.05rem !important;
+  border-radius: 1.4rem !important;
+  border-color: rgba(22, 55, 72, 0.10) !important;
+  background: linear-gradient(180deg, #fbfdff 0%, #eef6ff 100%) !important;
+  box-shadow: 0 20px 40px -34px rgba(20, 61, 96, 0.24) !important;
+}
+
+body.parking-detail-shell .parking-detail-feature-chip__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #ffe7f4 0%, #eef5ff 100%);
+  color: #ba5ea2 !important;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+body.parking-detail-shell .parking-detail-feature-chip__content {
+  display: grid;
+  gap: 0.28rem;
+}
+
+body.parking-detail-shell .parking-detail-feature-chip__eyebrow {
+  color: #92a2b4 !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.parking-detail-shell .parking-detail-feature-chip__title {
+  color: #163748 !important;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+body.parking-detail-shell .parking-detail-map-frame {
+  border: 1px solid rgba(22, 55, 72, 0.10) !important;
+  border-radius: 1.55rem !important;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 20px 40px -34px rgba(20, 61, 96, 0.22);
+}
+
+body.parking-detail-shell .parking-detail-map-card iframe {
+  display: block;
+  min-height: 16rem;
+}
+
+body.parking-detail-shell .parking-detail-map-card__meta {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.05rem;
+  border-radius: 1.3rem;
+  border: 1px solid rgba(22, 55, 72, 0.10);
+  background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+}
+
+body.parking-detail-shell .parking-detail-map-card__meta-label {
+  color: #8fa1b4 !important;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.parking-detail-shell .parking-detail-map-card__meta strong {
+  color: #163748 !important;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+body.parking-detail-shell .parking-detail-showcase-card {
+  overflow: hidden;
+}
+
+body.parking-detail-shell .parking-detail-showcase-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 54%;
+  background: linear-gradient(180deg, rgba(7, 15, 20, 0), rgba(7, 15, 20, 0.16) 18%, rgba(7, 15, 20, 0.60) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.parking-detail-shell .parking-detail-floating-chip {
+  border-color: rgba(22, 55, 72, 0.10) !important;
+  background: rgba(255, 250, 244, 0.95) !important;
+  box-shadow: 0 24px 44px -32px rgba(7, 15, 20, 0.28);
+}
+
+body.parking-detail-shell .parking-detail-showcase-location {
+  max-width: 30rem;
+}
+
+body.parking-detail-shell .parking-detail-showcase-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+
+body.parking-detail-shell .parking-detail-showcase-metric {
+  padding: 0.88rem 0.95rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 18, 24, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+body.parking-detail-shell .parking-detail-showcase-metric span {
+  display: block;
+  color: rgba(220, 232, 242, 0.72) !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.parking-detail-shell .parking-detail-showcase-metric strong {
+  display: block;
+  margin-top: 0.42rem;
+  color: #ffffff !important;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stats,
+  body.parking-detail-shell .parking-detail-feature-grid,
+  body.parking-detail-shell .parking-detail-showcase-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  body.parking-detail-shell .parking-detail-booking-shell__hero-badge {
+    display: none !important;
+  }
+}
+
+body.parking-detail-shell .parking-detail-main {
+  padding-top: 112px !important;
+}
+
+.parking-detail-page {
+  padding-top: 0.5rem !important;
+  padding-bottom: 3rem !important;
+}
+
+.parking-detail-page .container {
+  width: min(1440px, calc(100% - 12px)) !important;
+  max-width: min(1440px, calc(100% - 12px)) !important;
+}
+
+.parking-detail-intro {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  align-items: end;
+  margin-bottom: 1.35rem !important;
+}
+
+.parking-detail-intro__copy {
+  gap: 0.8rem !important;
+  max-width: 56rem;
+}
+
+.parking-detail-intro__title {
+  font-size: clamp(2.05rem, 3.1vw, 3rem) !important;
+  line-height: 1.02;
+}
+
+.parking-detail-intro__meta {
+  max-width: 44rem;
+  font-size: 1rem !important;
+  line-height: 1.68;
+}
+
+.parking-detail-intro__chips {
+  gap: 0.85rem !important;
+}
+
+.parking-detail-intro__chip {
+  padding: 0.95rem 1rem !important;
+}
+
+.parking-detail-booking-layout {
+  grid-template-columns: minmax(0, 1.16fr) minmax(390px, 0.84fr) !important;
+  gap: 1.45rem !important;
+  align-items: start !important;
+}
+
+.parking-detail-side-column,
+.parking-detail-main-column {
+  display: grid;
+  gap: 1.3rem !important;
+  align-content: start;
+  min-width: 0;
+}
+
+.parking-detail-booking-panel,
+.parking-detail-aside {
+  width: 100%;
+  min-width: 0;
+}
+
+.parking-detail-booking-shell {
+  position: relative !important;
+  top: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero {
+  padding: 1.65rem 1.75rem !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-inner {
+  align-items: flex-start !important;
+  gap: 1rem !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-copy {
+  max-width: none !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero h3 {
+  font-size: clamp(1.95rem, 2.5vw, 2.45rem) !important;
+  line-height: 1.05;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero p {
+  max-width: 43rem;
+  font-size: 0.98rem !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero-badge {
+  flex: 0 0 auto;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.parking-detail-helper-card {
+  padding: 1.1rem 1.2rem !important;
+}
+
+.parking-detail-command-strip {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.parking-detail-command-card {
+  padding: 1rem 1.05rem;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(22, 55, 72, 0.1);
+  background: linear-gradient(180deg, #fcfeff 0%, #eef6ff 100%);
+  box-shadow: 0 18px 36px -32px rgba(20, 61, 96, 0.2);
+}
+
+.parking-detail-command-card__value {
+  font-size: 1.05rem !important;
+  line-height: 1.35;
+}
+
+.parking-detail-command-card__hint {
+  line-height: 1.55;
+}
+
+.booking-step-card::after {
+  display: none !important;
+}
+
+.booking-step-card,
+.booking-summary-card {
+  padding: 1.35rem !important;
+}
+
+.booking-step-card__head {
+  flex-wrap: wrap;
+}
+
+.booking-step-card__index {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.18rem;
+}
+
+.booking-input,
+.booking-select,
+.booking-date-input {
+  min-height: 4rem !important;
+}
+
+.parking-detail-showcase-card {
+  height: 31rem !important;
+  min-height: 31rem;
+}
+
+body.parking-detail-shell .parking-detail-floating-chip {
+  max-width: 14rem;
+  padding: 0.9rem 1rem !important;
+  border-radius: 1.4rem !important;
+}
+
+.parking-detail-floating-chip__value {
+  font-size: 0.97rem !important;
+  line-height: 1.45;
+}
+
+.parking-detail-floating-chip--top {
+  top: 1.25rem !important;
+  left: 1.25rem !important;
+  right: auto !important;
+}
+
+.parking-detail-floating-chip--right {
+  top: 1.25rem !important;
+  right: 1.25rem !important;
+  left: auto !important;
+}
+
+.parking-detail-showcase-content {
+  left: 1.5rem !important;
+  right: 1.5rem !important;
+  bottom: 1.5rem !important;
+}
+
+.parking-detail-showcase-content h2 {
+  max-width: 21rem;
+  font-size: clamp(2rem, 2.55vw, 2.85rem) !important;
+  line-height: 1.04;
+}
+
+body.parking-detail-shell .parking-detail-showcase-location {
+  max-width: 24rem;
+}
+
+body.parking-detail-shell .parking-detail-showcase-metrics {
+  max-width: none;
+}
+
+.parking-detail-booking-companion {
+  display: block !important;
+}
+
+@media (max-width: 1180px) {
+  body.parking-detail-shell .parking-detail-main {
+    padding-top: 108px !important;
+  }
+
+  .parking-detail-booking-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.15rem !important;
+  }
+
+  .parking-detail-side-column {
+    order: 1 !important;
+  }
+
+  .parking-detail-main-column {
+    order: 2 !important;
+  }
+
+  .parking-detail-intro {
+    grid-template-columns: 1fr !important;
+    align-items: start;
+  }
+
+  .parking-detail-intro__actions {
+    justify-content: flex-start !important;
+  }
+}
+
+@media (max-width: 920px) {
+  .parking-detail-page .container {
+    width: calc(100% - 8px) !important;
+    max-width: calc(100% - 8px) !important;
+  }
+
+  .parking-detail-intro__chips,
+  .parking-detail-command-strip,
+  .parking-detail-booking-companion__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .parking-detail-showcase-card {
+    height: 27rem !important;
+    min-height: 27rem;
+  }
+
+  .parking-detail-showcase-content h2 {
+    max-width: 18rem;
+  }
+}
+
+@media (max-width: 680px) {
+  body.parking-detail-shell .parking-detail-main {
+    padding-top: 100px !important;
+  }
+
+  .parking-detail-page {
+    padding-top: 0.2rem !important;
+  }
+
+  .parking-detail-intro__chips,
+  .parking-detail-command-strip,
+  .parking-detail-booking-companion__grid,
+  body.parking-detail-shell .parking-detail-feature-grid,
+  body.parking-detail-shell .parking-detail-showcase-metrics,
+  body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stats {
+    grid-template-columns: 1fr !important;
+  }
+
+  .parking-detail-showcase-card {
+    height: auto !important;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  body.parking-detail-shell .parking-detail-floating-chip {
+    position: static !important;
+    max-width: none;
+    margin-bottom: 0.75rem;
+  }
+
+  .parking-detail-showcase-content {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    padding-top: 0.35rem;
+  }
+
+  .parking-detail-showcase-content h2,
+  body.parking-detail-shell .parking-detail-showcase-location {
+    max-width: none;
+  }
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero h3,
+body.parking-detail-shell .parking-detail-booking-shell__hero p,
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stat span,
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stat strong,
+body.parking-detail-shell .parking-detail-booking-shell__hero-badge,
+body.parking-detail-shell .parking-detail-showcase-content h2,
+body.parking-detail-shell .parking-detail-showcase-location,
+body.parking-detail-shell .parking-detail-showcase-location *,
+body.parking-detail-shell .parking-detail-showcase-metric span,
+body.parking-detail-shell .parking-detail-showcase-metric strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body.parking-detail-shell .parking-detail-booking-shell__hero p,
+body.parking-detail-shell .parking-detail-booking-shell__hero .booking-form-hero-stat span,
+body.parking-detail-shell .parking-detail-showcase-location,
+body.parking-detail-shell .parking-detail-showcase-metric span {
+  opacity: 0.96;
+}

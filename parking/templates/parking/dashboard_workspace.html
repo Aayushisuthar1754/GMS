@@ -1,0 +1,540 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - ParkEase{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'dashboard-summary.css' %}" />
+{% endblock %}
+{% block body_class %}clear-dashboard-body min-h-screen{% endblock %}
+{% block navigation %}{{ block.super }}{% endblock %}
+{% block message_overlay %}{% endblock %}
+{% block main_class %}clear-dashboard-main-shell{% endblock %}
+
+{% block content %}
+  <div class="clear-dashboard-page">
+    <div class="clear-dashboard-shell">
+      <aside class="clear-dashboard-rail">
+        <a href="/" class="clear-dashboard-rail__brand">
+          <span class="clear-dashboard-rail__brand-mark">P</span>
+          <span class="clear-dashboard-rail__brand-copy">
+            <strong>ParkEase</strong>
+            <span>Parking workspace</span>
+          </span>
+        </a>
+
+        <nav class="clear-dashboard-nav" aria-label="Dashboard sections">
+          <a class="is-active" href="#overview" aria-label="Overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a href="#activity" aria-label="Activity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19h16"></path>
+              <path d="M7 15V9"></path>
+              <path d="M12 15V5"></path>
+              <path d="M17 15v-3"></path>
+            </svg>
+            <span>Activity</span>
+          </a>
+          <a href="#garage" aria-label="Garage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11.5 12 4l9 7.5"></path>
+              <path d="M5 10.5V20h14v-9.5"></path>
+              <path d="M9 20v-5h6v5"></path>
+            </svg>
+            <span>Garage</span>
+          </a>
+          <a href="#alerts" aria-label="Alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"></path>
+              <path d="M10 20a2 2 0 0 0 4 0"></path>
+            </svg>
+            <span>Alerts</span>
+          </a>
+        </nav>
+
+        <div class="clear-dashboard-rail__footer">
+          <div class="clear-dashboard-usage-card">
+            <div class="clear-dashboard-usage-card__top">
+              <div class="clear-dashboard-usage-card__score">
+                <div class="clear-dashboard-usage-card__label">Workspace score</div>
+                <strong>{{ usage_score }}%</strong>
+              </div>
+              <div class="clear-dashboard-usage-card__ring" style="--score: {{ usage_score }};">
+                <span>{{ usage_score }}</span>
+              </div>
+            </div>
+            <span class="clear-dashboard-usage-card__summary">{{ booking_total }} booking{{ booking_total|pluralize }}, {{ vehicle_count }} vehicle{{ vehicle_count|pluralize }}, {{ profile_completion }}% profile completion.</span>
+            <div class="clear-dashboard-usage-card__stats">
+              <div>
+                <strong>{{ booking_total }}</strong>
+                <span>Bookings</span>
+              </div>
+              <div>
+                <strong>{{ vehicle_count }}</strong>
+                <span>Vehicles</span>
+              </div>
+              <div>
+                <strong>{{ notifications|length }}</strong>
+                <span>Alerts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clear-dashboard-member">
+            <div class="clear-dashboard-member__avatar">{{ user.name|slice:":1"|upper }}</div>
+            <div class="clear-dashboard-member__body">
+              <span class="clear-dashboard-member__eyebrow">Workspace member</span>
+              <strong>{{ user.name|title }}</strong>
+              <span>Joined {{ member_since|date:"M Y" }}</span>
+            </div>
+          </div>
+
+          <div class="clear-dashboard-rail__links">
+            <a href="/profile/">Profile</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="clear-dashboard-main">
+        {% if dashboard_messages %}
+          <div class="clear-dashboard-alert-stack">
+            {% for message in dashboard_messages %}
+              <div class="clear-dashboard-alert {% if 'success' in message.tags %}is-success{% elif 'warning' in message.tags %}is-warning{% elif 'info' in message.tags %}is-info{% else %}is-error{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <header class="clear-dashboard-topbar">
+          <div class="clear-dashboard-greeting">
+            <div class="clear-dashboard-greeting__mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3.5"></circle>
+                <path d="M12 2v3"></path>
+                <path d="M12 19v3"></path>
+                <path d="m4.93 4.93 2.12 2.12"></path>
+                <path d="m16.95 16.95 2.12 2.12"></path>
+                <path d="M2 12h3"></path>
+                <path d="M19 12h3"></path>
+                <path d="m4.93 19.07 2.12-2.12"></path>
+                <path d="m16.95 7.05 2.12-2.12"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="clear-dashboard-kicker">Simple dashboard</div>
+              <h1>Hello, {{ user.name|title }}!</h1>
+              <p>Explore booking activity, profile readiness, and quick parking actions from one clean workspace.</p>
+            </div>
+          </div>
+
+          <div class="clear-dashboard-topbar__actions">
+            <form action="/search/" method="get" class="clear-dashboard-search">
+              <input type="search" name="q" placeholder="Search parking lot, city, or vehicle" />
+              <button type="submit" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+              </button>
+            </form>
+
+            <a href="/profile/" class="clear-dashboard-icon-button" aria-label="Open profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 20a6 6 0 0 0-12 0"></path>
+                <circle cx="12" cy="10" r="4"></circle>
+              </svg>
+            </a>
+
+            <a href="#alerts" class="clear-dashboard-icon-button clear-dashboard-icon-button--alert" aria-label="Open alerts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"></path>
+                <path d="M10 20a2 2 0 0 0 4 0"></path>
+              </svg>
+              {% if notifications %}
+                <span>{{ notifications|length }}</span>
+              {% endif %}
+            </a>
+          </div>
+        </header>
+
+        <section class="clear-dashboard-stats">
+          <article class="clear-dashboard-stat">
+            <div>
+              <div class="clear-dashboard-stat__label">Total spend</div>
+              <div class="clear-dashboard-stat__value">Rs {{ booking_spend_total|floatformat:0 }}</div>
+            </div>
+            <div class="clear-dashboard-stat__visual clear-dashboard-stat__visual--bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </article>
+
+          <article class="clear-dashboard-stat">
+            <div>
+              <div class="clear-dashboard-stat__label">Bookings</div>
+              <div class="clear-dashboard-stat__value">{{ booking_total }}</div>
+            </div>
+            <div class="clear-dashboard-stat__visual clear-dashboard-stat__visual--wave" aria-hidden="true">
+              <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+                <path d="M2 28c12 0 12-16 24-16s12 16 24 16 12-16 24-16 12 16 24 16 12-16 20-16"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="clear-dashboard-stat">
+            <div>
+              <div class="clear-dashboard-stat__label">Hours tracked</div>
+              <div class="clear-dashboard-stat__value">{{ total_hours }}</div>
+            </div>
+            <div class="clear-dashboard-stat__pill">{{ active|length }} live</div>
+          </article>
+
+          <article class="clear-dashboard-stat clear-dashboard-stat--accent">
+            <div>
+              <div class="clear-dashboard-stat__label">Usage score</div>
+              <div class="clear-dashboard-stat__value">{{ usage_score }}%</div>
+            </div>
+            <div class="clear-dashboard-stat__visual clear-dashboard-stat__visual--wave" aria-hidden="true">
+              <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+                <path d="M4 30c12 0 10-20 22-20s12 20 24 20 12-20 24-20 12 20 24 20 10-20 18-20"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <section class="clear-dashboard-grid">
+          <div class="clear-dashboard-grid__column clear-dashboard-grid__column--primary">
+            <section class="clear-panel clear-panel--overview" id="overview">
+              <div class="clear-panel__header">
+                <div>
+                  <h2>Booking overview</h2>
+                  <p>One clear snapshot of your parking flow, spend, and next trip readiness.</p>
+                </div>
+                <span class="clear-panel__status">{% if active %}On trip{% else %}On track{% endif %}</span>
+              </div>
+
+              <div class="clear-overview-cards">
+                <div class="clear-overview-card">
+                  <span>Profile completion</span>
+                  <strong>{{ profile_completion }}%</strong>
+                </div>
+                <div class="clear-overview-card">
+                  <span>Upcoming</span>
+                  <strong>{{ upcoming|length }}</strong>
+                </div>
+                <div class="clear-overview-card">
+                  <span>Completed</span>
+                  <strong>{{ past|length }}</strong>
+                </div>
+              </div>
+
+              <div class="clear-overview-chart" aria-hidden="true">
+                <svg viewBox="0 0 680 220" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="clearOverviewArea" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#5b8070" stop-opacity="0.22"></stop>
+                      <stop offset="100%" stop-color="#5b8070" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path class="clear-overview-chart__grid" d="M0 40H680M0 90H680M0 140H680M0 190H680"></path>
+                  <path class="clear-overview-chart__area" d="M0 170C45 156 52 182 95 166S145 120 188 132 236 182 282 152 330 94 375 118 425 166 470 138 518 84 564 102 616 132 680 116V220H0Z"></path>
+                  <path class="clear-overview-chart__line" d="M0 170C45 156 52 182 95 166S145 120 188 132 236 182 282 152 330 94 375 118 425 166 470 138 518 84 564 102 616 132 680 116"></path>
+                </svg>
+              </div>
+
+              <div class="clear-overview-foot">
+                <span>Member since {{ member_since|date:"d M Y" }}</span>
+                <strong>{{ booking_total }} parking record{{ booking_total|pluralize }} saved</strong>
+              </div>
+            </section>
+
+            <section class="clear-panel clear-panel--wallet" id="garage">
+              <div class="clear-wallet-layout">
+                <div class="clear-wallet-content">
+                  <div class="clear-panel__header">
+                    <div>
+                      <h3>Quick reserve</h3>
+                      <p>Keep your next parking card ready and jump back into search faster.</p>
+                    </div>
+                    <span class="clear-panel__status">{% if featured_booking %}{{ featured_booking.status|title }} pass{% else %}Pass ready{% endif %}</span>
+                  </div>
+
+                  <div class="clear-wallet-copy">
+                    <strong>{% if featured_booking %}{{ featured_booking.status|title }} booking{% else %}Ready for your next trip{% endif %}</strong>
+                    <p>
+                      {% if featured_booking %}
+                        {{ featured_booking.address }} | {{ featured_booking.date }} | {{ featured_booking.start_time }} to {{ featured_booking.end_time }}
+                      {% else %}
+                        Search nearby lots, compare prices, and keep your first confirmed booking visible here.
+                      {% endif %}
+                    </p>
+                  </div>
+
+                  <div class="clear-wallet-highlights">
+                    <div class="clear-wallet-highlight">
+                      <span>Duration</span>
+                      <strong>{% if featured_booking %}{{ featured_booking.duration }} hr{% else %}Flexible{% endif %}</strong>
+                    </div>
+                    <div class="clear-wallet-highlight">
+                      <span>Status</span>
+                      <strong>{% if featured_booking %}{{ featured_booking.status|title }}{% else %}Open{% endif %}</strong>
+                    </div>
+                    <div class="clear-wallet-highlight">
+                      <span>Vehicle</span>
+                      <strong>
+                        {% if featured_booking %}
+                          {% if featured_booking.vehicle_model != "-" %}
+                            {{ featured_booking.vehicle_model }}
+                          {% else %}
+                            {{ featured_booking.vehicle_number }}
+                          {% endif %}
+                        {% else %}
+                          Add vehicle
+                        {% endif %}
+                      </strong>
+                    </div>
+                  </div>
+
+                  <div class="clear-wallet-actions">
+                    <a href="/search/" class="clear-dashboard-button clear-dashboard-button--primary">Reserve Parking</a>
+                    <a href="/profile/" class="clear-dashboard-button clear-dashboard-button--ghost">Manage Profile</a>
+                  </div>
+                </div>
+
+                <div class="clear-wallet-visual" aria-hidden="true">
+                  <div class="clear-pass-stack">
+                    <div class="clear-pass clear-pass--back"></div>
+                    <div class="clear-pass clear-pass--mid"></div>
+                    <div class="clear-pass clear-pass--front">
+                      <div class="clear-pass__header">
+                        <div class="clear-pass__header-copy">
+                          <span class="clear-pass__eyebrow">Parking pass</span>
+                          <strong>{% if featured_booking %}{{ featured_booking.parking_lot_name }}{% else %}Reserve your next parking slot{% endif %}</strong>
+                        </div>
+                        <div class="clear-pass__brand">
+                          <span>P</span>
+                        </div>
+                      </div>
+
+                      <p class="clear-pass__location">
+                        {% if featured_booking %}
+                          {{ featured_booking.address }}
+                        {% else %}
+                          Your next reservation will appear here with slot, timing, and vehicle details.
+                        {% endif %}
+                      </p>
+
+                      <div class="clear-pass__meta-row">
+                        <em class="clear-pass__status {% if featured_booking and featured_booking.status == 'active' %}is-emerald{% elif featured_booking and featured_booking.status == 'confirmed' %}is-cobalt{% elif featured_booking and featured_booking.status == 'completed' %}is-amber{% elif featured_booking and featured_booking.status == 'cancelled' %}is-rose{% endif %}">
+                          {% if featured_booking %}{{ featured_booking.status|title }}{% else %}Ready{% endif %}
+                        </em>
+                        <div class="clear-pass__date">{% if featured_booking %}{{ featured_booking.date }}{% else %}Fast lane access{% endif %}</div>
+                      </div>
+
+                      <div class="clear-pass__details">
+                        <div class="clear-pass__detail">
+                          <span>Slot</span>
+                          <strong>{% if featured_booking %}{{ featured_booking.slot_number|default:"-" }}{% else %}Search lots{% endif %}</strong>
+                        </div>
+                        <div class="clear-pass__detail">
+                          <span>Start</span>
+                          <strong>{% if featured_booking %}{{ featured_booking.start_time }}{% else %}Pick a slot{% endif %}</strong>
+                        </div>
+                        <div class="clear-pass__detail">
+                          <span>End</span>
+                          <strong>{% if featured_booking %}{{ featured_booking.end_time }}{% else %}Set exit{% endif %}</strong>
+                        </div>
+                        <div class="clear-pass__detail">
+                          <span>Duration</span>
+                          <strong>{% if featured_booking %}{{ featured_booking.duration }} hr{% else %}Flexible{% endif %}</strong>
+                        </div>
+                      </div>
+
+                      <div class="clear-pass__footer">
+                        <div class="clear-pass__footer-item clear-pass__footer-item--wide">
+                          <span>Vehicle</span>
+                          <strong>{% if featured_booking %}{{ featured_booking.vehicle_number }}{% else %}Add vehicle{% endif %}</strong>
+                        </div>
+                        <div class="clear-pass__footer-item">
+                          <span>Amount</span>
+                          <strong>{% if featured_booking %}Rs {{ featured_booking.total_price|floatformat:0 }}{% else %}Best rate{% endif %}</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="clear-panel clear-panel--activity" id="activity">
+              <div class="clear-panel__header">
+                <div>
+                  <h3>Recent activity</h3>
+                  <p>Latest bookings, status, and billing at a glance.</p>
+                </div>
+                <span class="clear-panel__pill">{{ bookings|length }}</span>
+              </div>
+
+              <div class="clear-activity-list">
+                {% for booking in bookings|slice:":4" %}
+                  <article class="clear-activity-item">
+                    <div class="clear-activity-item__head">
+                      <span class="clear-activity-item__badge {% if booking.status == 'active' %}is-emerald{% elif booking.status == 'confirmed' %}is-cobalt{% elif booking.status == 'completed' %}is-amber{% else %}is-rose{% endif %}">
+                        {{ booking.status|title }}
+                      </span>
+                      <strong>Rs {{ booking.total_price|floatformat:0 }}</strong>
+                    </div>
+                    <h4>{{ booking.parking_lot_name }}</h4>
+                    <p>{{ booking.date }} | {{ booking.start_time }} to {{ booking.end_time }}</p>
+                    <p>Slot {{ booking.slot_number|default:"-" }} | {{ booking.vehicle_number }}</p>
+                  </article>
+                {% empty %}
+                  <div class="clear-empty-state">No bookings yet. Start with a quick parking search and your activity will appear here.</div>
+                {% endfor %}
+              </div>
+            </section>
+          </div>
+
+          <div class="clear-dashboard-grid__column clear-dashboard-grid__column--secondary">
+            <section class="clear-panel clear-panel--score">
+            <div class="clear-panel__header">
+              <div>
+                <h3>Account health</h3>
+                <p>Progress across profile details and booking activity.</p>
+              </div>
+            </div>
+
+            <div class="clear-score-hero">
+              <div class="clear-gauge" style="--score: {{ usage_score }};">
+                <div class="clear-gauge__inner">
+                  <strong>{{ usage_score }}%</strong>
+                  <span>workspace score</span>
+                </div>
+              </div>
+
+              <div class="clear-score-copy">
+                <strong>{{ usage_score }}% ready for faster booking</strong>
+                <p>Healthy activity, saved vehicle details, and profile readiness are all helping your dashboard stay in good shape.</p>
+                <div class="clear-score-chip-row">
+                  <span class="clear-score-chip">{{ booking_total }} booking{{ booking_total|pluralize }}</span>
+                  <span class="clear-score-chip">{{ vehicle_count }} vehicle{{ vehicle_count|pluralize }}</span>
+                  <span class="clear-score-chip">{{ active|length }} live trip{{ active|length|pluralize }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="clear-score-list">
+              <div class="clear-score-list__item">
+                <span>Profile completion</span>
+                <strong>{{ profile_completion }}%</strong>
+              </div>
+              <div class="clear-score-list__item">
+                <span>Saved vehicles</span>
+                <strong>{{ vehicle_count }}</strong>
+              </div>
+              <div class="clear-score-list__item">
+                <span>Active alerts</span>
+                <strong>{{ notifications|length }}</strong>
+              </div>
+            </div>
+            </section>
+
+            <aside class="clear-panel clear-panel--profile">
+              <div class="clear-profile-card">
+                <div class="clear-profile-card__eyebrow">Workspace member</div>
+                <div class="clear-profile-card__avatar">{{ user.name|slice:":1"|upper }}</div>
+                <div class="clear-profile-card__status {% if user.email_verified %}is-verified{% else %}is-pending{% endif %}">
+                  {% if user.email_verified %}Verified profile{% else %}Verification pending{% endif %}
+                </div>
+                <h3>{{ user.name|title }}</h3>
+                <p>Parking member since {{ member_since|date:"M Y" }}</p>
+
+                <div class="clear-profile-card__meta">
+                  <div class="clear-profile-card__meta-item">
+                    <span>Email</span>
+                    <strong>{{ user.email }}</strong>
+                  </div>
+                  <div class="clear-profile-card__meta-item">
+                    <span>Phone</span>
+                    <strong>{{ user.mobile_no|default:"Phone not added" }}</strong>
+                  </div>
+                </div>
+
+                <div class="clear-profile-card__stats">
+                  <div>
+                    <span>Bookings</span>
+                    <strong>{{ booking_total }}</strong>
+                  </div>
+                  <div>
+                    <span>Vehicles</span>
+                    <strong>{{ vehicle_count }}</strong>
+                  </div>
+                  <div>
+                    <span>Alerts</span>
+                    <strong>{{ notifications|length }}</strong>
+                  </div>
+                </div>
+
+                <div class="clear-profile-card__completion">
+                  <span>Profile completion</span>
+                  <strong>{{ profile_completion }}%</strong>
+                </div>
+
+                <a href="/profile/" class="clear-dashboard-button clear-dashboard-button--primary">Open Profile</a>
+              </div>
+            </aside>
+
+            <section class="clear-panel clear-panel--security" id="alerts">
+              <div class="clear-panel__header">
+                <div>
+                  <h3>Alerts and readiness</h3>
+                  <p>Keep your account verified and your latest reminders visible.</p>
+                </div>
+              </div>
+
+              <div class="clear-security-card">
+                <div class="clear-security-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <strong>{% if user.email_verified %}Your account looks ready{% else %}Email verification pending{% endif %}</strong>
+                <p>
+                  {% if user.email_verified %}
+                    Profile details are verified. You can continue booking and tracking parking without interruption.
+                  {% else %}
+                    Verify your email to make sure booking confirmations and alerts always reach you.
+                  {% endif %}
+                </p>
+              </div>
+
+              <div class="clear-mini-feed">
+                {% for notification in notifications|slice:":3" %}
+                  <div class="clear-mini-feed__item">
+                    <strong>{{ notification.message }}</strong>
+                    <span>{{ notification.sent_date|date:"d M Y, h:i A" }}</span>
+                  </div>
+                {% empty %}
+                  <div class="clear-empty-state">Your alert stream is clear right now.</div>
+                {% endfor %}
+              </div>
+
+              {% if user.email_verified %}
+                <a href="/profile/" class="clear-dashboard-button clear-dashboard-button--ghost">Review Account</a>
+              {% else %}
+                <a href="/resend-verification/?next=/dashboard/" class="clear-dashboard-button clear-dashboard-button--primary">Resend Verification</a>
+              {% endif %}
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+{% endblock %}

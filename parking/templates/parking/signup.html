@@ -1,0 +1,187 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}Sign Up - ParkEase{% endblock %}
+{% block theme_styles %}{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'auth-portal.css' %}" />
+{% endblock %}
+{% block body_class %}auth-portal-body min-h-screen{% endblock %}
+{% block navigation %}{{ block.super }}{% endblock %}
+{% block message_overlay %}{% endblock %}
+{% block main_class %}auth-portal-main{% endblock %}
+
+
+{% block content %}
+  <section class="auth-portal">
+    <div class="auth-portal__shell auth-portal__shell--signup">
+      <section class="auth-showcase">
+        <div class="auth-showcase__topbar">
+          <a href="/" class="auth-showcase__brand">
+            <span class="auth-showcase__brand-mark">P</span>
+            <span class="auth-showcase__brand-copy">
+              <strong>ParkEase</strong>
+              <span>Smart arrival access</span>
+            </span>
+          </a>
+          <a href="/" class="auth-showcase__back">Back Home</a>
+        </div>
+
+        <div class="auth-showcase__copy">
+          <span class="auth-showcase__eyebrow">Create account</span>
+          <h1>Start a smoother parking journey today.</h1>
+          <p>
+            Build your ParkEase account once and unlock live availability, booking history, and a cleaner dashboard for every future trip.
+          </p>
+          <div class="auth-showcase__chips">
+            <span class="auth-showcase__chip">Email verification support</span>
+            <span class="auth-showcase__chip">Booking-ready profile</span>
+            <span class="auth-showcase__chip">Faster repeat reservations</span>
+          </div>
+        </div>
+
+        <div class="auth-scene" aria-hidden="true">
+          <span class="auth-scene__sun"></span>
+          <span class="auth-scene__cloud auth-scene__cloud--one"></span>
+          <span class="auth-scene__cloud auth-scene__cloud--two"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--one"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--two"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--three"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--four"></span>
+          <div class="auth-scene__forest">
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+          </div>
+          <span class="auth-scene__ground"></span>
+          <span class="auth-scene__road"></span>
+          <div class="auth-car">
+            <span class="auth-car__shadow"></span>
+            <span class="auth-car__body"></span>
+            <span class="auth-car__roof"></span>
+            <span class="auth-car__window"></span>
+            <span class="auth-car__grill"></span>
+            <span class="auth-car__light auth-car__light--left"></span>
+            <span class="auth-car__light auth-car__light--right"></span>
+            <span class="auth-car__wheel auth-car__wheel--left"></span>
+            <span class="auth-car__wheel auth-car__wheel--right"></span>
+          </div>
+        </div>
+
+        <div class="auth-showcase__support">
+          <div class="auth-benefit-list">
+            <div class="auth-benefit">
+              <strong>Track every reservation</strong>
+              <span>Keep your lot history, amount paid, and vehicle details saved in one place.</span>
+            </div>
+            <div class="auth-benefit">
+              <strong>Get email reminders</strong>
+              <span>Verification and booking notifications stay linked to your account from day one.</span>
+            </div>
+            <div class="auth-benefit">
+              <strong>Stay ready for repeat visits</strong>
+              <span>Return faster with saved profile details and a booking-friendly dashboard.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-panel__head">
+          <span class="auth-panel__eyebrow">Join ParkEase</span>
+          <h1>Sign Up</h1>
+          <p>Create your account and get your profile ready for smarter parking bookings and live alerts.</p>
+        </div>
+
+        {% if messages %}
+          <div class="auth-alert-stack">
+            {% for message in messages %}
+              <div class="auth-alert {% if 'success' in message.tags %}auth-alert--success{% elif 'warning' in message.tags %}auth-alert--warning{% else %}auth-alert--error{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if signup_error %}
+          <div class="auth-alert auth-alert--error">{{ signup_error }}</div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next_url }}" />
+
+          <div class="auth-form__grid auth-form__grid--double">
+            <div class="auth-form__field">
+              <label for="signup-name">Full Name</label>
+              <input
+                id="signup-name"
+                name="name"
+                value="{{ signup_name|default:'' }}"
+                class="auth-input"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div class="auth-form__field">
+              <label for="signup-phone">Phone</label>
+              <input
+                id="signup-phone"
+                name="phone"
+                value="{{ signup_phone|default:'' }}"
+                class="auth-input"
+                placeholder="+91 98765 43210"
+                required
+              />
+            </div>
+
+            <div class="auth-form__field">
+              <label for="signup-email">Email</label>
+              <input
+                id="signup-email"
+                name="email"
+                type="email"
+                value="{{ signup_email|default:'' }}"
+                class="auth-input"
+                placeholder="you@email.com"
+                required
+              />
+            </div>
+
+            <div class="auth-form__field">
+              <label for="signup-password">Password</label>
+              <input
+                id="signup-password"
+                name="password"
+                type="password"
+                class="auth-input"
+                placeholder="Create a password"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="auth-form__meta">
+            <div class="auth-form__hint">After signup, a verification email will help you activate booking confirmation emails.</div>
+          </div>
+
+          <button type="submit" class="auth-submit">Create Your Account</button>
+        </form>
+
+        <div class="auth-panel__promo">
+          <span>After signup</span>
+          <strong>Your dashboard opens with bookings, profile progress, and alerts already organized.</strong>
+          <p>ParkEase keeps the first account step simple so you can move quickly into real reservations.</p>
+        </div>
+
+        <div class="auth-panel__foot">
+          <p>Already have an account? <a href="/login/">Login</a></p>
+          <p>Back to <a href="/">Home</a></p>
+        </div>
+      </section>
+    </div>
+  </section>
+{% endblock %}

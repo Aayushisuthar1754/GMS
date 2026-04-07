@@ -1,0 +1,660 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}ParkEase - Smart Parking Home{% endblock %}
+
+{% block theme_styles %}
+  <link rel="stylesheet" href="{% static 'landing-home-v2.css' %}" />
+  <link rel="stylesheet" href="{% static 'reference-theme.css' %}" />
+{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .landing-main {
+      padding-top: 132px !important;
+    }
+
+    .home-search-nav-wrap {
+      position: relative;
+      z-index: 30 !important;
+    }
+
+    .home-search-nav-wrap .navbar-custom {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: min(1280px, calc(100% - 32px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(7, 16, 32, 0.88), rgba(18, 36, 61, 0.78));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 26px 70px rgba(2, 6, 23, 0.45);
+      backdrop-filter: blur(24px);
+    }
+
+    .home-search-nav-wrap .logo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #f8fafc;
+    }
+
+    .home-search-nav-wrap .logo-icon {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color: #04111f;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 16px 30px rgba(249, 115, 22, 0.28);
+    }
+
+    .home-search-nav-wrap .logo-box > span:last-child {
+      display: grid;
+    }
+
+    .home-search-nav-wrap .logo-text {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .home-search-nav-wrap .logo-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .home-search-nav-wrap .nav-cluster {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      flex: 1 1 720px;
+      flex-wrap: wrap;
+    }
+
+    .home-search-nav-wrap .nav-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      color: #d1fae5;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .home-search-nav-wrap .nav-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.14);
+    }
+
+    .home-search-nav-wrap .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-search-nav-wrap .nav-item {
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .home-search-nav-wrap .nav-item:hover,
+    .home-search-nav-wrap .nav-item.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .home-search-nav-wrap .nav-item.active {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.3);
+    }
+
+    .home-search-nav-wrap .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-search-nav-wrap .btn-login,
+    .home-search-nav-wrap .btn-access {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .home-search-nav-wrap .btn-login {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+    }
+
+    .home-search-nav-wrap .btn-login:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .home-search-nav-wrap .btn-access {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #ffffff;
+      box-shadow: 0 16px 30px rgba(34, 197, 94, 0.24);
+    }
+
+    .home-search-nav-wrap .btn-access:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 34px rgba(34, 197, 94, 0.32);
+    }
+
+    @media (max-width: 920px) {
+      .home-search-nav-wrap .nav-cluster {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .home-search-nav-wrap .navbar-custom {
+        width: min(100%, calc(100% - 20px));
+        padding: 14px 16px;
+        border-radius: 22px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .home-search-nav-wrap .nav-live-pill {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .home-search-nav-wrap .nav-links,
+      .home-search-nav-wrap .nav-buttons {
+        width: 100%;
+      }
+
+      .home-search-nav-wrap .nav-buttons a {
+        flex: 1 1 140px;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block body_class %}landing-shell min-h-screen{% endblock %}
+{% block main_class %}landing-main pt-20 md:pt-24{% endblock %}
+
+{% block navigation %}{{ block.super }}{% endblock %}
+
+{% block content %}
+  <div class="landing-page">
+    <div class="landing-site-shell">
+      <section id="about" class="landing-hero" data-home-reveal>
+        <div class="landing-hero-frame">
+          <div class="landing-hero-surface" data-hero-rotator data-hero-parallax data-hero-interval="5400">
+            <div class="landing-hero-haze landing-hero-haze--one" aria-hidden="true"></div>
+            <div class="landing-hero-haze landing-hero-haze--two" aria-hidden="true"></div>
+            <div class="landing-hero-grain" aria-hidden="true"></div>
+
+            {% if hero_gallery %}
+              {% for lot in hero_gallery %}
+                <img
+                  src="{{ lot.image }}"
+                  alt="{{ lot.name }}"
+                  class="landing-hero-media__image {% if forloop.first %}is-active{% endif %}"
+                  data-hero-image
+                  data-hero-type="{{ lot.type_label }}"
+                  data-hero-name="{{ lot.name }}"
+                  data-hero-meta="{{ lot.location }}"
+                  data-hero-url="{{ lot.details_url }}"
+                  data-hero-address="{{ lot.location }}"
+                  data-hero-price="Rs {{ lot.price_per_hour|floatformat:0 }}/hr"
+                  data-hero-rating="{{ lot.rating|floatformat:1 }}"
+                  data-hero-slots="{{ lot.available_slots }}/{{ lot.total_slots }} open"
+                  aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                />
+              {% endfor %}
+            {% elif hero_lot %}
+              <img
+                src="{{ hero_lot.image }}"
+                alt="{{ hero_lot.name }}"
+                class="landing-hero-media__image is-active"
+                data-hero-image
+                data-hero-type="{{ hero_lot.type_label }}"
+                data-hero-name="{{ hero_lot.name }}"
+                data-hero-meta="{{ hero_lot.location }}"
+                data-hero-url="{{ hero_lot.details_url }}"
+                data-hero-address="{{ hero_lot.location }}"
+                data-hero-price="Rs {{ hero_lot.price_per_hour|floatformat:0 }}/hr"
+                data-hero-rating="{{ hero_lot.rating|floatformat:1 }}"
+                data-hero-slots="{{ hero_lot.available_slots }}/{{ hero_lot.total_slots }} open"
+                aria-hidden="false"
+              />
+            {% endif %}
+
+            <div class="landing-hero-media__overlay" aria-hidden="true"></div>
+
+            <div class="landing-hero-copy" data-home-reveal>
+              <div class="landing-eyebrow">Smart city parking partner</div>
+              <h1 class="landing-display-title">Find your next <span>parking space</span> before the traffic finds you.</h1>
+              <p class="landing-copy">
+                ParkEase brings together live availability, clear hourly pricing, and a guided booking flow so every arrival feels organized before you leave.
+              </p>
+              <div class="landing-hero-actions">
+                <a href="/search/" class="landing-button landing-button--primary">Start Search</a>
+                <a href="#featured" class="landing-button landing-button--outline">Explore Featured Lots</a>
+              </div>
+
+              <div class="landing-hero-facts">
+                <div class="landing-hero-fact" data-home-reveal>
+                  <span>Starting rate</span>
+                  <strong>{% if hero_lot %}Rs {{ hero_lot.price_per_hour|floatformat:0 }}/hr{% else %}Premium lots{% endif %}</strong>
+                </div>
+                <div class="landing-hero-fact" data-home-reveal>
+                  <span>Open right now</span>
+                  <strong>{% if hero_lot %}{{ hero_lot.available_slots }}/{{ hero_lot.total_slots }} open{% else %}88% ready{% endif %}</strong>
+                </div>
+                <div class="landing-hero-fact" data-home-reveal>
+                  <span>Trusted by drivers</span>
+                  <strong>{{ stats.2.value }} active users</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick availability section removed by request -->
+
+            <a
+              href="{% if hero_lot %}{{ hero_lot.details_url }}{% else %}/search/{% endif %}"
+              class="landing-hero-note landing-hero-note--floating"
+              data-home-reveal
+              data-hero-note
+            >
+              <span class="landing-hero-note__label" data-hero-note-label>
+                {% if hero_lot %}{{ hero_lot.type_label }} spotlight{% else %}Featured lot{% endif %}
+              </span>
+              <strong class="landing-hero-note__value" data-hero-note-value>
+                {% if hero_lot %}{{ hero_lot.name }}{% else %}Explore premium spaces{% endif %}
+              </strong>
+              <span class="landing-hero-note__meta" data-hero-note-meta>
+                {% if hero_lot %}{{ hero_lot.location }}{% else %}Live availability and smoother booking{% endif %}
+              </span>
+            </a>
+
+            {% if hero_gallery %}
+              <div class="landing-hero-pagination" aria-label="Featured hero slides">
+                {% for lot in hero_gallery %}
+                  <button
+                    type="button"
+                    class="landing-hero-pagination__dot {% if forloop.first %}is-active{% endif %}"
+                    data-hero-dot="{{ forloop.counter0 }}"
+                    aria-label="Show {{ lot.name }}"
+                  ></button>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="landing-hero-metrics">
+              {% for metric in home_metrics %}
+                <div class="landing-hero-metric" data-home-reveal>
+                  <strong data-home-metric="{{ metric.value }}">{{ metric.value }}</strong>
+                  <span>{{ metric.label }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-stat-band" data-home-reveal>
+        {% for stat in stats %}
+          <article class="landing-stat-band__card" data-home-reveal>
+            <span>{{ stat.label }}</span>
+            <strong>{{ stat.value }}</strong>
+          </article>
+        {% endfor %}
+      </section>
+
+      <section class="landing-collection-section" data-home-reveal>
+        <div class="landing-section-heading landing-section-heading--split" data-home-reveal>
+          <div>
+            <div class="landing-section-kicker">Parking categories</div>
+            <h2 class="landing-section-title">Choose the lot style that fits your route, time, and comfort level.</h2>
+          </div>
+          <p class="landing-section-copy">
+            Covered, open, and multi-level spaces are grouped clearly so drivers can scan inventory fast without losing useful detail.
+          </p>
+        </div>
+
+        <div class="landing-collection-strip">
+          {% for collection in parking_collections %}
+            <article class="landing-collection-card" data-home-reveal>
+              <span class="landing-collection-card__count">{{ collection.count }}</span>
+              <div>
+                <h2>{{ collection.label }}</h2>
+                <p>{{ collection.description }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="landing-process-section">
+        <div class="landing-section-heading landing-section-heading--split" data-home-reveal>
+          <div>
+            <div class="landing-section-kicker">Booking flow</div>
+            <h2 class="landing-section-title">A clear path from search result to confirmed parking slot.</h2>
+          </div>
+          <p class="landing-section-copy">
+            Every step is designed to feel simple: search, compare, choose a slot, and confirm a booking with fewer distractions.
+          </p>
+        </div>
+
+        <div class="landing-process-grid">
+          {% for item in steps %}
+            <article class="landing-process-card" data-home-reveal>
+              <div class="landing-process-card__step">{{ item.step }}</div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="featured" class="landing-featured-section">
+        <div class="landing-section-heading landing-section-heading--split" data-home-reveal>
+          <div>
+            <div class="landing-section-kicker">Featured spaces</div>
+            <h2 class="landing-section-title">High-demand parking spaces presented with live rates and open slots.</h2>
+          </div>
+          <p class="landing-section-copy">
+            These cards highlight the most useful details first, so users can move from browsing to booking without second-guessing.
+          </p>
+        </div>
+
+        <div class="landing-card-rack">
+          {% for lot in featured_lots %}
+            <article class="landing-media-card {% if forloop.first %}is-featured{% endif %}" data-home-reveal>
+              <div class="landing-media-card__image-wrap">
+                <img src="{{ lot.image }}" alt="{{ lot.name }}" class="landing-media-card__image" />
+              </div>
+              <div class="landing-media-card__body">
+                <div class="landing-media-card__topline">
+                  <span class="landing-media-card__meta">{{ lot.type_label }}</span>
+                  <span class="landing-media-card__price">Rs {{ lot.price_per_hour|floatformat:0 }}/hr</span>
+                </div>
+                <h3 class="landing-media-card__title">{{ lot.name }}</h3>
+                <p class="landing-media-card__copy">{{ lot.location|truncatechars:72 }}</p>
+                <div class="landing-media-card__facts">
+                  <span>{{ lot.rating|floatformat:1 }} rating</span>
+                  <span>{{ lot.available_slots }}/{{ lot.total_slots }} open</span>
+                </div>
+                <div class="landing-media-card__footer">
+                  <span>View live slot details</span>
+                  <a href="{{ lot.details_url }}" class="landing-media-card__arrow" aria-label="Open {{ lot.name }}">&#8599;</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="landing-benefits-section">
+        <div class="landing-section-heading landing-section-heading--split" data-home-reveal>
+          <div>
+            <div class="landing-section-kicker">Platform benefits</div>
+            <h2 class="landing-section-title">Built to make parking feel easier, clearer, and more dependable.</h2>
+          </div>
+          <p class="landing-section-copy">
+            Helpful filters, saved booking context, and transparent pricing work together to reduce friction across the whole journey.
+          </p>
+        </div>
+
+        <div class="landing-benefits-grid">
+          {% for feature in features|slice:":6" %}
+            <article class="landing-benefit-card" data-home-reveal>
+              <div class="landing-benefit-card__label">ParkEase feature</div>
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.description }}</p>
+              <ul class="landing-benefit-list">
+                {% for detail in feature.details|slice:":2" %}
+                  <li>{{ detail }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% for section in feature_sections %}
+        <section
+          id="{% if forloop.first %}feature-one{% else %}features{% endif %}"
+          class="landing-feature-section {% if forloop.counter|divisibleby:2 %}is-reversed{% endif %}"
+          data-home-reveal
+        >
+          <div class="landing-feature-copy">
+            <div class="landing-section-kicker">{{ section.eyebrow }}</div>
+            <h2 class="landing-section-title">{{ section.title }}</h2>
+            <p class="landing-section-copy">{{ section.description }}</p>
+
+            <ul class="landing-check-list">
+              {% for bullet in section.bullets %}
+                <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+
+            <a href="{{ section.cta_url }}" class="landing-button landing-button--outline">{{ section.cta_label }}</a>
+          </div>
+
+          <div class="landing-feature-visual">
+            <div class="landing-story-board landing-story-board--{{ section.mockup_style }}">
+              <div class="landing-story-board__chrome">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="landing-story-board__body">
+                {% if section.mockup_style == "wallet" %}
+                  <div class="landing-story-board__hero">
+                    <div>
+                      <span>Starting from</span>
+                      <strong>Rs {{ hero_lot.price_per_hour|floatformat:0 }}/hr</strong>
+                    </div>
+                    <span>{% if hero_lot %}{{ hero_lot.type_label }}{% else %}Premium{% endif %}</span>
+                  </div>
+
+                  <div class="landing-story-grid">
+                    <div class="landing-story-stat">
+                      <span>Open slots</span>
+                      <strong>{% if hero_lot %}{{ hero_lot.available_slots }}{% else %}24{% endif %}</strong>
+                    </div>
+                    <div class="landing-story-stat">
+                      <span>Coverage</span>
+                      <strong>{% if hero_lot %}{{ hero_lot.availability_pct }}{% else %}88{% endif %}%</strong>
+                    </div>
+                  </div>
+
+                  <div class="landing-story-map" aria-hidden="true"></div>
+                {% else %}
+                  <div class="landing-story-tabs">
+                    <span class="is-active">Recommended</span>
+                    <span>Saved</span>
+                    <span>Recent</span>
+                  </div>
+
+                  <div class="landing-story-list">
+                    {% for lot in featured_lots %}
+                      <article class="landing-story-list__item">
+                        <div class="landing-story-list__thumb"></div>
+                        <div class="landing-story-list__body">
+                          <strong>{{ lot.name|truncatechars:18 }}</strong>
+                          <span>{{ lot.location|truncatechars:28 }}</span>
+                        </div>
+                        <span class="landing-story-list__meta">{{ lot.available_slots }}</span>
+                      </article>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="landing-story-float">
+              <span>{{ section.panel_title }}</span>
+              {% for line in section.panel_lines %}
+                <strong>{{ line }}</strong>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endfor %}
+
+      <section id="how-it-works" class="landing-finder-section" data-home-reveal>
+        <div class="landing-section-heading">
+          <div class="landing-section-kicker">Location search</div>
+          <h2 class="landing-section-title landing-section-title--center">Choose your city, arrival time, and parking duration before you start driving.</h2>
+        </div>
+
+        <form method="get" action="/search/" class="landing-filter-bar">
+          <label class="landing-filter-field">
+            <span>Location</span>
+            <select name="city">
+              {% for city in cities|slice:":4" %}
+                <option value="{{ city.name }}">{{ city.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label class="landing-filter-field">
+            <span>Time range</span>
+            <select name="time_range">
+              {% for item in time_filters %}
+                <option value="{{ item.value }}">{{ item.label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label class="landing-filter-field">
+            <span>Parking time needed</span>
+            <select name="duration">
+              {% for item in duration_filters %}
+                <option value="{{ item.value }}">{{ item.label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <button type="submit" class="landing-button landing-button--primary landing-button--full">Plan My Spot</button>
+        </form>
+
+        <div class="landing-map-panel">
+          <div class="landing-map-panel__route"></div>
+          <div class="landing-map-panel__car"></div>
+
+          {% for lot in featured_lots %}
+            <a href="{{ lot.details_url }}" class="landing-map-point landing-map-point--{{ forloop.counter }}" aria-label="{{ lot.name }}">
+              <span>{{ forloop.counter }}</span>
+            </a>
+          {% endfor %}
+
+          <div class="landing-map-legend">
+            {% for lot in featured_lots %}
+              <article class="landing-map-legend__item">
+                <strong>{{ lot.name }}</strong>
+                <span>{{ lot.available_slots }}/{{ lot.total_slots }} open</span>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" class="landing-testimonial-section" data-home-reveal>
+        <div class="landing-section-heading">
+          <div class="landing-section-kicker">Testimonials</div>
+          <h2 class="landing-section-title landing-section-title--center">Drivers value a booking experience that feels simple, fast, and easy to trust.</h2>
+        </div>
+
+        <div class="landing-testimonial-grid">
+          {% for item in testimonial_cards %}
+            <article class="landing-testimonial-card" data-home-reveal>
+              <div class="landing-testimonial-quote">&ldquo;</div>
+              <p class="landing-testimonial-copy">{{ item.quote }}</p>
+              <div class="landing-testimonial-user">
+                <div class="landing-testimonial-avatar">{{ item.name|slice:":1" }}</div>
+                <div>
+                  <strong>{{ item.name }}</strong>
+                  <span>{{ item.role }}</span>
+                </div>
+              </div>
+              <div class="landing-star-row">
+                {% for _ in "12345"|make_list %}
+                  <span class="{% if forloop.counter <= item.rating %}is-filled{% endif %}">&#9733;</span>
+                {% endfor %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="landing-cta-section" data-home-reveal>
+        <div class="landing-cta-copy">
+          <div class="landing-section-kicker landing-section-kicker--light">Join now</div>
+          <h2 class="landing-section-title landing-section-title--light">Create your account and make every parking stop easier to plan.</h2>
+          <p class="landing-section-copy landing-section-copy--light">
+            Save time with a cleaner search flow, slot-aware booking, and a dashboard that keeps your upcoming reservations organized.
+          </p>
+
+          <form action="/signup/" method="get" class="landing-cta-form">
+            <input type="email" name="email" placeholder="Enter your email address" />
+            <button type="submit">Get access</button>
+          </form>
+        </div>
+
+        <div class="landing-cta-visual">
+          <div class="landing-cta-stack">
+            <article class="landing-cta-card landing-cta-card--primary">
+              <span>Live coverage</span>
+              <strong>{{ landing_total_cities }}+ city zones</strong>
+              <p>Search-ready parking lots with live slot updates and faster booking entry.</p>
+            </article>
+
+            <article class="landing-cta-card landing-cta-card--floating">
+              <span>Popular city</span>
+              <strong>{% if cities %}{{ cities.0.name }}{% else %}Smart routes{% endif %}</strong>
+              <p>{% if cities %}{{ cities.0.parking_count }} listed lots ready to browse.{% else %}Browse trusted parking faster.{% endif %}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{% static 'landing-home.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}Login - ParkEase{% endblock %}
+{% block theme_styles %}{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'auth-portal.css' %}" />
+{% endblock %}
+{% block body_class %}auth-portal-body min-h-screen{% endblock %}
+{% block navigation %}{{ block.super }}{% endblock %}
+{% block message_overlay %}{% endblock %}
+{% block main_class %}auth-portal-main{% endblock %}
+
+
+{% block content %}
+  <section class="auth-portal">
+    <div class="auth-portal__shell">
+      <section class="auth-showcase">
+        <div class="auth-showcase__topbar">
+          <a href="/" class="auth-showcase__brand">
+            <span class="auth-showcase__brand-mark">P</span>
+            <span class="auth-showcase__brand-copy">
+              <strong>ParkEase</strong>
+              <span>Smart arrival access</span>
+            </span>
+          </a>
+          <a href="/" class="auth-showcase__back">Back Home</a>
+        </div>
+
+        <div class="auth-showcase__copy">
+          <span class="auth-showcase__eyebrow">{{ login_showcase_eyebrow }}</span>
+          <h1>{{ login_showcase_title }}</h1>
+          <p>{{ login_showcase_copy }}</p>
+          <div class="auth-showcase__chips">
+            <span class="auth-showcase__chip">{{ login_chip_primary }}</span>
+            <span class="auth-showcase__chip">{{ login_chip_secondary }}</span>
+            <span class="auth-showcase__chip">{{ login_chip_tertiary }}</span>
+          </div>
+        </div>
+
+        <div class="auth-scene" aria-hidden="true">
+          <span class="auth-scene__sun"></span>
+          <span class="auth-scene__cloud auth-scene__cloud--one"></span>
+          <span class="auth-scene__cloud auth-scene__cloud--two"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--one"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--two"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--three"></span>
+          <span class="auth-scene__mountain auth-scene__mountain--four"></span>
+          <div class="auth-scene__forest">
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+            <span class="auth-scene__tree"></span>
+          </div>
+          <span class="auth-scene__ground"></span>
+          <span class="auth-scene__road"></span>
+          <div class="auth-car">
+            <span class="auth-car__shadow"></span>
+            <span class="auth-car__body"></span>
+            <span class="auth-car__roof"></span>
+            <span class="auth-car__window"></span>
+            <span class="auth-car__grill"></span>
+            <span class="auth-car__light auth-car__light--left"></span>
+            <span class="auth-car__light auth-car__light--right"></span>
+            <span class="auth-car__wheel auth-car__wheel--left"></span>
+            <span class="auth-car__wheel auth-car__wheel--right"></span>
+          </div>
+        </div>
+
+        <div class="auth-showcase__support">
+          <div class="auth-support-card">
+            <span class="auth-support-card__label">{{ login_support_label }}</span>
+            <strong>{{ login_support_title }}</strong>
+            <p>{{ login_support_copy }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-panel__head">
+          <span class="auth-panel__eyebrow">{{ login_panel_eyebrow }}</span>
+          <h1>{{ login_panel_title }}</h1>
+          <p>{{ login_panel_copy }}</p>
+        </div>
+
+        {% if messages %}
+          <div class="auth-alert-stack">
+            {% for message in messages %}
+              <div class="auth-alert {% if 'success' in message.tags %}auth-alert--success{% elif 'warning' in message.tags %}auth-alert--warning{% else %}auth-alert--error{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="auth-panel__route">
+          <span class="auth-panel__route-label">{{ login_route_label }}</span>
+          <strong>{{ login_route_title }}</strong>
+          <p>{{ login_route_copy }}</p>
+        </div>
+
+        {% if login_error %}
+          <div class="auth-alert auth-alert--error">{{ login_error }}</div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next_url }}" />
+
+          <div class="auth-form__grid">
+            <div class="auth-form__field">
+              <label for="login-email">Email</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                value="{{ email|default:'' }}"
+                placeholder="you@email.com"
+                class="auth-input"
+                required
+              />
+            </div>
+
+            <div class="auth-form__field">
+              <label for="login-password">Password</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                class="auth-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="auth-form__meta">
+            <div class="auth-form__hint">{{ login_meta_hint }}</div>
+            <a href="/forgot-password/" class="auth-link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="auth-submit">{{ login_submit_label }}</button>
+        </form>
+
+        <div class="auth-panel__promo">
+          <span>{{ login_promo_label }}</span>
+          <strong>{{ login_promo_title }}</strong>
+          <p>{{ login_promo_copy }}</p>
+        </div>
+
+        <div class="auth-panel__foot">
+          <p>Don't have an account? <a href="/signup/">Create one</a></p>
+          <p>Back to <a href="/">Home</a></p>
+        </div>
+      </section>
+    </div>
+  </section>
+{% endblock %}

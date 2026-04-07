@@ -1,0 +1,429 @@
+{% extends "parking/base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard - ParkEase{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'dashboard-summary.css' %}" />
+{% endblock %}
+{% block body_class %}clear-dashboard-body min-h-screen{% endblock %}
+{% block navigation %}{{ block.super }}{% endblock %}
+{% block message_overlay %}{% endblock %}
+{% block main_class %}clear-dashboard-main-shell{% endblock %}
+
+{% block content %}
+  <div class="clear-dashboard-page">
+    <div class="clear-dashboard-shell">
+      <aside class="clear-dashboard-rail">
+        <a href="/" class="clear-dashboard-rail__brand">
+          <span class="clear-dashboard-rail__brand-mark">A</span>
+          <span class="clear-dashboard-rail__brand-copy">
+            <strong>ParkEase Admin</strong>
+            <span>Operations workspace</span>
+          </span>
+        </a>
+
+        <nav class="clear-dashboard-nav" aria-label="Admin sections">
+          <a class="is-active" href="#overview" aria-label="Overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a href="#operations" aria-label="Operations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19h16"></path>
+              <path d="M7 15V9"></path>
+              <path d="M12 15V5"></path>
+              <path d="M17 15v-3"></path>
+            </svg>
+            <span>Ops</span>
+          </a>
+          <a href="#bookings" aria-label="Bookings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            </svg>
+            <span>Bookings</span>
+          </a>
+          <a href="#portfolio" aria-label="Portfolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11.5 12 4l9 7.5"></path>
+              <path d="M5 10.5V20h14v-9.5"></path>
+              <path d="M9 20v-5h6v5"></path>
+            </svg>
+            <span>Portfolio</span>
+          </a>
+        </nav>
+
+        <div class="clear-dashboard-rail__footer">
+          <div class="clear-dashboard-usage-card">
+            <div class="clear-dashboard-usage-card__top">
+              <div class="clear-dashboard-usage-card__score">
+                <div class="clear-dashboard-usage-card__label">Open capacity</div>
+                <strong>{{ open_capacity_rate }}%</strong>
+              </div>
+              <div class="clear-dashboard-usage-card__ring" style="--score: {{ open_capacity_rate }};">
+                <span>{{ open_capacity_rate }}</span>
+              </div>
+            </div>
+            <span class="clear-dashboard-usage-card__summary">{{ available_slots }} open slots across {{ active_lot_count }} active location{{ active_lot_count|pluralize }} with {{ occupancy_rate }}% network occupancy.</span>
+            <div class="clear-dashboard-usage-card__stats">
+              <div><strong>{{ total_bookings }}</strong><span>Bookings</span></div>
+              <div><strong>{{ parking_lots|length }}</strong><span>Lots</span></div>
+              <div><strong>{{ occupied_slots }}</strong><span>Filled</span></div>
+            </div>
+          </div>
+
+          <div class="clear-dashboard-member">
+            <div class="clear-dashboard-member__avatar">{{ admin_user.admin_name|slice:":1"|upper }}</div>
+            <div class="clear-dashboard-member__body">
+              <span class="clear-dashboard-member__eyebrow">Administrator</span>
+              <strong>{{ admin_user.admin_name }}</strong>
+              <span>Command center</span>
+            </div>
+          </div>
+
+          <div class="clear-dashboard-rail__links">
+            <a href="/admin/parking/parkinglot/">Inventory</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="clear-dashboard-main">
+        {% if dashboard_messages %}
+          <div class="clear-dashboard-alert-stack">
+            {% for message in dashboard_messages %}
+              <div class="clear-dashboard-alert {% if 'success' in message.tags %}is-success{% elif 'warning' in message.tags %}is-warning{% elif 'info' in message.tags %}is-info{% else %}is-error{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <header class="clear-dashboard-topbar">
+          <div class="clear-dashboard-greeting">
+            <div class="clear-dashboard-greeting__mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19h16"></path>
+                <path d="M7 15V9"></path>
+                <path d="M12 15V5"></path>
+                <path d="M17 15v-3"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="clear-dashboard-kicker">Admin command</div>
+              <h1>{{ admin_user.admin_name }}</h1>
+              <p>Monitor revenue, bookings, slot pressure, and lot performance from the same clean ParkEase dashboard system.</p>
+            </div>
+          </div>
+
+          <div class="clear-dashboard-topbar__actions">
+            <form action="/admin-dashboard/" method="get" class="clear-dashboard-search">
+              <input type="search" name="q" placeholder="Search lots, reservations, or admin records" />
+              <button type="submit" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+              </button>
+            </form>
+
+            <a href="/admin/parking/parkinglot/add/" class="clear-dashboard-button clear-dashboard-button--primary">Add Lot</a>
+            <a href="/" class="clear-dashboard-icon-button" aria-label="Open homepage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11.5 12 4l9 7.5"></path>
+                <path d="M5 10.5V20h14v-9.5"></path>
+                <path d="M9 20v-5h6v5"></path>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <section class="clear-dashboard-stats">
+          <article class="clear-dashboard-stat">
+            <div>
+              <div class="clear-dashboard-stat__label">Revenue</div>
+              <div class="clear-dashboard-stat__value">Rs {{ total_revenue|floatformat:0 }}</div>
+            </div>
+            <div class="clear-dashboard-stat__visual clear-dashboard-stat__visual--bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="clear-dashboard-stat">
+            <div>
+              <div class="clear-dashboard-stat__label">Bookings</div>
+              <div class="clear-dashboard-stat__value">{{ total_bookings }}</div>
+            </div>
+            <div class="clear-dashboard-stat__pill">{{ avg_bookings_per_lot }} per lot</div>
+          </article>
+          <article class="clear-dashboard-stat">
+            <div>
+              <div class="clear-dashboard-stat__label">Active lots</div>
+              <div class="clear-dashboard-stat__value">{{ active_lot_count }}</div>
+            </div>
+            <div class="clear-dashboard-stat__pill">{{ available_slots }} open</div>
+          </article>
+          <article class="clear-dashboard-stat clear-dashboard-stat--accent">
+            <div>
+              <div class="clear-dashboard-stat__label">Occupancy</div>
+              <div class="clear-dashboard-stat__value">{{ occupancy_rate }}%</div>
+            </div>
+            <div class="clear-dashboard-stat__pill">{{ occupied_slots }} filled</div>
+          </article>
+        </section>
+
+        <section class="clear-dashboard-grid">
+          <div class="clear-dashboard-grid__column clear-dashboard-grid__column--primary">
+            <section class="clear-panel clear-panel--overview" id="overview">
+              <div class="clear-panel__header">
+                <div>
+                  <h2>Operations overview</h2>
+                  <p>Track revenue, live capacity, and portfolio pressure from one clean control surface.</p>
+                </div>
+                <span class="clear-panel__status">{{ parking_lots|length }} lots</span>
+              </div>
+              <div class="clear-overview-cards">
+                <div class="clear-overview-card"><span>Open slots</span><strong>{{ available_slots }}</strong></div>
+                <div class="clear-overview-card"><span>Occupied</span><strong>{{ occupied_slots }}</strong></div>
+                <div class="clear-overview-card"><span>Avg ticket</span><strong>Rs {{ avg_revenue_per_booking|floatformat:0 }}</strong></div>
+              </div>
+              <div class="clear-overview-chart" aria-hidden="true">
+                <svg viewBox="0 0 680 220" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="clearAdminArea" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#5b8070" stop-opacity="0.22"></stop>
+                      <stop offset="100%" stop-color="#5b8070" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path class="clear-overview-chart__grid" d="M0 40H680M0 90H680M0 140H680M0 190H680"></path>
+                  <path fill="url(#clearAdminArea)" d="M0 166C58 156 70 182 124 160S204 112 258 124 318 174 372 146 440 90 496 106 566 160 622 128 654 110 680 102V220H0Z"></path>
+                  <path class="clear-overview-chart__line" d="M0 166C58 156 70 182 124 160S204 112 258 124 318 174 372 146 440 90 496 106 566 160 622 128 654 110 680 102"></path>
+                </svg>
+              </div>
+              <div class="clear-overview-foot">
+                <span>{{ active_lot_count }} active location{{ active_lot_count|pluralize }}</span>
+                <strong>{{ occupancy_rate }}% occupancy across the network</strong>
+              </div>
+            </section>
+
+            <section class="clear-panel clear-panel--wallet" id="operations">
+              <div class="clear-wallet-layout">
+                <div class="clear-wallet-content">
+                  <div class="clear-panel__header">
+                    <div>
+                      <h3>Operations focus</h3>
+                      <p>Stay on top of pressure points, top lots, and next management actions.</p>
+                    </div>
+                    <span class="clear-panel__status">Live network</span>
+                  </div>
+                  <div class="clear-wallet-copy">
+                    <strong>{{ available_slots }} slots are currently open</strong>
+                    <p>Use this command center to create new lots, inspect high-demand locations, and watch booking flow without switching visual systems.</p>
+                  </div>
+                  <div class="clear-wallet-actions">
+                    <a href="/admin/parking/parkinglot/add/" class="clear-dashboard-button clear-dashboard-button--primary">Create Location</a>
+                    <a href="/admin/parking/parkinglot/" class="clear-dashboard-button clear-dashboard-button--ghost">Manage Inventory</a>
+                  </div>
+                </div>
+
+                <div class="clear-wallet-visual">
+                  <div class="clear-admin-focus">
+                    <div class="clear-admin-focus__lead">
+                      <span>Executive snapshot</span>
+                      <strong>Rs {{ total_revenue|floatformat:2 }}</strong>
+                      <p>{{ total_bookings }} booking{{ total_bookings|pluralize }} processed with {{ occupancy_rate }}% occupancy across the managed portfolio.</p>
+                    </div>
+                    <div class="clear-admin-focus__stats">
+                      <div><span>Open</span><strong>{{ available_slots }}</strong></div>
+                      <div><span>Filled</span><strong>{{ occupied_slots }}</strong></div>
+                      <div><span>Lots</span><strong>{{ parking_lots|length }}</strong></div>
+                    </div>
+                    <div class="clear-admin-focus__list">
+                      {% for item in top_booking_lots|slice:":3" %}
+                        <div class="clear-admin-focus__item">
+                          <div class="clear-admin-focus__item-top">
+                            <strong>{{ item.name }}</strong>
+                            <span>{{ item.occupancy }}%</span>
+                          </div>
+                          <div class="clear-admin-focus__item-meta">{{ item.bookings }} bookings, {{ item.available_slots }} open slots, Rs {{ item.revenue|floatformat:0 }} revenue.</div>
+                        </div>
+                      {% empty %}
+                        <div class="clear-empty-state">Lot analytics will appear here once bookings start flowing.</div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="clear-panel clear-panel--activity" id="bookings">
+              <div class="clear-panel__header">
+                <div>
+                  <h3>Recent bookings</h3>
+                  <p>Latest reservations entering the system.</p>
+                </div>
+                <span class="clear-panel__pill">{{ recent_bookings|length }}</span>
+              </div>
+              <div class="clear-activity-list">
+                {% for booking in recent_bookings %}
+                  <article class="clear-activity-item">
+                    <div class="clear-activity-item__head">
+                      <span class="clear-activity-item__badge {% if booking.reservation_status == 'confirmed' %}is-emerald{% else %}is-rose{% endif %}">{{ booking.reservation_status|title }}</span>
+                      <strong>Rs {{ booking.payment_amount|floatformat:0 }}</strong>
+                    </div>
+                    <h4>{{ booking.slot.parking_lot.lot_name }}</h4>
+                    <p>Slot {{ booking.slot.slot_number }} | {{ booking.user.name }}</p>
+                    <p>{{ booking.start_time|date:"d M Y, h:i A" }} to {{ booking.end_time|date:"h:i A" }}</p>
+                  </article>
+                {% empty %}
+                  <div class="clear-empty-state">Booking activity will appear here once reservations are created.</div>
+                {% endfor %}
+              </div>
+            </section>
+          </div>
+
+          <div class="clear-dashboard-grid__column clear-dashboard-grid__column--secondary">
+            <section class="clear-panel clear-panel--score">
+              <div class="clear-panel__header">
+                <div>
+                  <h3>Network health</h3>
+                  <p>Capacity balance, booking flow, and revenue efficiency.</p>
+                </div>
+              </div>
+              <div class="clear-score-hero">
+                <div class="clear-gauge" style="--score: {{ open_capacity_rate }};">
+                  <div class="clear-gauge__inner">
+                    <strong>{{ open_capacity_rate }}%</strong>
+                    <span>open capacity</span>
+                  </div>
+                </div>
+                <div class="clear-score-copy">
+                  <strong>{{ occupancy_rate }}% occupancy tracked live</strong>
+                  <p>Bookings, revenue yield, and active lot coverage are synced into a single control board.</p>
+                  <div class="clear-score-chip-row">
+                    <span class="clear-score-chip">Rs {{ total_revenue|floatformat:0 }} revenue</span>
+                    <span class="clear-score-chip">{{ total_bookings }} bookings</span>
+                    <span class="clear-score-chip">{{ active_lot_count }} active lots</span>
+                  </div>
+                </div>
+              </div>
+              <div class="clear-score-list">
+                <div class="clear-score-list__item"><span>Bookings / lot</span><strong>{{ avg_bookings_per_lot }}</strong></div>
+                <div class="clear-score-list__item"><span>Avg ticket</span><strong>Rs {{ avg_revenue_per_booking|floatformat:0 }}</strong></div>
+                <div class="clear-score-list__item"><span>Total slots</span><strong>{{ total_slots }}</strong></div>
+              </div>
+            </section>
+
+            <aside class="clear-panel clear-panel--profile">
+              <div class="clear-profile-card">
+                <div class="clear-profile-card__eyebrow">Administrator</div>
+                <div class="clear-profile-card__avatar">{{ admin_user.admin_name|slice:":1"|upper }}</div>
+                <div class="clear-profile-card__status is-verified">Operations ready</div>
+                <h3>{{ admin_user.admin_name }}</h3>
+                <p>ParkEase control workspace</p>
+                <div class="clear-profile-card__meta">
+                  <div class="clear-profile-card__meta-item"><span>Email</span><strong>{{ admin_user.email|default:"Admin workspace" }}</strong></div>
+                  <div class="clear-profile-card__meta-item"><span>Role</span><strong>System administrator</strong></div>
+                </div>
+                <div class="clear-profile-card__stats">
+                  <div><span>Lots</span><strong>{{ parking_lots|length }}</strong></div>
+                  <div><span>Bookings</span><strong>{{ total_bookings }}</strong></div>
+                  <div><span>Open</span><strong>{{ available_slots }}</strong></div>
+                </div>
+                <div class="clear-profile-card__completion">
+                  <span>Portfolio readiness</span>
+                  <strong>{{ open_capacity_rate }}%</strong>
+                </div>
+                <a href="/admin/parking/parkinglot/" class="clear-dashboard-button clear-dashboard-button--primary">Open Inventory</a>
+              </div>
+            </aside>
+
+            <section class="clear-panel clear-panel--security">
+              <div class="clear-panel__header">
+                <div>
+                  <h3>System readiness</h3>
+                  <p>Confirmation mix, alert state, and important operational metrics.</p>
+                </div>
+              </div>
+              <div class="clear-security-card">
+                <div class="clear-security-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <strong>Network coverage is active</strong>
+                <p>{{ active_lot_count }} active lot{{ active_lot_count|pluralize }} are serving traffic with {{ available_slots }} slots currently ready for booking.</p>
+              </div>
+              <div class="clear-mini-feed">
+                {% for item in booking_status_cards %}
+                  <div class="clear-mini-feed__item">
+                    <strong>{{ item.label }} bookings: {{ item.value }}</strong>
+                    <span>{{ item.percent }}% of tracked reservation states</span>
+                  </div>
+                {% endfor %}
+                {% for item in admin_highlights|slice:":2" %}
+                  <div class="clear-mini-feed__item">
+                    <strong>{{ item.label }}: {{ item.display }}</strong>
+                    <span>{{ item.helper }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+              <a href="/admin/parking/parkinglot/add/" class="clear-dashboard-button clear-dashboard-button--ghost">Add Another Lot</a>
+            </section>
+          </div>
+        </section>
+
+        <section class="clear-dashboard-secondary-grid" id="portfolio">
+          <section class="clear-panel clear-panel--list">
+            <div class="clear-panel__header">
+              <div>
+                <h3>Top revenue lots</h3>
+                <p>Highest-yield locations based on tracked reservation payments.</p>
+              </div>
+              <span class="clear-panel__pill">{{ top_revenue_lots|length }}</span>
+            </div>
+            <div class="clear-simple-list">
+              {% for item in top_revenue_lots %}
+                <div class="clear-simple-list__item">
+                  <div class="clear-simple-list__icon">Rs</div>
+                  <div class="clear-simple-list__body">
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.location }} | Rs {{ item.revenue|floatformat:0 }} revenue | {{ item.bookings }} bookings | {{ item.occupancy }}% occupied</span>
+                  </div>
+                </div>
+              {% empty %}
+                <div class="clear-empty-state">Revenue analytics will appear once payments are recorded.</div>
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="clear-panel clear-panel--list">
+            <div class="clear-panel__header">
+              <div>
+                <h3>Live portfolio</h3>
+                <p>Managed locations with current open capacity and health state.</p>
+              </div>
+              <span class="clear-panel__pill">{{ top_booking_lots|length }}</span>
+            </div>
+            <div class="clear-simple-list">
+              {% for item in top_booking_lots %}
+                <div class="clear-simple-list__item">
+                  <div class="clear-simple-list__icon">{{ item.available_slots }}</div>
+                  <div class="clear-simple-list__body">
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.location }} | {{ item.health_label }} | {{ item.occupied_slots }} occupied | {{ item.available_slots }} available</span>
+                  </div>
+                </div>
+              {% empty %}
+                <div class="clear-empty-state">Location analytics will appear here once your parking lots are configured.</div>
+              {% endfor %}
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,1207 @@
+{% extends "parking/base.html" %}
+{% block title %}{{ parking.name }} - ParkEase{% endblock %}
+{% load static %}
+{% block theme_styles %}
+  <link rel="stylesheet" href="{% static 'landing-home-v2.css' %}?v=20260325-detail-8" />
+  <link rel="stylesheet" href="{% static 'reference-theme.css' %}?v=20260325-detail-8" />
+{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'parking-detail-page.css' %}?v=20260407-detail-21" />
+{% endblock %}
+{% block body_class %}landing-shell parking-detail-shell min-h-screen{% endblock %}
+{% block main_class %}parking-detail-main landing-main pt-20 md:pt-24{% endblock %}
+{% block navigation %}{{ block.super }}{% endblock %}
+{% block content %}
+  <div class="parking-detail-page min-h-screen px-4 pb-12 pt-8 md:pt-10">
+    <div class="container mx-auto max-w-[92rem]">
+      <section class="parking-detail-intro">
+        <div class="parking-detail-intro__copy">
+          <a href="{% url 'search' %}" class="parking-detail-back-link inline-flex items-center text-gray-400 hover:text-white">
+            <span class="icon-dot mr-2"></span>
+            Back to Search
+          </a>
+          <span class="parking-detail-intro__kicker">{{ parking.type_label }} arrival experience</span>
+          <h1 class="parking-detail-intro__title">{{ parking.name }}</h1>
+          <p class="parking-detail-intro__meta">{{ parking.location }}. Check live slot status, compare timings, and complete booking from one guided panel.</p>
+
+          <div class="parking-detail-intro__chips">
+            <div class="parking-detail-intro__chip">
+              <span>Rate</span>
+              <strong>Rs {{ parking.price_per_hour }}/hr</strong>
+            </div>
+            <div class="parking-detail-intro__chip">
+              <span>Open Right Now</span>
+              <strong>{{ parking.available_slots }}/{{ parking.total_slots }}</strong>
+            </div>
+            <div class="parking-detail-intro__chip">
+              <span>Availability</span>
+              <strong>{{ availability_pct|floatformat:0 }}%</strong>
+            </div>
+            <div class="parking-detail-intro__chip">
+              <span>Operating Hours</span>
+              <strong>{{ parking.operating_hours }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="parking-detail-intro__actions">
+          <a href="#booking-panel" class="parking-detail-top-cta inline-flex items-center justify-center rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:border-cyan-300/50 hover:text-white">
+            Book This Parking
+          </a>
+          <a href="#parking-slot-chart" class="parking-detail-secondary-button inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
+            View Slot Chart
+          </a>
+        </div>
+      </section>
+
+      <div id="booking-panel" class="parking-detail-booking-anchor scroll-mt-28 lg:scroll-mt-32" aria-hidden="true"></div>
+      <div class="parking-detail-booking-layout grid grid-cols-1 gap-8 items-start">
+        <div class="parking-detail-side-column">
+        <div class="parking-detail-booking-panel min-w-0">
+          <div class="parking-detail-form-shell parking-detail-booking-shell lg:sticky top-24 overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-sm">
+            <div class="parking-detail-booking-shell__hero border-b border-white/10 px-6 py-6 lg:px-7">
+              <div class="parking-detail-booking-shell__hero-inner flex items-start justify-between gap-4">
+                <div class="parking-detail-booking-shell__hero-copy">
+                  <div class="parking-detail-booking-shell__hero-kicker inline-flex items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-emerald-200">
+                    Booking Form
+                  </div>
+                  <h3 class="mt-3 text-2xl font-bold text-white">Book Your Parking</h3>
+                  <p class="mt-2 text-sm text-gray-400">Complete the reservation from this guided panel. The live slot chart stays just below so you can compare space, timing, and level without losing context.</p>
+                  <div class="booking-form-hero-stats mt-4">
+                    <div class="booking-form-hero-stat">
+                      <span>Rate</span>
+                      <strong>Rs {{ parking.price_per_hour }}/hr</strong>
+                    </div>
+                    <div class="booking-form-hero-stat">
+                      <span>Open</span>
+                      <strong>{{ parking.available_slots }} slots</strong>
+                    </div>
+                    <div class="booking-form-hero-stat">
+                      <span>Hours</span>
+                      <strong>{{ parking.operating_hours }}</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="parking-detail-booking-shell__hero-badge hidden h-12 min-w-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-sm font-semibold text-cyan-200 sm:flex">
+                  01
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 py-6 lg:px-7 lg:py-7">
+              {% if error %}
+                <div class="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+                  {{ error }}
+                </div>
+              {% endif %}
+
+              {% if request.session.user_id %}
+                <form id="booking-form" method="post" class="booking-journey-form">
+                  {% csrf_token %}
+                  {% if show_verification_notice and user and not user.email_verified %}
+                    <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+                      <div>Your email is not verified yet. Verify it before final booking confirmation.</div>
+                      <a href="/resend-verification/?next={{ request.get_full_path|urlencode }}" class="mt-2 inline-flex theme-highlight-text hover:text-white">
+                        Resend verification email
+                      </a>
+                    </div>
+                  {% endif %}
+
+                  <div class="parking-detail-helper-card rounded-[1.25rem] border border-cyan-400/15 bg-cyan-400/10 px-4 py-4">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <div class="text-sm font-semibold text-white">This is your main booking form</div>
+                        <p class="mt-1 text-sm text-cyan-100/80">Once every required field is complete, the final booking button will activate automatically.</p>
+                      </div>
+                      <a href="#parking-slot-chart" class="parking-detail-secondary-button parking-detail-helper-card__action inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:border-cyan-300/40 hover:bg-white/15">
+                        View Slot Chart
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="parking-detail-command-strip">
+                    <article class="parking-detail-command-card">
+                      <span class="parking-detail-command-card__label">Parking Window</span>
+                      <strong id="booking-window-headline" class="parking-detail-command-card__value">{{ booking_time_preview.date_label }}</strong>
+                      <small id="booking-window-subline" class="parking-detail-command-card__hint">{{ booking_time_preview.start_label }} to {{ booking_time_preview.end_label }}</small>
+                    </article>
+                    <article class="parking-detail-command-card">
+                      <span class="parking-detail-command-card__label">Selected Space</span>
+                      <strong id="booking-slot-headline" class="parking-detail-command-card__value">{{ selected_slot_label }}</strong>
+                      <small id="booking-slot-subline" class="parking-detail-command-card__hint">
+                        {% if show_level_selector %}
+                          {{ selected_level_label }}{% if selected_slot_label != 'Choose a slot' %} • {% endif %}
+                        {% endif %}
+                        {{ selected_slot_hint }}
+                      </small>
+                    </article>
+                    <article class="parking-detail-command-card">
+                      <span class="parking-detail-command-card__label">Estimated Total</span>
+                      <strong id="booking-total-headline" class="parking-detail-command-card__value">Rs {{ total_price }}</strong>
+                      <small id="booking-total-subline" class="parking-detail-command-card__hint">{{ payment_method_label }} selected</small>
+                    </article>
+                  </div>
+
+                  <div class="booking-step-card booking-section-card p-5">
+                    <div class="booking-step-card__index">01</div>
+                    <div class="booking-step-card__body">
+                      <div class="booking-step-card__head">
+                        <div>
+                          <div class="booking-step-card__eyebrow">Step 1</div>
+                          <h4 class="booking-step-card__title text-lg font-semibold text-white">Vehicle Details</h4>
+                        </div>
+                        <div class="booking-step-card__meta">Quick identification</div>
+                      </div>
+                      <div class="booking-field-grid booking-field-grid--two">
+                        <div>
+                          <label class="mb-2 block text-gray-400">Vehicle Number</label>
+                          <input name="vehicle_number" value="{{ booking_form.vehicle_number }}" required class="booking-input" placeholder="GJ-01-AB-1234" />
+                        </div>
+                        <div>
+                          <label class="mb-2 block text-gray-400">Vehicle Model</label>
+                          <input name="vehicle_model" value="{{ booking_form.vehicle_model }}" required class="booking-input" placeholder="Maruti Suzuki Swift" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="booking-step-card booking-section-card p-5">
+                    <div class="booking-step-card__index">02</div>
+                    <div class="booking-step-card__body">
+                      <div class="booking-step-card__head">
+                        <div>
+                          <div class="booking-step-card__eyebrow">Step 2</div>
+                          <h4 class="booking-step-card__title text-lg font-semibold text-white">Slot Selection</h4>
+                        </div>
+                        <button type="button" id="check-slot-layout" class="parking-detail-secondary-button parking-detail-secondary-button--small rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300 transition hover:border-cyan-300/50 hover:text-white">
+                          Check Layout
+                        </button>
+                      </div>
+                      {% if show_level_selector %}
+                        <div class="booking-field-grid booking-field-grid--two">
+                          <div>
+                            <label class="mb-2 block text-gray-400">Preferred Level</label>
+                            <select name="level" id="level-select" class="booking-select">
+                              <option value="">Choose a level</option>
+                              {% for level in level_options %}
+                                <option value="{{ level.key }}" data-level-label="{{ level.label }}" {% if selected_level_key == level.key %}selected{% endif %}>
+                                  {{ level.label }} - {{ level.helper }}
+                                </option>
+                              {% endfor %}
+                            </select>
+                            <p class="mt-2 text-xs text-gray-500">For multi-level parking, your chosen slot should match this level for smoother arrival.</p>
+                          </div>
+                          <div class="parking-detail-level-note rounded-[1.25rem] border border-cyan-400/15 bg-cyan-400/10 px-4 py-4">
+                            <div class="text-xs uppercase tracking-wide text-gray-500">Current level focus</div>
+                            <div id="selected-level-name" class="mt-1 text-lg font-semibold text-white">{{ selected_level_label }}</div>
+                            <div class="mt-2 text-sm text-cyan-200">Use the slot map to compare spaces inside your selected level before confirming.</div>
+                          </div>
+                        </div>
+                      {% endif %}
+                      <div>
+                        <label class="mb-2 block text-gray-400">Choose Parking Slot</label>
+                        <select name="slot_id" id="slot-select" required class="booking-select">
+                          <option value="">Select your preferred slot</option>
+                          {% for slot in available_slot_choices %}
+                            <option value="{{ slot.id }}" data-slot-label="{{ slot.short_label }}" data-slot-hint="{{ slot.location_hint }}" data-slot-note="{{ slot.availability_note }}" data-slot-time="{{ slot.time_range_label }}" data-slot-section-key="{{ slot.section_key }}" data-slot-section-label="{{ slot.section_label }}" {% if booking_form.slot_id == slot.id %}selected{% endif %}>
+                              {{ slot.label }}
+                            </option>
+                          {% endfor %}
+                        </select>
+                        <p class="mt-2 text-xs text-gray-500">Automatic slot assignment is disabled so you can choose the exact space you prefer. As soon as you select a slot, the live slot layout below will open and highlight automatically.</p>
+                      </div>
+                      <div class="booking-step-spotlight parking-detail-accent-card rounded-[1.25rem] border border-cyan-400/15 bg-gradient-to-r from-cyan-400/10 to-blue-500/10 px-4 py-4">
+                        <div class="text-xs uppercase tracking-wide text-gray-500">Selected Slot Position</div>
+                        <div id="selected-slot-name" class="mt-1 text-lg font-semibold text-white">{{ selected_slot_label }}</div>
+                        <div id="selected-slot-hint" class="mt-1 text-sm text-cyan-200">{{ selected_slot_hint }}</div>
+                        <div id="selected-slot-time" class="mt-2 text-sm font-medium text-white/90">{{ selected_slot_time_label }}</div>
+                        <div id="selected-slot-note" class="mt-1 text-xs uppercase tracking-[0.16em] text-cyan-200">{{ selected_slot_note }}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="booking-step-card booking-section-card p-5">
+                    <div class="booking-step-card__index">03</div>
+                    <div class="booking-step-card__body">
+                      <div class="booking-step-card__head">
+                        <div>
+                          <div class="booking-step-card__eyebrow">Step 3</div>
+                          <h4 class="booking-step-card__title text-lg font-semibold text-white">Schedule</h4>
+                        </div>
+                      </div>
+                      <div class="booking-field-grid booking-field-grid--schedule">
+                        <div>
+                          <label class="mb-2 block text-gray-400">Date</label>
+                          <input type="date" name="date" value="{{ booking_form.date }}" min="{{ min_booking_date }}" required class="booking-date-input booking-input" />
+                          <p class="mt-2 text-xs text-gray-500">Only today or future dates are allowed.</p>
+                        </div>
+                        <div>
+                          <label class="mb-2 block text-gray-400">Start Time</label>
+                          <select name="start_time" class="booking-select" required>
+                            <option value="">Select time</option>
+                            {% for slot_time in time_slots %}
+                              <option value="{{ slot_time }}" {% if booking_form.start_time == slot_time %}selected{% endif %}>{{ slot_time }}</option>
+                            {% endfor %}
+                          </select>
+                        </div>
+                        <div class="booking-field-block booking-field-block--wide">
+                          <label class="mb-2 block text-gray-400">Duration (hours)</label>
+                          <select name="duration" id="duration-select" class="booking-select">
+                            <option value="1" {% if booking_form.duration == 1 %}selected{% endif %}>1</option>
+                            <option value="2" {% if booking_form.duration == 2 %}selected{% endif %}>2</option>
+                            <option value="3" {% if booking_form.duration == 3 %}selected{% endif %}>3</option>
+                            <option value="4" {% if booking_form.duration == 4 %}selected{% endif %}>4</option>
+                            <option value="6" {% if booking_form.duration == 6 %}selected{% endif %}>6</option>
+                            <option value="8" {% if booking_form.duration == 8 %}selected{% endif %}>8</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="parking-time-preview">
+                        <div class="parking-time-preview__header">
+                          <div>
+                            <div class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-cyan-300">Selected Parking Time</div>
+                            <p class="mt-1 text-sm text-gray-400">Review the full booking window here before confirming payment.</p>
+                          </div>
+                          <div class="parking-time-preview__pill">{{ parking.operating_hours }}</div>
+                        </div>
+                        <div class="parking-time-preview__grid mt-4">
+                          <div class="parking-time-preview__item">
+                            <div class="parking-time-preview__label">Date</div>
+                            <div id="booking-date-preview" class="parking-time-preview__value">{{ booking_time_preview.date_label }}</div>
+                          </div>
+                          <div class="parking-time-preview__item">
+                            <div class="parking-time-preview__label">Starts</div>
+                            <div id="booking-start-preview" class="parking-time-preview__value">{{ booking_time_preview.start_label }}</div>
+                          </div>
+                          <div class="parking-time-preview__item">
+                            <div class="parking-time-preview__label">Ends</div>
+                            <div id="booking-end-preview" class="parking-time-preview__value">{{ booking_time_preview.end_label }}</div>
+                          </div>
+                          <div class="parking-time-preview__item">
+                            <div class="parking-time-preview__label">Duration</div>
+                            <div id="booking-duration-preview" class="parking-time-preview__value">{{ booking_time_preview.duration_label }}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="booking-step-card booking-section-card p-5">
+                    <div class="booking-step-card__index">04</div>
+                    <div class="booking-step-card__body">
+                      <div class="booking-step-card__head">
+                        <div>
+                          <div class="booking-step-card__eyebrow">Step 4</div>
+                          <h4 class="booking-step-card__title text-lg font-semibold text-white">Payment Details</h4>
+                        </div>
+                      </div>
+                      <div class="booking-field-grid booking-field-grid--two">
+                        <div>
+                          <label class="mb-2 block text-gray-400">Payment Method</label>
+                          <select name="payment_method" id="payment-method-select" class="booking-select">
+                            <option value="card" {% if booking_form.payment_method == "card" %}selected{% endif %}>Card / Debit Card</option>
+                            <option value="wallet" {% if booking_form.payment_method == "wallet" %}selected{% endif %}>UPI / Wallet</option>
+                            <option value="cod" {% if booking_form.payment_method == "cod" %}selected{% endif %}>Cash Booking</option>
+                          </select>
+                          <p class="mt-2 text-xs text-gray-500">Choose online payment or cash booking. Payment stays pending until you pay at arrival.</p>
+                        </div>
+                        <div>
+                          <label id="payment-reference-label" class="mb-2 block text-gray-400">Transaction / Payment Reference (Optional)</label>
+                          <input name="payment_reference" value="{{ booking_form.payment_reference }}" class="booking-input" placeholder="Optional: enter UPI ref / card transaction id" />
+                          <p id="payment-reference-help" class="mt-2 text-xs text-gray-500">If you leave this blank, ParkEase will generate a reference automatically. For cash booking, you can pay directly at the parking location.</p>
+                        </div>
+                      </div>
+                      <div id="payment-status-note" class="rounded-[1.25rem] border border-white/10 bg-white/5 px-4 py-4 text-sm text-gray-300">
+                        Online references are optional, and cash booking payment will be collected when you arrive at the parking lot.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="booking-step-card booking-step-card--final booking-summary-card p-5">
+                    <div class="booking-step-card__index">05</div>
+                    <div class="booking-step-card__body">
+                      <div class="booking-step-card__head">
+                        <div>
+                          <div class="booking-step-card__eyebrow">Final Step</div>
+                          <h4 class="booking-step-card__title text-lg font-semibold text-white">Booking Summary</h4>
+                        </div>
+                        <div class="booking-step-card__meta booking-step-card__meta--pill">Review & Confirm</div>
+                      </div>
+                      <div class="booking-summary-grid">
+                        <div class="rounded-xl border border-white/10 bg-black/10 px-4 py-3">
+                          <div class="text-xs uppercase tracking-wide text-gray-500">Price per hour</div>
+                          <div id="price-per-hour" data-price="{{ parking.price_per_hour }}" class="mt-2 text-lg font-semibold text-white">Rs {{ parking.price_per_hour }}</div>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-black/10 px-4 py-3">
+                          <div class="text-xs uppercase tracking-wide text-gray-500">Payment method</div>
+                          <div id="payment-method-summary" class="mt-2 text-lg font-semibold text-white">{{ payment_method_label }}</div>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-black/10 px-4 py-3">
+                          <div class="text-xs uppercase tracking-wide text-gray-500">Selected slot</div>
+                          <div id="slot-summary" class="mt-2 text-lg font-semibold text-white">{{ selected_slot_label }}</div>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-black/10 px-4 py-3">
+                          <div class="text-xs uppercase tracking-wide text-gray-500">Duration</div>
+                          <div id="duration-summary" class="mt-2 text-lg font-semibold text-white">{{ booking_form.duration }} hours</div>
+                        </div>
+                      </div>
+                      <div class="parking-detail-summary-total flex items-center justify-between rounded-[1.25rem] border border-cyan-400/15 bg-black/10 px-4 py-4">
+                        <span class="text-base text-gray-300">Total Amount</span>
+                        <span id="total-price" class="text-2xl font-bold text-white">Rs {{ total_price }}</span>
+                      </div>
+                      <div id="booking-readiness" class="rounded-[1.25rem] border border-amber-400/15 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+                        Complete all booking details to enable parking confirmation.
+                      </div>
+                      <button type="submit" id="submit-booking-button" class="booking-cta-button inline-flex w-full items-center justify-center rounded-2xl px-5 py-4 text-lg font-semibold text-white">
+                        Confirm Booking
+                      </button>
+                      <p class="text-center text-xs text-gray-500">Online payment reference is optional. If you choose cash booking, pay at the parking location when you arrive.</p>
+                    </div>
+                  </div>
+                </form>
+              {% else %}
+                <div class="parking-detail-guest-panel space-y-4">
+                  <div class="parking-detail-accent-card rounded-[1.25rem] border border-cyan-400/15 bg-cyan-400/10 px-4 py-4">
+                    <div class="text-sm font-semibold text-white">Sign in to unlock the booking form</div>
+                    <p class="mt-1 text-sm text-cyan-100/80">Once you log in, the full reservation form will appear in this panel.</p>
+                  </div>
+                  <div class="parking-detail-guest-copy rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-gray-300">
+                    Login required. Please sign in to enter vehicle details, select timing, and confirm this parking slot.
+                  </div>
+                  <a href="/login/?next={{ request.get_full_path|urlencode }}" class="booking-cta-button inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-lg font-semibold text-white">
+                    Login To Book
+                  </a>
+                  <a href="/signup/?next={{ request.get_full_path|urlencode }}" class="parking-detail-secondary-button inline-flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white">
+                    Create Account
+                  </a>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="parking-detail-lower-grid__secondary">
+          <div class="parking-detail-light-card parking-detail-amenities-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <div class="parking-detail-section-head">
+              <h3 class="text-xl font-bold text-white">Amenities & Features</h3>
+              <p class="mt-2 text-sm text-gray-400">On-site details that make arrival, access, and parking more convenient.</p>
+            </div>
+            <div class="parking-detail-feature-grid mt-5">
+              {% for feature in parking.features %}
+                <div class="parking-detail-feature-chip rounded-xl border border-purple-500/30 bg-purple-500/10 p-3">
+                  <span class="parking-detail-feature-chip__icon">{{ forloop.counter|stringformat:"02d" }}</span>
+                  <div class="parking-detail-feature-chip__content">
+                    <span class="parking-detail-feature-chip__eyebrow">Facility</span>
+                    <span class="parking-detail-feature-chip__title">{{ feature }}</span>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="parking-detail-light-card parking-detail-map-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <div class="parking-detail-section-head">
+              <h3 class="text-xl font-bold text-white">Location</h3>
+              <p class="mt-2 text-sm text-gray-400">Preview the arrival point before you head out and keep the exact address handy.</p>
+            </div>
+            <div class="parking-detail-map-frame mt-5 h-64 overflow-hidden rounded-xl border border-white/10 bg-white/5">
+              <iframe title="Parking location map" src="{{ map_url }}" class="h-full w-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="parking-detail-map-card__meta mt-4">
+              <span class="parking-detail-map-card__meta-label">Arrival Point</span>
+              <strong>{{ parking.location }}</strong>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="parking-detail-main-column">
+        <div class="parking-detail-aside space-y-6">
+          <div class="parking-detail-showcase-card relative h-96 overflow-hidden rounded-2xl">
+            <div class="parking-detail-showcase-backdrop" aria-hidden="true"></div>
+            <img src="{{ parking.image }}" alt="" class="parking-detail-showcase-image h-full w-full object-cover" data-showcase-image loading="eager" decoding="async" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/12 to-transparent"></div>
+            <div class="parking-detail-floating-chip parking-detail-floating-chip--top">
+              <div class="parking-detail-floating-chip__label">Signature Parking</div>
+              <div class="parking-detail-floating-chip__value">Premium arrival experience with guided booking flow</div>
+            </div>
+            <div class="parking-detail-floating-chip parking-detail-floating-chip--right">
+              <div class="parking-detail-floating-chip__label">Live Availability</div>
+              <div class="parking-detail-floating-chip__value">{{ availability_pct|floatformat:0 }}% open right now</div>
+            </div>
+            <div class="parking-detail-showcase-content absolute bottom-6 left-6 right-6">
+              <span class="parking-type-pill {% if parking.type == 'open' %}type-open{% elif parking.type == 'multi-level' %}type-multi-level{% else %}type-covered{% endif %}">
+                {{ parking.type_label }}
+              </span>
+              <h2 class="mt-3 text-4xl font-bold text-white">{{ parking.name }}</h2>
+              <div class="parking-detail-showcase-location mt-2 flex items-center gap-2 text-white/90">
+                <span class="icon-dot"></span>
+                <span>{{ parking.location }}</span>
+              </div>
+              <div class="parking-detail-showcase-metrics mt-5">
+                <div class="parking-detail-showcase-metric">
+                  <span>Rate</span>
+                  <strong>Rs {{ parking.price_per_hour }}/hr</strong>
+                </div>
+                <div class="parking-detail-showcase-metric">
+                  <span>Open Now</span>
+                  <strong>{{ parking.available_slots }}/{{ parking.total_slots }}</strong>
+                </div>
+                <div class="parking-detail-showcase-metric">
+                  <span>Hours</span>
+                  <strong>{{ parking.operating_hours }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="parking-detail-booking-companion parking-detail-light-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <div class="parking-detail-booking-companion__eyebrow">Booking Companion</div>
+            <h3 class="mt-3 text-xl font-bold text-white">A cleaner reservation flow from slot selection to confirmation.</h3>
+            <p class="mt-2 text-sm text-gray-400">Keep the form on the left open, compare level and slot timing here, then confirm once your preferred payment method is selected.</p>
+            <div class="parking-detail-booking-companion__grid mt-5">
+              <div class="parking-detail-booking-companion__card">
+                <span>Current focus</span>
+                <strong>{% if request.session.user_id %}Ready to book{% else %}Login required{% endif %}</strong>
+              </div>
+              <div class="parking-detail-booking-companion__card">
+                <span>Selected date</span>
+                <strong>{{ booking_time_preview.date_label }}</strong>
+              </div>
+              <div class="parking-detail-booking-companion__card">
+                <span>Slot choice</span>
+                <strong>{{ selected_slot_label }}</strong>
+              </div>
+              <div class="parking-detail-booking-companion__card">
+                <span>Estimated spend</span>
+                <strong>Rs {{ total_price }}</strong>
+              </div>
+            </div>
+            <div class="parking-detail-booking-companion__timeline mt-5">
+              <div class="parking-detail-booking-companion__step">
+                <span>01</span>
+                <div>
+                  <strong>Fill vehicle details</strong>
+                  <p>Number and model stay tied to your reservation for faster check-in.</p>
+                </div>
+              </div>
+              <div class="parking-detail-booking-companion__step">
+                <span>02</span>
+                <div>
+                  <strong>Choose exact slot and level</strong>
+                  <p>The slot map and dropdown stay synced so your selected space remains clear.</p>
+                </div>
+              </div>
+              <div class="parking-detail-booking-companion__step">
+                <span>03</span>
+                <div>
+                  <strong>Confirm time and payment method</strong>
+                  <p>Review duration, total, and payment choice before final confirmation. Reference details are optional.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="parking-detail-metric-grid">
+            <div class="parking-detail-light-card parking-detail-metric-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <div class="icon-square mb-4">Rs</div>
+              <div class="mb-1 text-3xl font-bold text-white">Rs {{ parking.price_per_hour }}</div>
+              <div class="text-sm text-gray-400">Per Hour</div>
+            </div>
+            <div class="parking-detail-light-card parking-detail-metric-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <div class="icon-square mb-4">Car</div>
+              <div class="mb-1 text-3xl font-bold text-white" id="available-slots">{{ parking.available_slots }}</div>
+              <div class="text-sm text-gray-400">Available Slots</div>
+            </div>
+            <div class="parking-detail-light-card parking-detail-metric-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <div class="icon-square mb-4">Time</div>
+              <div class="mb-1 text-xl font-bold text-white">{{ parking.operating_hours }}</div>
+              <div class="text-sm text-gray-400">Operating Hours</div>
+            </div>
+            <div class="parking-detail-light-card parking-detail-metric-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <div class="icon-square mb-4">%</div>
+              <div class="mb-1 text-3xl font-bold text-white">{{ availability_pct|floatformat:0 }}%</div>
+              <div class="text-sm text-gray-400">Current Open Ratio</div>
+            </div>
+          </div>
+
+          <div class="parking-detail-light-card parking-detail-availability-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <h3 class="mb-4 text-xl font-bold text-white">Real-Time Availability</h3>
+            <div class="mb-3 flex items-center justify-between">
+              <span class="text-gray-400">Current Occupancy</span>
+              <span class="font-semibold text-white" id="occupied-slots">{{ occupied_slots }}/{{ parking.total_slots }} slots occupied</span>
+            </div>
+            <div class="h-3 overflow-hidden rounded-full bg-white/10">
+              <div id="availability-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all" style="width: {{ availability_pct|floatformat:0 }}%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="parking-detail-lower-grid__primary">
+          <div id="parking-slot-chart" data-slot-layout-panel class="parking-detail-light-card parking-detail-chart-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm {% if selected_slot_label == 'Choose a slot' %}is-slot-layout-hidden{% endif %}">
+            <div class="parking-detail-slot-layout-placeholder" data-slot-layout-placeholder {% if selected_slot_label != 'Choose a slot' %}hidden{% endif %}>
+              <div class="parking-detail-slot-layout-placeholder__eyebrow">Slot Layout</div>
+              <h3 style="color: #ffffff !important;">Select a parking slot first</h3>
+              <p style="color: rgba(238, 246, 255, 0.94) !important;">Once you select a slot, the entry gate and full live layout will appear here automatically, so the full map only opens when it is actually needed.</p>
+            </div>
+            <div class="parking-detail-chart-head flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white">Spaces & Booking Times</h3>
+                <p class="mt-1 text-sm text-gray-400">Each slot shows whether it is free, busy, or reserved later, so conflicts stay visible before you book.</p>
+              </div>
+              <div class="parking-detail-chart-legend flex flex-wrap gap-2 text-xs">
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-200"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>Available</span>
+                <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-amber-200"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Booked Later</span>
+                <span class="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-400/10 px-3 py-1 text-red-200"><span class="h-2 w-2 rounded-full bg-red-400"></span>Busy / Conflict</span>
+                <span class="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-3 py-1 text-blue-200"><span class="h-2 w-2 rounded-full bg-blue-400"></span>Selected</span>
+              </div>
+            </div>
+            <div class="parking-time-board-stats mt-5">
+              <div class="parking-time-board-stat">
+                <span class="parking-time-board-stat__label">Viewing Day</span>
+                <strong id="slot-schedule-date-label" class="parking-time-board-stat__value">{{ slot_schedule_date_label }}</strong>
+              </div>
+              <div class="parking-time-board-stat">
+                <span class="parking-time-board-stat__label">Fits Your Time</span>
+                <strong id="slot-bookable-count" class="parking-time-board-stat__value">{{ slot_timing_summary.selectable }}</strong>
+              </div>
+              <div class="parking-time-board-stat">
+                <span class="parking-time-board-stat__label">Busy Now</span>
+                <strong id="slot-busy-count" class="parking-time-board-stat__value">{{ slot_timing_summary.busy }}</strong>
+              </div>
+              <div class="parking-time-board-stat">
+                <span class="parking-time-board-stat__label">Booked Later</span>
+                <strong id="slot-scheduled-count" class="parking-time-board-stat__value">{{ slot_timing_summary.scheduled }}</strong>
+              </div>
+            </div>
+            <div class="parking-chart-shell mt-6">
+              <div class="parking-chart-summary-bar">
+                <div class="parking-chart-summary-pill">Tap any green slot to sync it with booking form.</div>
+                <div class="parking-chart-summary-pill">Busy or conflicting slots red me dikhenge.</div>
+              </div>
+              <div class="parking-chart-stage">Entry Gate / Drive Lane</div>
+              <div id="slot-map-rows" class="mt-6 space-y-4">
+                {% for row in slot_map_rows %}
+                  <div class="parking-chart-row">
+                    <div class="parking-chart-row-label">{{ row.label }}</div>
+                    <div class="parking-chart-seat-grid">
+                      <div class="parking-chart-seat-group">
+                        {% for slot in row.left_slots %}
+                          <button type="button" class="slot-map-button {% if slot.card_state == 'occupied' %}is-occupied{% elif slot.card_state == 'scheduled' %}is-scheduled{% else %}is-available{% endif %} {% if booking_form.slot_id == slot.id %}is-selected{% endif %}" data-slot-id="{{ slot.id }}" data-slot-label="{{ slot.short_label }}" data-slot-hint="{{ slot.location_hint }}" data-slot-note="{{ slot.availability_note }}" data-slot-time="{{ slot.time_range_label }}" data-slot-section-key="{{ slot.section_key }}" data-slot-section-label="{{ slot.section_label }}" title="{{ slot.location_hint }}" {% if not slot.is_selectable %}disabled{% endif %}>
+                            <span class="slot-map-topline">
+                              <span class="slot-map-dot slot-map-dot--{{ slot.card_state }}"></span>
+                              <span class="slot-map-number">{{ slot.number }}</span>
+                            </span>
+                            <span class="slot-map-meta">{{ slot.type }}</span>
+                            <span class="slot-map-time">{{ slot.time_range_label }}</span>
+                            <span class="slot-map-caption">{{ slot.availability_note }}</span>
+                          </button>
+                        {% endfor %}
+                      </div>
+                      <div class="parking-chart-aisle">Lane</div>
+                      <div class="parking-chart-seat-group">
+                        {% for slot in row.right_slots %}
+                          <button type="button" class="slot-map-button {% if slot.card_state == 'occupied' %}is-occupied{% elif slot.card_state == 'scheduled' %}is-scheduled{% else %}is-available{% endif %} {% if booking_form.slot_id == slot.id %}is-selected{% endif %}" data-slot-id="{{ slot.id }}" data-slot-label="{{ slot.short_label }}" data-slot-hint="{{ slot.location_hint }}" data-slot-note="{{ slot.availability_note }}" data-slot-time="{{ slot.time_range_label }}" data-slot-section-key="{{ slot.section_key }}" data-slot-section-label="{{ slot.section_label }}" title="{{ slot.location_hint }}" {% if not slot.is_selectable %}disabled{% endif %}>
+                            <span class="slot-map-topline">
+                              <span class="slot-map-dot slot-map-dot--{{ slot.card_state }}"></span>
+                              <span class="slot-map-number">{{ slot.number }}</span>
+                            </span>
+                            <span class="slot-map-meta">{{ slot.type }}</span>
+                            <span class="slot-map-time">{{ slot.time_range_label }}</span>
+                            <span class="slot-map-caption">{{ slot.availability_note }}</span>
+                          </button>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+              <p class="mt-6 text-sm text-cyan-100/90">Tip: green slots are selectable, amber slots are booked later, and red slots are unavailable for your selected time.</p>
+            </div>
+          </div>
+
+          <div class="parking-detail-light-card parking-detail-type-card rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white">Parking Type Experience</h3>
+                <p class="mt-1 text-sm text-gray-400">A quick overview of the current lot type, availability, and what kind of stay it suits best.</p>
+              </div>
+              <span class="parking-type-pill {% if parking.type == 'open' %}type-open{% elif parking.type == 'multi-level' %}type-multi-level{% else %}type-covered{% endif %}">
+                {{ parking.type_label }}
+              </span>
+            </div>
+            <div class="mt-5 grid gap-4 md:grid-cols-3">
+              {% for type_card in parking_type_cards %}
+                <div class="parking-detail-type-item {% if type_card.is_active %}is-active{% endif %}">
+                  <div class="parking-detail-type-item__eyebrow">{{ type_card.label }}</div>
+                  <h4 class="parking-detail-type-item__title">{{ type_card.title }}</h4>
+                  <p class="parking-detail-type-item__copy">{{ type_card.description }}</p>
+                  <div class="parking-detail-type-item__helper">{{ type_card.helper }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script>
+    (function () {
+      const layout = document.querySelector(".parking-detail-booking-layout");
+      const sideColumn = document.querySelector(".parking-detail-side-column");
+      const mainColumn = document.querySelector(".parking-detail-main-column");
+      const bookingPanel = document.querySelector(".parking-detail-booking-panel");
+      const primaryStack = document.querySelector(".parking-detail-lower-grid__primary");
+      const secondaryStack = document.querySelector(".parking-detail-lower-grid__secondary");
+      const asideStack = document.querySelector(".parking-detail-aside");
+      const metricGrid = document.querySelector(".parking-detail-metric-grid");
+      const availabilityCard = document.querySelector(".parking-detail-availability-card");
+      if (!layout || !sideColumn || !mainColumn || !bookingPanel || !primaryStack || !secondaryStack || !asideStack || !metricGrid || !availabilityCard) return;
+
+      if (window.innerWidth >= 1181) {
+        if (metricGrid.parentElement !== sideColumn) {
+          sideColumn.appendChild(metricGrid);
+        }
+        if (availabilityCard.parentElement !== sideColumn) {
+          sideColumn.appendChild(availabilityCard);
+        }
+        if (primaryStack.parentElement !== sideColumn) {
+          sideColumn.appendChild(primaryStack);
+        }
+        if (secondaryStack.parentElement !== mainColumn) {
+          mainColumn.appendChild(secondaryStack);
+        }
+      }
+    })();
+
+    (function () {
+      const showcaseImage = document.querySelector("[data-showcase-image]");
+      const showcaseCard = document.querySelector(".parking-detail-showcase-card");
+      if (!showcaseImage || !showcaseCard) return;
+
+      function markShowcaseFallback() {
+        showcaseCard.classList.add("has-image-error");
+      }
+
+      if (showcaseImage.complete && !showcaseImage.naturalWidth) {
+        markShowcaseFallback();
+      }
+
+      showcaseImage.addEventListener("error", markShowcaseFallback, { once: true });
+    })();
+
+    (function () {
+      const bookingTarget = document.querySelector(".parking-detail-booking-layout");
+      const bookingLinks = document.querySelectorAll('a[href="#booking-panel"]');
+      if (!bookingTarget || !bookingLinks.length) return;
+
+      function bookingOffset() {
+        const navWrap = document.querySelector("[data-site-nav]");
+        return (navWrap?.getBoundingClientRect().height || 88) + 18;
+      }
+
+      function scrollToBookingPanel(behavior) {
+        const top = bookingTarget.getBoundingClientRect().top + window.scrollY - bookingOffset();
+        window.scrollTo({
+          top: Math.max(top, 0),
+          behavior,
+        });
+      }
+
+      function syncBookingHash() {
+        if (window.location.hash !== "#booking-panel") return;
+        window.requestAnimationFrame(() => {
+          scrollToBookingPanel("auto");
+        });
+      }
+
+      bookingLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.history.replaceState(null, "", "#booking-panel");
+          scrollToBookingPanel("smooth");
+        });
+      });
+
+      window.addEventListener("hashchange", syncBookingHash);
+      window.addEventListener("load", syncBookingHash);
+      syncBookingHash();
+    })();
+
+    (function () {
+      const bookingForm = document.getElementById("booking-form");
+      const submitButton = document.getElementById("submit-booking-button");
+      const readinessEl = document.getElementById("booking-readiness");
+      if (!bookingForm || !submitButton || !readinessEl) return;
+
+      const vehicleNumberInput = bookingForm.querySelector('input[name="vehicle_number"]');
+      const vehicleModelInput = bookingForm.querySelector('input[name="vehicle_model"]');
+      const levelSelect = document.getElementById("level-select");
+      const slotSelect = bookingForm.querySelector('select[name="slot_id"]');
+      const dateInput = bookingForm.querySelector('input[name="date"]');
+      const startTimeSelect = bookingForm.querySelector('select[name="start_time"]');
+      const durationSelect = document.getElementById("duration-select");
+      const paymentMethodSelect = document.getElementById("payment-method-select");
+      const paymentReferenceInput = bookingForm.querySelector('input[name="payment_reference"]');
+      const paymentReferenceLabel = document.getElementById("payment-reference-label");
+      const paymentReferenceHelp = document.getElementById("payment-reference-help");
+      const paymentStatusNote = document.getElementById("payment-status-note");
+      const durationSummary = document.getElementById("duration-summary");
+      const paymentMethodSummary = document.getElementById("payment-method-summary");
+      const totalPrice = document.getElementById("total-price");
+      const bookingTotalHeadline = document.getElementById("booking-total-headline");
+      const bookingTotalSubline = document.getElementById("booking-total-subline");
+      const pricePerHour = Number.parseFloat(document.getElementById("price-per-hour")?.dataset.price || "0");
+
+      function updateSummary() {
+        const duration = Number.parseInt(durationSelect?.value || "1", 10) || 1;
+        const selectedPaymentMethod = paymentMethodSelect?.value || "card";
+        const selectedPaymentLabel = paymentMethodSelect?.options[paymentMethodSelect.selectedIndex]?.textContent || "Card";
+        const computedTotal = `Rs ${(pricePerHour * duration).toFixed(2)}`;
+        if (durationSummary) durationSummary.textContent = `${duration} ${duration === 1 ? "hour" : "hours"}`;
+        if (paymentMethodSummary && paymentMethodSelect) {
+          paymentMethodSummary.textContent = selectedPaymentLabel;
+        }
+        if (totalPrice) totalPrice.textContent = computedTotal;
+        if (bookingTotalHeadline) bookingTotalHeadline.textContent = computedTotal;
+        if (bookingTotalSubline) bookingTotalSubline.textContent = `${selectedPaymentLabel} selected`;
+        if (paymentReferenceLabel) {
+          paymentReferenceLabel.textContent = selectedPaymentMethod === "cod" ? "Payment Reference (Optional)" : "Transaction / Payment Reference (Optional)";
+        }
+        if (paymentReferenceInput) {
+          paymentReferenceInput.placeholder =
+            selectedPaymentMethod === "cod"
+              ? "Optional for cash booking"
+              : "Optional: enter UPI ref / card transaction id";
+        }
+        if (paymentReferenceHelp) {
+          paymentReferenceHelp.textContent =
+            selectedPaymentMethod === "cod"
+              ? "Cash booking selected. You can leave this blank and pay directly at the parking location."
+              : "If you already have a payment reference, add it here. Otherwise ParkEase will generate one automatically.";
+        }
+        if (paymentStatusNote) {
+          paymentStatusNote.textContent =
+            selectedPaymentMethod === "cod"
+              ? "Cash booking selected. Payment will stay pending until you pay at the parking lot."
+              : "Online payment selected. Transaction reference is optional and can be added now or generated automatically.";
+        }
+        if (submitButton) {
+          submitButton.textContent = selectedPaymentMethod === "cod" ? "Confirm Cash Booking" : "Confirm Booking";
+        }
+      }
+
+      function updateBookingReadiness() {
+        const missing = [];
+        if (!vehicleNumberInput?.value.trim()) missing.push("vehicle number");
+        if (!vehicleModelInput?.value.trim()) missing.push("vehicle model");
+        if (levelSelect && !levelSelect.value) missing.push("level");
+        if (!slotSelect?.value) missing.push("parking slot");
+        if (!dateInput?.value) missing.push("date");
+        if (!startTimeSelect?.value) missing.push("start time");
+
+        const ready = missing.length === 0;
+        submitButton.disabled = !ready;
+        submitButton.classList.toggle("opacity-60", !ready);
+        submitButton.classList.toggle("cursor-not-allowed", !ready);
+
+        if (ready) {
+          readinessEl.className = "mt-4 rounded-[1.25rem] border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100";
+          readinessEl.textContent = "All set. You can now confirm and book this parking slot.";
+        } else {
+          readinessEl.className = "mt-4 rounded-[1.25rem] border border-amber-400/15 bg-amber-400/10 px-4 py-3 text-sm text-amber-100";
+          readinessEl.textContent = `Booking ke liye ye details complete karo: ${missing.join(", ")}.`;
+        }
+      }
+
+      bookingForm.addEventListener("input", () => {
+        updateSummary();
+        updateBookingReadiness();
+      });
+      bookingForm.addEventListener("change", () => {
+        updateSummary();
+        updateBookingReadiness();
+      });
+      updateSummary();
+      updateBookingReadiness();
+    })();
+
+    (function () {
+      const availableEl = document.getElementById("available-slots");
+      const occupiedEl = document.getElementById("occupied-slots");
+      const barEl = document.getElementById("availability-bar");
+      const levelSelect = document.getElementById("level-select");
+      const slotSelect = document.getElementById("slot-select");
+      const slotSummary = document.getElementById("slot-summary");
+      const slotMapRows = document.getElementById("slot-map-rows");
+      const selectedSlotName = document.getElementById("selected-slot-name");
+      const selectedSlotHint = document.getElementById("selected-slot-hint");
+      const selectedSlotTime = document.getElementById("selected-slot-time");
+      const selectedSlotNote = document.getElementById("selected-slot-note");
+      const selectedLevelName = document.getElementById("selected-level-name");
+      const checkSlotLayoutButton = document.getElementById("check-slot-layout");
+      const slotChartCard = document.getElementById("parking-slot-chart");
+      const slotLayoutPlaceholder = slotChartCard?.querySelector("[data-slot-layout-placeholder]");
+      const dateInput = document.querySelector('input[name="date"]');
+      const startTimeSelect = document.querySelector('select[name="start_time"]');
+      const durationSelect = document.getElementById("duration-select");
+      const bookingDatePreview = document.getElementById("booking-date-preview");
+      const bookingStartPreview = document.getElementById("booking-start-preview");
+      const bookingEndPreview = document.getElementById("booking-end-preview");
+      const bookingDurationPreview = document.getElementById("booking-duration-preview");
+      const bookingWindowHeadline = document.getElementById("booking-window-headline");
+      const bookingWindowSubline = document.getElementById("booking-window-subline");
+      const bookingSlotHeadline = document.getElementById("booking-slot-headline");
+      const bookingSlotSubline = document.getElementById("booking-slot-subline");
+      const slotScheduleDateLabel = document.getElementById("slot-schedule-date-label");
+      const slotBookableCount = document.getElementById("slot-bookable-count");
+      const slotBusyCount = document.getElementById("slot-busy-count");
+      const slotScheduledCount = document.getElementById("slot-scheduled-count");
+      if (!availableEl || !occupiedEl || !barEl) return;
+
+      function formatDisplayDate(value) {
+        if (!value) return "Select booking date";
+        const parsed = new Date(`${value}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) return value;
+        return parsed.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      function toMinutes(value) {
+        if (!value) return -1;
+        const [hours, minutes] = value.split(":").map(Number);
+        if (Number.isNaN(hours) || Number.isNaN(minutes)) return -1;
+        return (hours * 60) + minutes;
+      }
+
+      function formatMinutes(minutes) {
+        if (minutes < 0) return "Select start time";
+        const dayOffset = Math.floor(minutes / (24 * 60));
+        const normalized = ((minutes % (24 * 60)) + (24 * 60)) % (24 * 60);
+        const hours = Math.floor(normalized / 60);
+        const mins = normalized % 60;
+        const period = hours >= 12 ? "PM" : "AM";
+        const displayHour = hours % 12 || 12;
+        const displayMinutes = mins.toString().padStart(2, "0");
+        return `${displayHour.toString().padStart(2, "0")}:${displayMinutes} ${period}${dayOffset > 0 ? " (+1 day)" : ""}`;
+      }
+
+      function updateSchedulePreview() {
+        const duration = Number.parseInt(durationSelect?.value || "1", 10) || 1;
+        const startMinutes = toMinutes(startTimeSelect?.value || "");
+        const formattedDate = formatDisplayDate(dateInput?.value || "");
+        const startLabel = startMinutes >= 0 ? formatMinutes(startMinutes) : "Select start time";
+        const endLabel = startMinutes >= 0 ? formatMinutes(startMinutes + (duration * 60)) : "Select duration";
+        if (bookingDatePreview) bookingDatePreview.textContent = formatDisplayDate(dateInput?.value || "");
+        if (bookingStartPreview) bookingStartPreview.textContent = startLabel;
+        if (bookingEndPreview) bookingEndPreview.textContent = endLabel;
+        if (bookingDurationPreview) bookingDurationPreview.textContent = `${duration} hour${duration === 1 ? "" : "s"}`;
+        if (bookingWindowHeadline) bookingWindowHeadline.textContent = formattedDate;
+        if (bookingWindowSubline) bookingWindowSubline.textContent = `${startLabel} to ${endLabel}`;
+      }
+
+      function currentLevelLabel() {
+        if (!levelSelect) return "";
+        return levelSelect.options[levelSelect.selectedIndex]?.dataset.levelLabel || levelSelect.options[levelSelect.selectedIndex]?.textContent || "";
+      }
+
+      function syncLevelFocus() {
+        if (!slotMapRows || !levelSelect) return;
+        const selectedLevel = levelSelect.value || "";
+        slotMapRows.querySelectorAll("[data-slot-section-key]").forEach((button) => {
+          button.classList.toggle("is-level-muted", !!selectedLevel && button.dataset.slotSectionKey && button.dataset.slotSectionKey !== selectedLevel);
+        });
+        if (selectedLevelName) {
+          selectedLevelName.textContent = currentLevelLabel() || "Choose a level";
+        }
+      }
+
+      function updateSlotSummary() {
+        if (!slotSelect) return;
+        const option = slotSelect.options[slotSelect.selectedIndex];
+        const slotLabel = option?.dataset.slotLabel || "";
+        const slotHint = option?.dataset.slotHint || "";
+        const slotNote = option?.dataset.slotNote || "";
+        const slotTime = option?.dataset.slotTime || "";
+        const slotSectionKey = option?.dataset.slotSectionKey || "";
+        const slotSectionLabel = option?.dataset.slotSectionLabel || "";
+        if (levelSelect && slotSectionKey) {
+          levelSelect.value = slotSectionKey;
+        }
+        if (slotSummary) slotSummary.textContent = slotLabel || "Choose a slot";
+        if (selectedSlotName) selectedSlotName.textContent = slotLabel || "Choose a slot";
+        if (selectedSlotHint) selectedSlotHint.textContent = slotHint || "Use Check Layout to see where each slot is located.";
+        if (selectedSlotTime) selectedSlotTime.textContent = slotTime || "No slot timing selected yet.";
+        if (selectedSlotNote) selectedSlotNote.textContent = slotNote || "Select date and start time to compare slot windows.";
+        if (bookingSlotHeadline) bookingSlotHeadline.textContent = slotLabel || "Choose a slot";
+        if (bookingSlotSubline) {
+          const levelLabel = slotSectionLabel || currentLevelLabel();
+          bookingSlotSubline.textContent = `${levelLabel ? `${levelLabel} • ` : ""}${slotHint || "Use Check Layout to see where each slot is located."}`;
+        }
+        syncLevelFocus();
+      }
+
+      function syncSlotMapSelection() {
+        if (!slotMapRows || !slotSelect) return;
+        const selectedValue = slotSelect.value;
+        slotMapRows.querySelectorAll("[data-slot-id]").forEach((button) => {
+          button.classList.toggle("is-selected", button.dataset.slotId === selectedValue);
+        });
+      }
+
+      function setSlotChartVisible(isVisible) {
+        if (!slotChartCard) return;
+        slotChartCard.classList.toggle("is-slot-layout-hidden", !isVisible);
+        if (slotLayoutPlaceholder) slotLayoutPlaceholder.hidden = isVisible;
+      }
+
+      function focusSlotChart(highlightSelectedSlot = false, revealLayout = false) {
+        if (!slotChartCard) return;
+        if (revealLayout) {
+          setSlotChartVisible(true);
+        }
+        const navWrap = document.querySelector("[data-site-nav]");
+        const topOffset = (navWrap?.getBoundingClientRect().height || 92) + 20;
+        const targetTop = slotChartCard.getBoundingClientRect().top + window.scrollY - topOffset;
+        window.scrollTo({
+          top: Math.max(targetTop, 0),
+          behavior: "smooth",
+        });
+
+        slotChartCard.classList.add("slot-chart-focus");
+        slotMapRows?.classList.add("slot-map-focus");
+        window.clearTimeout(focusSlotChart._timeout);
+        focusSlotChart._timeout = window.setTimeout(() => {
+          slotChartCard.classList.remove("slot-chart-focus");
+          slotMapRows?.classList.remove("slot-map-focus");
+        }, 1600);
+
+        if (!highlightSelectedSlot || !slotMapRows || !slotSelect?.value) return;
+        const selectedButton = Array.from(slotMapRows.querySelectorAll("[data-slot-id]")).find((button) => button.dataset.slotId === slotSelect.value);
+        if (selectedButton) {
+          window.setTimeout(() => {
+            selectedButton.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+          }, 140);
+        }
+      }
+
+      function renderSlotMap(slotRows) {
+        if (!slotMapRows) return;
+        slotMapRows.innerHTML = "";
+        if (!slotRows.length) {
+          slotMapRows.innerHTML = '<div class="rounded-xl border border-white/10 bg-black/10 px-4 py-3 text-sm text-gray-400">No slot layout available right now.</div>';
+          return;
+        }
+
+        const renderSlotButton = (slot) => `
+          <button
+            type="button"
+            class="slot-map-button ${slot.card_state === "occupied" ? "is-occupied" : slot.card_state === "scheduled" ? "is-scheduled" : "is-available"}"
+            data-slot-id="${slot.id}"
+            data-slot-label="${slot.short_label || ""}"
+            data-slot-hint="${slot.location_hint || ""}"
+            data-slot-note="${slot.availability_note || ""}"
+            data-slot-time="${slot.time_range_label || ""}"
+            data-slot-section-key="${slot.section_key || ""}"
+            data-slot-section-label="${slot.section_label || ""}"
+            title="${slot.location_hint || ""}"
+            ${slot.is_selectable ? "" : "disabled"}
+          >
+            <span class="slot-map-topline">
+              <span class="slot-map-dot slot-map-dot--${slot.card_state || "available"}"></span>
+              <span class="slot-map-number">${slot.number}</span>
+            </span>
+            <span class="slot-map-meta">${slot.type}</span>
+            <span class="slot-map-time">${slot.time_range_label || "No booking on this day"}</span>
+            <span class="slot-map-caption">${slot.availability_note || "Available for booking"}</span>
+          </button>
+        `;
+
+        slotRows.forEach((row) => {
+          const rowWrapper = document.createElement("div");
+          rowWrapper.innerHTML = `
+            <div class="parking-chart-row">
+              <div class="parking-chart-row-label">${row.label}</div>
+              <div class="parking-chart-seat-grid">
+                <div class="parking-chart-seat-group">${(row.left_slots || []).map(renderSlotButton).join("")}</div>
+                <div class="parking-chart-aisle">Lane</div>
+                <div class="parking-chart-seat-group">${(row.right_slots || []).map(renderSlotButton).join("")}</div>
+              </div>
+            </div>
+          `;
+          slotMapRows.appendChild(rowWrapper);
+        });
+        syncSlotMapSelection();
+        syncLevelFocus();
+      }
+
+      function syncSlotOptions(slotOptions) {
+        if (!slotSelect) return;
+        const selectedValue = slotSelect.value;
+        slotSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = slotOptions.length ? "Select your preferred slot" : "No slots available right now";
+        slotSelect.appendChild(placeholder);
+
+        slotOptions.forEach((slot) => {
+          const option = document.createElement("option");
+          option.value = slot.id;
+          option.textContent = slot.label;
+          option.dataset.slotLabel = slot.short_label || slot.label;
+          option.dataset.slotHint = slot.location_hint || "";
+          option.dataset.slotNote = slot.availability_note || "";
+          option.dataset.slotTime = slot.time_range_label || "";
+          option.dataset.slotSectionKey = slot.section_key || "";
+          option.dataset.slotSectionLabel = slot.section_label || "";
+          slotSelect.appendChild(option);
+        });
+
+        slotSelect.value = slotOptions.some((slot) => slot.id === selectedValue) ? selectedValue : "";
+        updateSlotSummary();
+        syncSlotMapSelection();
+        setSlotChartVisible(!!slotSelect.value);
+      }
+
+      function buildAvailabilityUrl() {
+        const params = new URLSearchParams();
+        if (dateInput?.value) params.set("date", dateInput.value);
+        if (startTimeSelect?.value) params.set("start_time", startTimeSelect.value);
+        if (durationSelect?.value) params.set("duration", durationSelect.value);
+        const suffix = params.toString();
+        return suffix ? `/parking/{{ parking.id }}/availability/?${suffix}` : `/parking/{{ parking.id }}/availability/`;
+      }
+
+      async function refreshAvailability() {
+        try {
+          const response = await fetch(buildAvailabilityUrl(), { headers: { "X-Requested-With": "XMLHttpRequest" } });
+          if (!response.ok) return;
+          const data = await response.json();
+          availableEl.textContent = data.available_slots;
+          occupiedEl.textContent = `${data.occupied_slots}/${data.total_slots} slots occupied`;
+          barEl.style.width = `${data.availability_pct}%`;
+          if (slotScheduleDateLabel) slotScheduleDateLabel.textContent = data.slot_schedule_date_label || "Today";
+          if (slotBookableCount) slotBookableCount.textContent = data.slot_timing_summary?.selectable ?? "0";
+          if (slotBusyCount) slotBusyCount.textContent = data.slot_timing_summary?.busy ?? "0";
+          if (slotScheduledCount) slotScheduledCount.textContent = data.slot_timing_summary?.scheduled ?? "0";
+          renderSlotMap(data.slot_map_rows || []);
+          syncSlotOptions(data.slot_options || []);
+        } catch (error) {
+          // ignore refresh failures
+        }
+      }
+
+      if (slotSelect) {
+        slotSelect.addEventListener("change", () => {
+          updateSlotSummary();
+          syncSlotMapSelection();
+          if (slotSelect.value) {
+            focusSlotChart(true, true);
+            return;
+          }
+          setSlotChartVisible(false);
+        });
+        updateSlotSummary();
+        setSlotChartVisible(!!slotSelect.value);
+      }
+
+      if (slotMapRows && slotSelect) {
+        slotMapRows.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-slot-id]");
+          if (!button || button.disabled) return;
+          if (levelSelect && button.dataset.slotSectionKey) {
+            levelSelect.value = button.dataset.slotSectionKey;
+          }
+          slotSelect.value = button.dataset.slotId || "";
+          slotSelect.dispatchEvent(new Event("change"));
+        });
+        syncSlotMapSelection();
+      }
+
+      if (levelSelect && slotSelect) {
+        levelSelect.addEventListener("change", () => {
+          const selectedOption = slotSelect.options[slotSelect.selectedIndex];
+          const slotLevel = selectedOption?.dataset.slotSectionKey || "";
+          if (selectedOption && slotLevel && levelSelect.value && slotLevel !== levelSelect.value) {
+            slotSelect.value = "";
+          }
+          updateSlotSummary();
+          syncSlotMapSelection();
+          setSlotChartVisible(!!slotSelect.value);
+        });
+        syncLevelFocus();
+      }
+
+      if (checkSlotLayoutButton && slotMapRows) {
+        checkSlotLayoutButton.addEventListener("click", () => {
+          focusSlotChart(!!slotSelect?.value, false);
+        });
+      }
+
+      [dateInput, startTimeSelect, durationSelect].forEach((field) => {
+        field?.addEventListener("change", () => {
+          updateSchedulePreview();
+          refreshAvailability();
+        });
+      });
+
+      updateSchedulePreview();
+      refreshAvailability();
+      window.setInterval(refreshAvailability, 5000);
+    })();
+
+    (function () {
+      const dateInput = document.querySelector('input[name="date"]');
+      const startTimeSelect = document.querySelector('select[name="start_time"]');
+      if (!dateInput || !startTimeSelect) return;
+
+      const originalOptions = Array.from(startTimeSelect.options).map((option) => ({
+        value: option.value,
+        text: option.textContent,
+      }));
+
+      function toMinutes(value) {
+        if (!value) return -1;
+        const [hours, minutes] = value.split(":").map(Number);
+        if (Number.isNaN(hours) || Number.isNaN(minutes)) return -1;
+        return hours * 60 + minutes;
+      }
+
+      function updateStartTimes() {
+        const now = new Date();
+        const today = now.toISOString().slice(0, 10);
+        const selectedDate = dateInput.value;
+        const currentValue = startTimeSelect.value;
+        const cutoffMinutes = now.getHours() * 60 + now.getMinutes();
+
+        startTimeSelect.innerHTML = "";
+        originalOptions.forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item.value;
+          option.textContent = item.text;
+          if (item.value && selectedDate === today && toMinutes(item.value) <= cutoffMinutes) {
+            option.disabled = true;
+          }
+          startTimeSelect.appendChild(option);
+        });
+
+        const currentOption = Array.from(startTimeSelect.options).find((option) => option.value === currentValue && !option.disabled);
+        startTimeSelect.value = currentOption ? currentValue : "";
+      }
+
+      dateInput.addEventListener("change", updateStartTimes);
+      updateStartTimes();
+      window.setInterval(updateStartTimes, 60000);
+    })();
+  </script>
+{% endblock %}
